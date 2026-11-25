@@ -1,0 +1,15 @@
+# teamtag.digitales-und-bildung.de
+
+# Startseite
+DirectoryIndex index-team.html index.html
+
+# Immer HTTPS
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Zeichensatz (Umlaute)
+AddDefaultCharset UTF-8
+
+# Keine Verzeichnisauflistung
+Options -Indexes
