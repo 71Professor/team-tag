@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="../favicon.ico" type="image/x-icon">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkliste vor Ort – Der digitale Werkzeugkoffer für die Kita</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --ink: #3A3A3A; --ink-soft: #6A6A6A; --ink-faint: #9A9A9A;
+  --paper: #F4EEE6; --white: #ffffff; --border: #BFC5C9;
+  --sage: #9DB8A5; --sage-l: #E8F1EC; --mustard: #D4B46A; --mustard-l: #F2E8CF;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10.5pt;
+  color: var(--ink);
+  background: var(--paper);
+  width: 148mm;
+  min-height: 210mm;
+  padding: 10mm 12mm;
+  margin: 0 auto;
+}
+
+.doc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 2px solid var(--sage);
+  padding-bottom: 6px;
+  margin-bottom: 4px;
+}
+h1 { font-family: 'Fraunces', serif; font-size: 15pt; font-weight: 900; }
+.block-badge {
+  background: var(--sage);
+  color: var(--white);
+  font-size: 8pt;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 20px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.subtitle { font-size: 9pt; color: var(--ink-soft); margin-bottom: 10px; }
+
+h2 { font-size: 9pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); margin: 10px 0 5px; }
+
+.box {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 9px;
+  background: var(--white);
+  font-size: 9pt;
+}
+.box.tip { background: var(--mustard-l); border-color: var(--mustard); }
+
+.item {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 8px;
+  margin-bottom: 5px;
+  background: var(--white);
+}
+.check {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--sage);
+  border-radius: 2px;
+  margin-top: 2px;
+}
+.item-title { font-weight: 600; font-size: 9.5pt; }
+.item-desc { font-size: 8.5pt; color: var(--ink-soft); }
+
+.field { font-size: 8.5pt; color: var(--ink-faint); margin-top: 4px; }
+.line { border-bottom: 1px solid var(--border); height: 16px; }
+
+.footer {
+  font-size: 7.5pt;
+  color: var(--ink-faint);
+  border-top: 1px solid var(--border);
+  padding-top: 5px;
+  margin-top: 10px;
+}
+
+@media print {
+  body { background: var(--white); padding: 8mm 10mm; margin: 0; }
+  @page { size: A5; margin: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="doc-header">
+  <h1>Checkliste vor Ort</h1>
+  <span class="block-badge">ab 10:15</span>
+</div>
+<div class="subtitle">Der digitale Werkzeugkoffer für die Kita · 10.12.2026 · Pixelwerkstatt Amberg</div>
+
+<h2>Das brauchst du</h2>
+<div class="box">
+  Eigenes Gerät oder Leih-iPad · Zugang zu deinem E-Mail-Postfach (für die Bestätigung) · WLAN-Daten (hängen aus)
+</div>
+
+<h2>Start in den Workshop</h2>
+
+<div class="item"><span class="check"></span><div>
+  <div class="item-title">1 · KITA HUB-Konto anlegen</div>
+  <div class="item-desc">kita.bayern/webapp → Registrieren → Bestätigungs-E-Mail öffnen</div>
+</div></div>
+
+<div class="item"><span class="check"></span><div>
+  <div class="item-title">2 · Der Chatgruppe des Tages beitreten</div>
+  <div class="item-desc">QR-Code an der Wand scannen. Die Gruppe bleibt noch zwei Monate offen für Fragen und Austausch.</div>
+</div></div>
+
+<div class="item"><span class="check"></span><div>
+  <div class="item-title">3 · Kurze Umfrage beantworten</div>
+  <div class="item-desc">In welcher Funktion bist du hier? Was erwartest du heute? (Link im Chat)</div>
+</div></div>
+
+<div class="item"><span class="check"></span><div>
+  <div class="item-title">4 · Gemeinsames Notizdokument öffnen</div>
+  <div class="item-desc">Link im Chat. Hier sammeln wir alle Ergebnisse und Fragen des Tages.</div>
+</div></div>
+
+<div class="item"><span class="check"></span><div>
+  <div class="item-title">5 · Über die Reihenfolge der Workflows abstimmen</div>
+  <div class="item-desc">Umfrage auf termine.kita.bayern (Link im Chat). Schon das ist eine Verknüpfung zweier Dienste!</div>
+</div></div>
+
+<div class="item"><span class="check"></span><div>
+  <div class="item-title">6 · Aus- und wieder einloggen</div>
+  <div class="item-desc">Nach jedem Block einmal üben, besonders auf dem Leih-iPad: Am Ende des Tages unbedingt ausloggen!</div>
+</div></div>
+
+<h2>Meine Zugangsdaten (nur für mich)</h2>
+<div class="box">
+  <div class="field">E-Mail / Benutzername:</div><div class="line"></div>
+  <div class="field">Passwort-Hinweis (nicht das Passwort selbst):</div><div class="line"></div>
+</div>
+
+<h2>Merksatz</h2>
+<div class="box tip">
+  Der KITA HUB hilft nur, wenn er <strong>aktiv und regelmäßig</strong> genutzt wird. Lieber ein Dienst jede Woche als fünf Dienste einmal.
+</div>
+
+<div class="footer">
+  Starthilfe: starthilfe@kita.bayern · +49 9621 96552 1991 &nbsp;|&nbsp; Der digitale Werkzeugkoffer für die Kita · Pixelwerkstatt
+</div>
+
+</body>
+</html>

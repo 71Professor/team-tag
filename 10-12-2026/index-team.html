@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Der digitale Werkzeugkoffer für die Kita – Pixelwerkstatt Amberg</title>
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #3A3A3A;
+  --ink-soft: #6A6A6A;
+  --ink-faint: #9A9A9A;
+  --paper: #F4EEE6;
+  --white: #ffffff;
+  --border: #BFC5C9;
+  --shadow: 0 4px 24px rgba(58,58,58,0.09);
+  --shadow-lg: 0 12px 48px rgba(58,58,58,0.15);
+
+  /* Brand colors – Salbeigrün als Primärfarbe */
+  --mint: #9DB8A5;
+  --mint-light: #E8F1EC;
+  --mint-mid: #9DB8A5;
+
+  /* Per-block accent colors */
+  --c0: #BFC5C9;   /* Vor dem Tag – Soft Grau */
+  --c1: #9DB8A5;   /* Block 1 – Salbeigrün */
+  --c2: #8FA9C4;   /* Block 2 – Staubiges Blau */
+  --c3: #C8927B;   /* Block 3 – Terrakotta */
+  --c4: #BFC5C9;   /* Pause 1 – Soft Grau */
+  --c5: #D4B46A;   /* Block 4 – Senf */
+  --wf1: #9DB8A5;  /* WF1 Salbeigrün */
+  --wf2: #8FA9C4;  /* WF2 Staubiges Blau */
+  --wf3: #C8927B;  /* WF3 Terrakotta */
+  --wf4: #D4B46A;  /* WF4 Senf */
+  --c3b: #8FA9C4;  /* Einstieg – Staubiges Blau */
+  --c5b: #8FA9C4;  /* Auswertungsrunde – Staubiges Blau */
+  --c6: #C8927B;   /* Runde 2 – Terrakotta */
+  --c7: #D4B46A;   /* Transfer – Senf */
+  --c8: #9DB8A5;   /* Reflexion – Salbeigrün */
+  --c9: #BFC5C9;   /* Nachbereitung – Soft Grau */
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+/* ── HERO ── */
+.hero {
+  background: #3A3A3A;
+  color: white;
+  padding: 64px 32px 80px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  width: 800px; height: 800px;
+  background: radial-gradient(circle, rgba(157,184,165,0.18) 0%, transparent 60%);
+  top: -300px; right: -200px;
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(212,180,106,0.12) 0%, transparent 65%);
+  bottom: -180px; left: -100px;
+  pointer-events: none;
+}
+.hero-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 13px;
+  border-radius: 100px;
+}
+.badge-mint { background: rgba(157,184,165,0.25); border: 1px solid rgba(157,184,165,0.50); color: #9DB8A5; }
+.badge-white { background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.20); color: rgba(255,255,255,0.70); }
+.badge-amber { background: rgba(212,180,106,0.22); border: 1px solid rgba(212,180,106,0.45); color: #D4B46A; }
+
+.hero h1 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 900;
+  line-height: 1.08;
+  margin-bottom: 20px;
+  color: white;
+}
+.hero h1 em { color: #9DB8A5; font-style: normal; }
+
+.hero-sub {
+  font-size: 16px;
+  line-height: 1.75;
+  color: rgba(255,255,255,0.68);
+  max-width: 640px;
+  margin-bottom: 40px;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.stat .num {
+  font-family: 'Fraunces', serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: white;
+  line-height: 1;
+}
+.stat .label {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.50);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ── MAIN LAYOUT ── */
+.main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+/* ── OVERVIEW STRIP ── */
+.overview {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 32px 36px;
+  margin-bottom: 48px;
+  box-shadow: var(--shadow);
+}
+.overview-title {
+  font-family: 'Fraunces', serif;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.10em;
+  color: var(--ink-faint);
+  margin-bottom: 24px;
+}
+.timeline-strip {
+  display: flex;
+  gap: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.ts-block {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 6px 14px;
+  text-align: center;
+  position: relative;
+  transition: transform 0.15s;
+}
+.ts-block:hover { transform: translateY(-2px); z-index: 2; }
+.ts-block:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0; top: 10%; bottom: 10%;
+  width: 1px;
+  background: rgba(255,255,255,0.25);
+}
+.ts-time {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  opacity: 0.75;
+  margin-bottom: 4px;
+  color: white;
+}
+.ts-label {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: white;
+}
+.ts-dur {
+  margin-top: 5px;
+  font-size: 10px;
+  font-weight: 500;
+  opacity: 0.60;
+  color: white;
+}
+.ts-icon { font-size: 18px; margin-bottom: 3px; }
+
+/* ── CAROUSEL NAV ── */
+.carousel-wrapper {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+.carousel-arrow {
+  flex-shrink: 0;
+  width: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 18px;
+  color: var(--ink-soft);
+  transition: background 0.15s, color 0.15s;
+  user-select: none;
+}
+.carousel-arrow:hover { background: #f0ede8; color: var(--ink); }
+.carousel-arrow.hidden { visibility: hidden; pointer-events: none; }
+.carousel-wrapper .timeline-strip { flex: 1; }
+.b0 { background: #7A8589; }
+.b1 { background: #7A9C87; }
+.b2 { background: #6E89A4; }
+.b3 { background: #A87260; }
+.bp { background: #9BA5A9; }
+.b4 { background: #6E89A4; }
+.bwf { background: linear-gradient(135deg, #9DB8A5 0%, #8FA9C4 35%, #C8927B 68%, #D4B46A 100%); }
+.bmit { background: #9BA5A9; }
+.b5 { background: #A87260; }
+.b6 { background: #B09048; }
+.b7 { background: #7A9C87; }
+
+/* ── BLOCK CARDS ── */
+.block-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  animation: fadeUp 0.4s ease both;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.block-card:nth-child(1) { animation-delay: 0.05s; }
+.block-card:nth-child(2) { animation-delay: 0.10s; }
+.block-card:nth-child(3) { animation-delay: 0.15s; }
+.block-card:nth-child(4) { animation-delay: 0.20s; }
+.block-card:nth-child(5) { animation-delay: 0.25s; }
+.block-card:nth-child(6) { animation-delay: 0.30s; }
+.block-card:nth-child(7) { animation-delay: 0.35s; }
+.block-card:nth-child(8) { animation-delay: 0.40s; }
+.block-card:nth-child(9) { animation-delay: 0.45s; }
+.block-card:nth-child(10) { animation-delay: 0.50s; }
+
+.block-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 28px 32px 24px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s;
+}
+.block-header:hover { background: #F4EEE6; }
+.block-accent {
+  width: 6px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  align-self: stretch;
+  min-height: 48px;
+}
+.block-meta {
+  flex: 1;
+  min-width: 0;
+}
+.block-time-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+.block-time {
+  font-family: 'Fraunces', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.block-dur {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 100px;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  color: var(--ink-soft);
+}
+.block-method-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 100px;
+}
+.block-title {
+  font-family: 'Fraunces', serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.block-toggle {
+  flex-shrink: 0;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: var(--ink-faint);
+  transition: all 0.2s;
+}
+.block-card.open .block-toggle { transform: rotate(180deg); background: #3A3A3A; color: white; border-color: #3A3A3A; }
+
+.block-body {
+  display: none;
+  padding: 28px 32px 32px;
+}
+.block-card.open .block-body { display: block; }
+
+/* ── PAUSE CARD ── */
+.pause-card {
+  background: var(--paper);
+  border: 1px dashed #BFC5C9;
+  border-radius: 12px;
+  padding: 14px 24px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--ink-faint);
+  font-size: 14px;
+}
+.pause-icon { font-size: 20px; }
+.pause-time { font-family: 'Fraunces', serif; font-size: 16px; font-weight: 700; color: var(--ink-soft); }
+.pause-label { font-weight: 500; }
+
+/* ── PHASE ROWS ── */
+.phases {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+.phase-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.12s;
+}
+.phase-row:last-child { border-bottom: none; }
+.phase-row:hover { background: #F4EEE6; }
+.phase-num {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: white;
+  flex-shrink: 0;
+  margin-top: 1px;
+  margin-right: 14px;
+}
+.phase-content { flex: 1; min-width: 0; }
+.phase-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+.phase-desc {
+  font-size: 13px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+.phase-time {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-faint);
+  flex-shrink: 0;
+  margin-left: 12px;
+  padding-top: 4px;
+}
+.phase-method {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 100px;
+  margin-left: 10px;
+  flex-shrink: 0;
+  align-self: center;
+}
+
+/* ── WOW BOX ── */
+.wow-box {
+  border-radius: 14px;
+  padding: 20px 24px;
+  margin: 20px 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+.wow-icon { font-size: 28px; flex-shrink: 0; }
+.wow-label {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 4px;
+  opacity: 0.65;
+}
+.wow-text {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* ── TIPS ── */
+.tip-box {
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin: 12px 0;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.tip-box .ti { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+.tip-amber { background: #F2E8CF; border: 1px solid #D4B46A; color: #6A5020; }
+.tip-mint { background: #E8F1EC; border: 1px solid #9DB8A5; color: #3A6A50; }
+.tip-blue { background: #E7EEF6; border: 1px solid #8FA9C4; color: #2A4A6A; }
+.tip-purple { background: #F3E4DF; border: 1px solid #C8927B; color: #6A3020; }
+.tip-red { background: #F3E4DF; border: 1px solid #C8927B; color: #6A3020; }
+
+/* ── WF BLOCKS (4 Workflows) ── */
+.wf-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 20px 0;
+}
+@media(max-width: 640px) { .wf-grid { grid-template-columns: 1fr; } }
+
+.wf-block {
+  border-radius: 14px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.wf-block::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+}
+.wf1 { background: #E8F1EC; }
+.wf1::before { background: var(--wf1); }
+.wf2 { background: #E7EEF6; }
+.wf2::before { background: var(--wf2); }
+.wf3 { background: #F3E4DF; }
+.wf3::before { background: var(--wf3); }
+.wf4 { background: #F2E8CF; }
+.wf4::before { background: var(--wf4); }
+
+.wf-num {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.10em;
+  margin-bottom: 6px;
+}
+.wf1 .wf-num { color: var(--wf1); }
+.wf2 .wf-num { color: var(--wf2); }
+.wf3 .wf-num { color: var(--wf3); }
+.wf4 .wf-num { color: var(--wf4); }
+
+.wf-title {
+  font-family: 'Fraunces', serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 8px;
+  line-height: 1.25;
+}
+.wf-services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+.wf-svc {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 100px;
+  background: rgba(255,255,255,0.7);
+  border: 1px solid rgba(0,0,0,0.10);
+  color: var(--ink-soft);
+}
+.wf-wow {
+  font-size: 12px;
+  color: var(--ink-soft);
+  line-height: 1.4;
+  border-top: 1px solid rgba(0,0,0,0.07);
+  padding-top: 8px;
+  margin-top: 4px;
+}
+.wf-dur {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-faint);
+  float: right;
+}
+
+/* ── NAV LINKS ── */
+.wf-block { cursor: default; }
+.wf-links {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(0,0,0,0.07);
+}
+.wf-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: 100px;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.wf-link:hover { opacity: 0.80; transform: translateY(-1px); }
+
+.wf1 .wf-link-guide  { background: rgba(157,184,165,0.25); border: 1px solid rgba(157,184,165,0.55); color: #3A6A50; }
+.wf1 .wf-link-story  { background: rgba(157,184,165,0.12); border: 1px solid rgba(157,184,165,0.35); color: #3A6A50; }
+.wf2 .wf-link-guide  { background: rgba(143,169,196,0.22); border: 1px solid rgba(143,169,196,0.50); color: #2A4A6A; }
+.wf2 .wf-link-story  { background: rgba(143,169,196,0.10); border: 1px solid rgba(143,169,196,0.32); color: #2A4A6A; }
+.wf3 .wf-link-guide  { background: rgba(200,146,123,0.20); border: 1px solid rgba(200,146,123,0.48); color: #6A3020; }
+.wf3 .wf-link-story  { background: rgba(200,146,123,0.10); border: 1px solid rgba(200,146,123,0.30); color: #6A3020; }
+.wf4 .wf-link-guide  { background: rgba(212,180,106,0.22); border: 1px solid rgba(212,180,106,0.50); color: #6A5020; }
+.wf4 .wf-link-story  { background: rgba(212,180,106,0.10); border: 1px solid rgba(212,180,106,0.32); color: #6A5020; }
+
+/* ── SITE NAV BAR ── */
+.sitenav {
+  background: #3A3A3A;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  padding: 0 32px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.sitenav-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.sitenav-inner::-webkit-scrollbar { display: none; }
+.sitenav-home {
+  font-family: 'Fraunces', serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--mint);
+  text-decoration: none;
+  padding: 14px 16px 14px 0;
+  border-right: 1px solid rgba(255,255,255,0.10);
+  margin-right: 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.sitenav-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255,255,255,0.35);
+  padding: 14px 10px 14px 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.sitenav-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 0;
+  flex-shrink: 0;
+}
+.sitenav-sep {
+  width: 1px;
+  height: 20px;
+  background: rgba(255,255,255,0.10);
+  margin: 0 8px;
+  flex-shrink: 0;
+}
+.snav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 8px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.15s;
+  color: rgba(255,255,255,0.65);
+}
+.snav-btn:hover { background: rgba(255,255,255,0.08); color: white; }
+.snav-btn.active { background: rgba(255,255,255,0.12); color: white; }
+.snav-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.snav-wf1 .snav-dot { background: var(--wf1); }
+.snav-wf2 .snav-dot { background: var(--wf2); }
+.snav-wf3 .snav-dot { background: var(--wf3); }
+.snav-wf4 .snav-dot { background: var(--wf4); }
+
+/* ── CHECKLIST ── */
+.checklist { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.checklist li::before {
+  content: '☐';
+  font-size: 16px;
+  flex-shrink: 0;
+  color: var(--ink-faint);
+  margin-top: -1px;
+}
+
+/* ── OUTPUT TAG ── */
+.output-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.output-tag {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 100px;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  color: var(--ink-soft);
+}
+
+/* ── FOOTER ── */
+footer {
+  background: #3A3A3A;
+  color: rgba(255,255,255,0.55);
+  text-align: center;
+  padding: 32px 24px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+footer a { color: #9DB8A5; text-decoration: none; }
+footer strong { color: white; }
+
+/* ── RESPONSIVE ── */
+@media(max-width: 640px) {
+  .hero { padding: 40px 20px 56px; }
+  .main { padding: 32px 16px 60px; }
+  .block-header { padding: 20px; gap: 14px; }
+  .block-body { padding: 20px; }
+  .timeline-strip { display: none; }
+  .hero-stats { gap: 20px; }
+}
+
+/* Print */
+@media print {
+  .block-body { display: block !important; }
+  .block-toggle { display: none; }
+  .block-card { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<!-- SITE NAV -->
+<nav class="sitenav" aria-label="Seitennavigation">
+  <div class="sitenav-inner">
+    <a href="index-team.html" class="sitenav-home active">📅 Team-Tag</a>
+    <span class="sitenav-label">Workflows:</span>
+    <div class="sitenav-group">
+      <a href="wf1-fachwissen.html" class="snav-btn snav-wf1"><span class="snav-dot"></span>WF 1 – Fachwissen</a>
+      <a href="wf1-miriams-geschichte.html" class="snav-btn snav-wf1" title="Miriams Geschichte">✍︎ Story</a>
+    </div>
+    <div class="sitenav-sep"></div>
+    <div class="sitenav-group">
+      <a href="wf2-teamsitzung.html" class="snav-btn snav-wf2"><span class="snav-dot"></span>WF 2 – Teamsitzung</a>
+      <a href="wf2-sandras-geschichte.html" class="snav-btn snav-wf2" title="Sandras Geschichte">✍︎ Story</a>
+    </div>
+    <div class="sitenav-sep"></div>
+    <div class="sitenav-group">
+      <a href="wf3-elternabend.html" class="snav-btn snav-wf3"><span class="snav-dot"></span>WF 3 – Elternabend</a>
+      <a href="wf3-elternabend-geschichte.html" class="snav-btn snav-wf3" title="Elternabend-Geschichte">✍︎ Story</a>
+    </div>
+    <div class="sitenav-sep"></div>
+    <div class="sitenav-group">
+      <a href="wf4-einarbeiten.html" class="snav-btn snav-wf4"><span class="snav-dot"></span>WF 4 – Einarbeiten</a>
+      <a href="wf4-petras-geschichte.html" class="snav-btn snav-wf4" title="Petras Geschichte">✍︎ Story</a>
+    </div>
+  </div>
+</nav>
+<style>
+  /* Ensure nav never clips the last item */
+  .sitenav-inner { padding-right: 24px; }
+</style>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">
+      <span class="badge badge-mint">🏫 Pixelwerkstatt Amberg</span>
+      <span class="badge badge-white">Hybrid: Livestream + Workshop vor Ort</span>
+      <span class="badge badge-amber">KITA HUB Bayern</span>
+    </div>
+    <h1>Der digitale Werkzeugkoffer<br>für die <em>Kita</em></h1>
+    <p class="hero-sub">Moderationsablauf für den 10.12.2026: 60 Minuten Livestream mit der Vorstellung des KITA HUB, danach ein Workshop vor Ort, in dem die Teilnehmenden vier Workflows selbst durcharbeiten.</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="num">09:00</span>
+        <span class="label">Beginn</span>
+      </div>
+      <div class="stat">
+        <span class="num">15:00</span>
+        <span class="label">Ende</span>
+      </div>
+      <div class="stat">
+        <span class="num">60'</span>
+        <span class="label">Livestream</span>
+      </div>
+      <div class="stat">
+        <span class="num">4</span>
+        <span class="label">Workflows</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- TAGESÜBERSICHT -->
+  <div class="overview">
+    <div class="overview-title">Tagesübersicht auf einen Blick</div>
+    <div class="carousel-wrapper">
+    <button class="carousel-arrow hidden" id="ts-prev" onclick="tsNav(-1)" aria-label="Zurück">&#8592;</button>
+    <div class="timeline-strip" id="timeline-strip">
+      <div class="ts-block b2">
+        <div class="ts-time">09:00</div>
+        <div class="ts-icon">📡</div>
+        <div class="ts-label">Livestream</div>
+        <div class="ts-dur">60'</div>
+      </div>
+      <div class="ts-block bp">
+        <div class="ts-time">10:00</div>
+        <div class="ts-icon">☕</div>
+        <div class="ts-label">Pause</div>
+        <div class="ts-dur">15'</div>
+      </div>
+      <div class="ts-block b1">
+        <div class="ts-time">10:15</div>
+        <div class="ts-icon">👋</div>
+        <div class="ts-label">Start vor Ort</div>
+        <div class="ts-dur">30'</div>
+      </div>
+      <div class="ts-block b3">
+        <div class="ts-time">10:45</div>
+        <div class="ts-icon">🎫</div>
+        <div class="ts-label">Dienstepass</div>
+        <div class="ts-dur">30'</div>
+      </div>
+      <div class="ts-block b6">
+        <div class="ts-time">11:15</div>
+        <div class="ts-icon">🗂</div>
+        <div class="ts-label">Runde 1 · WF A</div>
+        <div class="ts-dur">45'</div>
+      </div>
+      <div class="ts-block bp">
+        <div class="ts-time">12:00</div>
+        <div class="ts-icon">🍽</div>
+        <div class="ts-label">Mittagspause</div>
+        <div class="ts-dur">45'</div>
+      </div>
+      <div class="ts-block b6">
+        <div class="ts-time">12:45</div>
+        <div class="ts-icon">🗂</div>
+        <div class="ts-label">Runde 1 · WF B</div>
+        <div class="ts-dur">45'</div>
+      </div>
+      <div class="ts-block bp">
+        <div class="ts-time">13:30</div>
+        <div class="ts-icon">☕</div>
+        <div class="ts-label">Pause</div>
+        <div class="ts-dur">15'</div>
+      </div>
+      <div class="ts-block bwf">
+        <div class="ts-time">13:45</div>
+        <div class="ts-icon">⚙️</div>
+        <div class="ts-label">Runde 2 · WF C+D</div>
+        <div class="ts-dur">45'</div>
+      </div>
+      <div class="ts-block b7">
+        <div class="ts-time">14:30</div>
+        <div class="ts-icon">🌟</div>
+        <div class="ts-label">Reflexion</div>
+        <div class="ts-dur">30'</div>
+      </div>
+    </div>
+    <button class="carousel-arrow" id="ts-next" onclick="tsNav(1)" aria-label="Weiter">&#8594;</button>
+    </div>
+  </div>
+
+  <!-- 0. VOR DEM TAG -->
+  <div class="block-card open" id="card-0">
+    <div class="block-header" onclick="toggle('card-0')">
+      <div class="block-accent" style="background:#BFC5C9;"></div>
+      <div class="block-meta">
+        <div class="block-time-row">
+          <span class="block-time">Vor dem Tag</span>
+          <span class="block-dur">Vorbereitung</span>
+          <span class="block-method-tag" style="background:#E9DFD2; color:#6A6A6A; border:1px solid #BFC5C9;">🔧 Organisation</span>
+        </div>
+        <div class="block-title">Aufbau &amp; Prüfliste</div>
+      </div>
+      <div class="block-toggle">▾</div>
+    </div>
+    <div class="block-body">
+      <div class="tip-box tip-amber">
+        <div class="ti">📋</div>
+        <div><strong>Neu:</strong> Die Teilnehmenden kommen aus verschiedenen Kitas und haben meist noch kein KITA HUB-Konto. Sie legen es am Tag selbst an, Leih-iPads stehen bereit.</div>
+      </div>
+      <ul class="checklist" style="margin-top:16px;">
+        <li>Chatgruppe des Tages anlegen (läuft danach noch 2 Monate weiter), QR-Code zum Beitreten ausdrucken und aufhängen</li>
+        <li>Umfrage „In welcher Funktion bist du hier? Was erwartest du heute?“ vorbereiten</li>
+        <li>Gemeinsames Notizdokument für den Tag anlegen, Link bereithalten</li>
+        <li>Abstimmung über die Reihenfolge der vier Workflows auf termine.kita.bayern anlegen (Link später im Chat posten)</li>
+        <li>Leih-iPads geladen, abgemeldet und mit WLAN verbunden; WLAN-Daten aushängen</li>
+        <li>Stream-Technik testen (Bild, Ton, Folien von Tanja), Livestream-Link auf der Veranstaltungsseite prüfen</li>
+        <li>Drucken: <a href="material/arbeitsblatt.html">Arbeitsblatt</a> und <a href="material/checkliste-vor-ort.html">Checkliste</a> (1× pro Person), <a href="material/rollenkarten.html">Rollenkarten</a> (1 Set pro Gruppe), „I love Markdown“ aus der Medienecke</li>
+        <li>Screenshots für Dienstepass und Workflows in <code>material/screenshots/</code> abgelegt</li>
+        <li>Kopfhörer für die Meeting-Aufgabe bereitstellen</li>
+        <li>Kontaktkarte: <a href="mailto:starthilfe@kita.bayern">starthilfe@kita.bayern</a> / +49 9621 96552 1991</li>
+        <li>Aufbau vor 09:00 Uhr abgeschlossen</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- BLOCK 1: LIVESTREAM -->
+  <div class="block-card" id="card-1">
+    <div class="block-header" onclick="toggle('card-1')">
+      <div class="block-accent" style="background:var(--c2);"></div>
+      <div class="block-meta">
+        <div class="block-time-row">
+          <span class="block-time">09:00</span>
+          <span class="block-dur">60 Min.</span>
+          <span class="block-method-tag" style="background:#E7EEF6; color:#2F4A66; border:1px solid #8FA9C4;">📡 Livestream</span>
+        </div>
+        <div class="block-title">Livestream: KITA HUB, Dienste und Workflows</div>
+      </div>
+      <div class="block-toggle">▾</div>
+    </div>
+    <div class="block-body">
+      <p style="font-size:14px; color:var(--ink-soft); line-height:1.6; margin-bottom:20px;">Tanja stellt den KITA HUB im Livestream vor. Die Teilnehmenden vor Ort schauen im Raum mit. Für die Zuschauenden online gibt es zu jedem Dienst eine Mitmach-Aufgabe: <a href="material/livestream-aufgaben.html" style="font-weight:600;">Livestream-Aufgaben</a>.</p>
+      <div class="phases">
+        <div class="phase-row">
+          <div class="phase-num" style="background:var(--c2);">1</div>
+          <div class="phase-content">
+            <div class="phase-name">Begrüßung &amp; Was ist der KITA HUB?</div>
+            <div class="phase-desc">IFP, Open Source, DSGVO, kostenlos. Ein Login für alle Dienste.</div>
+          </div>
+          <div class="phase-time">10'</div>
+        </div>
+        <div class="phase-row">
+          <div class="phase-num" style="background:var(--c2);">2</div>
+          <div class="phase-content">
+            <div class="phase-name">Die Dienste vorstellen (PowerPoint)</div>
+            <div class="phase-desc">Chat, Meeting, Termine, Kurzlink, Notizen, Medienecke, Kurse, Lesezeichen. Zu jedem Dienst die Online-Aufgabe einblenden („1. Schritt …, 2. Schritt …“); die TN vor Ort machen sie später im Workshop.</div>
+          </div>
+          <div class="phase-time">30'</div>
+        </div>
+        <div class="phase-row">
+          <div class="phase-num" style="background:var(--c2);">3</div>
+          <div class="phase-content">
+            <div class="phase-name">Dienste verknüpfen: zwei Workflows in Kurzform</div>
+            <div class="phase-desc">Zwei Workflows (Auswahl: Tanja) nur mit Screenshots erklären, nicht live durchführen. Das machen wir vor Ort nach dem Stream.</div>
+          </div>
+          <div class="phase-time">15'</div>
+        </div>
+        <div class="phase-row">
+          <div class="phase-num" style="background:var(--c2);">4</div>
+          <div class="phase-content">
+            <div class="phase-name">Abschluss des Streams</div>
+            <div class="phase-desc">Hinweis: „Nur aktive und regelmäßige Nutzung macht Sinn.“ Verweis auf die Mitmach-Aufgaben und die Starthilfe.</div>
+          </div>
+          <div class="phase-time">5'</div>
+        </div>
+      </div>
+      <div class="output-row">
+        <span class="output-tag">📡 Livestream</span>
+        <span class="output-tag">📄 Livestream-Aufgaben online</span>
+        <span class="output-tag">🖼 2 Workflows mit Screenshots</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="pause-card">
+    <div class="pause-icon">☕</div>
+    <div>
+      <div class="pause-time">10:00 – 10:15</div>
+      <div class="pause-label">Kaffeepause 1 (15 Min.) — Umbau vom Stream zum Workshop</div>
+    </div>
+  </div>
+
+  <!-- BLOCK 2: START VOR ORT -->
+  <div class="block-card" id="card-2">
+    <div class="block-header" onclick="toggle('card-2')">
+      <div class="block-accent" style="background:var(--c1);"></div>
+      <div class="block-meta">
+        <div class="block-time-row">
+          <span class="block-time">10:15</span>
+          <span class="block-dur">30 Min.</span>
+          <span class="block-method-tag" style="background:#F2E8CF; color:#6A5020; border:1px solid #D4B46A;">Plenum</span>
+        </div>
+        <div class="block-title">Start vor Ort: Konto, Chatgruppe, Umfrage, Abstimmung</div>
+      </div>
+      <div class="block-toggle">▾</div>
+    </div>
+    <div class="block-body">
+      <p style="font-size:14px; color:var(--ink-soft); line-height:1.6; margin-bottom:20px;">Die Teilnehmenden arbeiten die <a href="material/checkliste-vor-ort.html" style="font-weight:600;">Checkliste vor Ort</a> ab. Jeder Schritt ist schon eine kleine Übung mit den Diensten.</p>
+      <div class="phases">
+        <div class="phase-row">
+          <div class="phase-num" style="background:var(--c1);">1</div>
+          <div class="phase-content">
+            <div class="phase-name">Konto anlegen</div>
+            <div class="phase-desc">Registrierung auf kita.bayern/webapp, auf dem eigenen Gerät oder dem Leih-iPad. Bestätigungs-E-Mail öffnen.</div>
+          </div>
+          <div class="phase-time">10'</div>
+        </div>
+        <div class="phase-row">
+          <div class="phase-num" style="background:var(--c1);">2</div>
+          <div class="phase-content">
+            <div class="phase-name">Chatgruppe des Tages beitreten</div>
+            <div class="phase-desc">QR-Code an der Wand. Die Gruppe bleibt zwei Monate offen für Fragen und Austausch.</div>
+          </div>
+          <div class="phase-time">5'</div>
+        </div>
+        <div class="phase-row">
+          <div class="phase-num" style="background:var(--c1);">3</div>
+          <div class="phase-content">
+            <div class="phase-name">Umfrage: Funktion &amp; Erwartungen</div>
+            <div class="phase-desc">Link im Chat. Ergebnis kurz am Beamer zeigen.</div>
+          </div>
+          <div class="phase-time">5'</div>
+        </div>
+        <div class="phase-row">
+          <div class="phase-num" style="background:var(--c1);">4</div>
+          <div class="phase-content">
+            <div class="phase-name">Gemeinsames Notizdokument öffnen</div>
+            <div class="phase-desc">Hier sammeln wir Fragen, Ergebnis-Links und Erkenntnisse des Tages.</div>
+          </div>
+          <div class="phase-time">3'</div>
+        </div>
+        <div class="phase-row">
+          <div class="phase-num" style="background:var(--c1);">5</div>
+          <div class="phase-content">
+            <div class="phase-name">Abstimmung über die Reihenfolge der Workflows</div>
+            <div class="phase-desc">Termine-Umfrage, Link im Chat. Zugleich ein Beispiel für die Verknüpfung zweier Dienste (Termine + Chat).</div>
+          </div>
+          <div class="phase-time">7'</div>
+        </div>
+      </div>
+      <div class="output-row">
+        <span class="output-tag">👤 Eigenes Konto</span>
+        <span class="output-tag">💬 Chatgruppe</span>
+        <span class="output-tag">📝 Gemeinsame Notiz</span>
+        <span class="output-tag">📊 Reihenfolge WF A–D</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOCK 3: DIENSTEPASS -->
+  <div class="block-card" id="card-3">
+    <div class="block-header" onclick="toggle('card-3')">
+      <div class="block-accent" style="background:var(--c3);"></div>
+      <div class="block-meta">
+        <div class="block-time-row">
+          <span class="block-time">10:45</span>
+          <span class="block-dur">30 Min.</span>
+          <span class="block-method-tag" style="background:#F3E4DF; color:#6A3020; border:1px solid #C8927B;">Einzelarbeit</span>
+        </div>
+        <div class="block-title">Dienstepass: jeden Dienst einmal in der Hand</div>
+      </div>
+      <div class="block-toggle">▾</div>
+    </div>
+    <div class="block-body">
+      <p style="font-size:14px; color:var(--ink-soft); line-height:1.6; margin-bottom:20px;">Arbeitsblatt Seite 2–3. Die ausgedruckten Screenshots zeigen, wo geklickt wird. Es sind die Aufgaben aus dem Livestream, jetzt selbst gemacht.</p>
+      <div class="phases">
+        <div class="phase-row">
+          <div class="phase-num" style="background:var(--c3);">A</div>
+          <div class="phase-content">
+            <div class="phase-name">Medienecke → Kurzlink → Termine</div>
+            <div class="phase-desc">Material suchen, Kurzlink und QR-Code erstellen, Terminumfrage in die Chatgruppe posten.</div>
+          </div>
+          <div class="phase-time">12'</div>
+        </div>
+        <div class="phase-row">
+          <div class="phase-num" style="background:var(--c3);">B</div>
+          <div class="phase-content">
+            <div class="phase-name">Notizen, Chat, Meeting</div>
+            <div class="phase-desc">Notiz speichern, Direktnachricht schreiben, eigenen Meeting-Raum anlegen.</div>
+          </div>
+          <div class="phase-time">12'</div>
+        </div>
+        <div class="phase-row">
+          <div class="phase-num" style="background:var(--c3);">C</div>
+          <div class="phase-content">
+            <div class="phase-name">Kurse, Lesezeichen &amp; Aus- und Einloggen</div>
+            <div class="phase-desc">Lesezeichen setzen, abmelden, wieder anmelden: Ist alles noch da?</div>
+          </div>
+          <div class="phase-time">6'</div>
+        </div>
+      </div>
+      <div class="tip-box tip-blue">
+        <div class="ti">💡</div>
+        <div><strong>Ziel:</strong> Nicht alle 8 Aufgaben schaffen, sondern sicher werden. Wer schnell ist, hilft den Nachbarn.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOCK 4: RUNDE 1 -->
+  <div class="block-card" id="card-4">
+    <div class="block-header" onclick="toggle('card-4')">
+      <div class="block-accent" style="background:var(--c5);"></div>
+      <div class="block-meta">
+        <div class="block-time-row">
+          <span class="block-time">11:15 &amp; 12:45</span>
+          <span class="block-dur">2 × 45 Min.</span>
+          <span class="block-method-tag" style="background:#eef4ff; color:#1a3d80; border:1px solid #b8d0f8;">Begleitete Praxis</span>
+        </div>
+        <div class="block-title">Runde 1: zwei Workflows gemeinsam (WF A vor, WF B nach dem Mittag)</div>
+      </div>
+      <div class="block-toggle">▾</div>
+    </div>
+    <div class="block-body">
+      <p style="font-size:14px; color:var(--ink-soft); line-height:1.6; margin-bottom:20px;">Die ersten beiden Workflows aus der Abstimmung arbeiten alle gemeinsam durch, mit unserer Unterstützung. Vorne wird am Beamer mitgezeigt, die TN arbeiten auf dem eigenen Gerät oder iPad mit. Vor jedem Workflow einmal aus- und wieder einloggen.</p>
+      <div class="wf-grid">
+        <div class="wf-block wf1">
+          <div class="wf-num">Workflow 1 · 45 Min.</div>
+          <div class="wf-title">Fachwissen ins Team bringen</div>
+          <div class="wf-services">
+            <span class="wf-svc">🌿 Medienecke</span>
+            <span class="wf-svc">🔗 Kurzlink</span>
+            <span class="wf-svc">💬 Chat</span>
+            <span class="wf-svc">📅 Termine</span>
+            <span class="wf-svc">🎥 Meeting</span>
+          </div>
+          <div class="wf-wow">⭐ <strong>Wow-Moment:</strong> QR-Code wird erzeugt und direkt mit dem Handy gescannt — das Ergebnis öffnet sich sofort.</div>
+          <div class="wf-links">
+            <a href="wf1-fachwissen.html" class="wf-link wf-link-guide">📋 Moderationsleitfaden</a>
+            <a href="wf1-miriams-geschichte.html" class="wf-link wf-link-story">✍︎ Miriams Geschichte</a>
+          </div>
+        </div>
+        <div class="wf-block wf2">
+          <div class="wf-num">Workflow 2 · 45 Min.</div>
+          <div class="wf-title">Teamsitzung digital vorbereiten</div>
+          <div class="wf-services">
+            <span class="wf-svc">📝 Notizen</span>
+            <span class="wf-svc">🔗 Kurzlink</span>
+            <span class="wf-svc">💬 Chat</span>
+            <span class="wf-svc">📅 Termine</span>
+            <span class="wf-svc">🎥 Meeting</span>
+          </div>
+          <div class="wf-wow">⭐ <strong>Wow-Moment:</strong> Alle tippen gleichzeitig in dasselbe Dokument — live sichtbar am Beamer.</div>
+          <div class="wf-links">
+            <a href="wf2-teamsitzung.html" class="wf-link wf-link-guide">📋 Moderationsleitfaden</a>
+            <a href="wf2-sandras-geschichte.html" class="wf-link wf-link-story">✍︎ Sandras Geschichte</a>
+          </div>
+        </div>
+        <div class="wf-block wf3">
+          <div class="wf-num">Workflow 3 · 45 Min.</div>
+          <div class="wf-title">Elternabend hybrid organisieren</div>
+          <div class="wf-services">
+            <span class="wf-svc">🌿 Medienecke</span>
+            <span class="wf-svc">📝 Notizen</span>
+            <span class="wf-svc">🔗 Kurzlink</span>
+            <span class="wf-svc">📅 Termine</span>
+            <span class="wf-svc">🎥 Meeting</span>
+            <span class="wf-svc">💬 Chat</span>
+          </div>
+          <div class="wf-wow">⭐ <strong>Wow-Moment:</strong> Eine Person spielt „Elternteil" und tritt ohne Account direkt per Meeting-Link bei — live am Beamer.</div>
+          <div class="wf-links">
+            <a href="wf3-elternabend.html" class="wf-link wf-link-guide">📋 Moderationsleitfaden</a>
+            <a href="wf3-elternabend-geschichte.html" class="wf-link wf-link-story">✍︎ Drei Stimmen</a>
+          </div>
+        </div>
+        <div class="wf-block wf4">
+          <div class="wf-num">Workflow 4 · 45 Min.</div>
+          <div class="wf-title">Neue Kolleg:in einarbeiten</div>
+          <div class="wf-services">
+            <span class="wf-svc">📝 Notizen</span>
+            <span class="wf-svc">🌿 Medienecke</span>
+            <span class="wf-svc">🔗 Kurzlink</span>
+            <span class="wf-svc">💬 Chat</span>
+            <span class="wf-svc">📚 Kurse</span>
+            <span class="wf-svc">🔖 Lesezeichen</span>
+          </div>
+          <div class="wf-wow">⭐ <strong>Wow-Moment:</strong> „Lena" öffnet unscripted ihren QR-Code, die Chat-Nachricht und das Dashboard — alles wartet schon.</div>
+          <div class="wf-links">
+            <a href="wf4-einarbeiten.html" class="wf-link wf-link-guide">📋 Moderationsleitfaden</a>
+            <a href="wf4-petras-geschichte.html" class="wf-link wf-link-story">✍︎ Petras Geschichte</a>
+          </div>
+        </div>
+      </div>
+      <div class="phases">
+        <div class="phase-row">
+          <div class="phase-num" style="background:var(--c5);">1</div>
+          <div class="phase-content">
+            <div class="phase-name">Situation &amp; Problem</div>
+            <div class="phase-desc">„Kennt ihr das?“ Kurzer Bezug zum eigenen Kita-Alltag.</div>
+          </div>
+          <div class="phase-time">5'</div>
+        </div>
+        <div class="phase-row">
+          <div class="phase-num" style="background:var(--c5);">2</div>
+          <div class="phase-content">
+            <div class="phase-name">Schritt für Schritt gemeinsam</div>
+            <div class="phase-desc">Arbeitsblatt-Seite zum Workflow. Wir zeigen jeden Schritt, alle machen mit. Echte Links und QR-Codes entstehen.</div>
+          </div>
+          <div class="phase-time">30'</div>
+        </div>
+        <div class="phase-row">
+          <div class="phase-num" style="background:var(--c5);">3</div>
+          <div class="phase-content">
+            <div class="phase-name">Ergebnis in den Chat</div>
+            <div class="phase-desc">Jede Person postet ihren Ergebnis-Link in die Chatgruppe. Kurz: Was war leicht, was schwer?</div>
+          </div>
+          <div class="phase-time">10'</div>
+        </div>
+      </div>
+      <div class="output-row">
+        <span class="output-tag">🔗 Echte Links &amp; QR-Codes</span>
+        <span class="output-tag">💬 Ergebnisse im Chat</span>
+        <span class="output-tag">📝 Notizen im Arbeitsblatt</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="pause-card" style="border-color:#b8d0e0; background:#f0f5f8;">
+    <div class="pause-icon">🍽</div>
+    <div>
+      <div class="pause-time">12:00 – 12:45</div>
+      <div class="pause-label" style="color:var(--ink-soft);">Mittagspause (45 Min.) — zwischen WF A und WF B</div>
+    </div>
+  </div>
+
+  <div class="pause-card">
+    <div class="pause-icon">☕</div>
+    <div>
+      <div class="pause-time">13:30 – 13:45</div>
+      <div class="pause-label">Kaffeepause 2 (15 Min.)</div>
+    </div>
+  </div>
+
+  <!-- BLOCK 5: RUNDE 2 -->
+  <div class="block-card" id="card-5">
+    <div class="block-header" onclick="toggle('card-5')">
+      <div class="block-accent" style="background:var(--c6);"></div>
+      <div class="block-meta">
+        <div class="block-time-row">
+          <span class="block-time">13:45</span>
+          <span class="block-dur">45 Min.</span>
+          <span class="block-method-tag" style="background:#E8F1EC; color:#3A6A50; border:1px solid #9DB8A5;">Kleingruppen</span>
+        </div>
+        <div class="block-title">Runde 2: WF C und WF D in Kleingruppen</div>
+      </div>
+      <div class="block-toggle">▾</div>
+    </div>
+    <div class="block-body">
+      <p style="font-size:14px; color:var(--ink-soft); line-height:1.6; margin-bottom:20px;">Kleingruppen à 3 Personen. <strong>Eine Person bedient das iPad, die anderen beraten.</strong> Beim zweiten Workflow wird getauscht. Rollen: <a href="material/rollenkarten.html" style="font-weight:600;">Rollenkarten</a>. Die WF 3 und WF 4-Seiten im Arbeitsblatt sind bewusst offen.</p>
+      <div class="phases">
+        <div class="phase-row">
+          <div class="phase-num" style="background:var(--c6);">1</div>
+          <div class="phase-content">
+            <div class="phase-name">Gruppen bilden &amp; Rollen verteilen</div>
+            <div class="phase-desc">Gemischte Gruppen (digital sicher + weniger erfahren), Rollenkarten ziehen.</div>
+          </div>
+          <div class="phase-time">3'</div>
+        </div>
+        <div class="phase-row">
+          <div class="phase-num" style="background:var(--c6);">2</div>
+          <div class="phase-content">
+            <div class="phase-name">Workflow C</div>
+            <div class="phase-desc">Gruppe plant und setzt um, wir gehen herum und helfen nur bei Bedarf.</div>
+          </div>
+          <div class="phase-time">18'</div>
+        </div>
+        <div class="phase-row">
+          <div class="phase-num" style="background:var(--c6);">3</div>
+          <div class="phase-content">
+            <div class="phase-name">Wechsel: aus- und einloggen, Rollen tauschen</div>
+            <div class="phase-desc">Nächste Person ans iPad.</div>
+          </div>
+          <div class="phase-time">2'</div>
+        </div>
+        <div class="phase-row">
+          <div class="phase-num" style="background:var(--c6);">4</div>
+          <div class="phase-content">
+            <div class="phase-name">Workflow D</div>
+            <div class="phase-desc">Wie oben. Ergebnis-Link in die Chatgruppe posten.</div>
+          </div>
+          <div class="phase-time">18'</div>
+        </div>
+        <div class="phase-row">
+          <div class="phase-num" style="background:var(--c6);">5</div>
+          <div class="phase-content">
+            <div class="phase-name">Kurzer Blick in den Chat</div>
+            <div class="phase-desc">Zwei, drei Ergebnisse am Beamer öffnen.</div>
+          </div>
+          <div class="phase-time">4'</div>
+        </div>
+      </div>
+      <div class="tip-box tip-amber">
+        <div class="ti">⏱</div>
+        <div><strong>Bei Zeitdruck:</strong> Jede Gruppe bearbeitet nur einen Workflow (C oder D) und stellt ihn im Chat vor.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOCK 6: REFLEXION -->
+  <div class="block-card" id="card-6">
+    <div class="block-header" onclick="toggle('card-6')">
+      <div class="block-accent" style="background:var(--c8);"></div>
+      <div class="block-meta">
+        <div class="block-time-row">
+          <span class="block-time">14:30</span>
+          <span class="block-dur">30 Min.</span>
+          <span class="block-method-tag" style="background:#F2E8CF; color:#6A5020; border:1px solid #D4B46A;">Plenum</span>
+        </div>
+        <div class="block-title">Reflexion &amp; Abschluss</div>
+      </div>
+      <div class="block-toggle">▾</div>
+    </div>
+    <div class="block-body">
+      <p style="font-size:14px; color:var(--ink-soft); line-height:1.6; margin-bottom:20px;">Arbeitsblatt Seite 8. Erst allein notieren, dann Runde im Plenum.</p>
+      <div class="phases">
+        <div class="phase-row">
+          <div class="phase-num" style="background:var(--c8);">1</div>
+          <div class="phase-content">
+            <div class="phase-name">Reflexion allein</div>
+            <div class="phase-desc">Diese Frage habe ich noch · Darauf achte ich · Dabei hilft mir der KITA HUB · Hier sehe ich ihn in meinem Alltag · Was hilft mir wirklich?</div>
+          </div>
+          <div class="phase-time">8'</div>
+        </div>
+        <div class="phase-row">
+          <div class="phase-num" style="background:var(--c8);">2</div>
+          <div class="phase-content">
+            <div class="phase-name">Runde: Was nehme ich mit für meine Kita?</div>
+            <div class="phase-desc">Wie macht der KITA HUB für uns Sinn? Offene Fragen ins gemeinsame Notizdokument.</div>
+          </div>
+          <div class="phase-time">10'</div>
+        </div>
+        <div class="phase-row">
+          <div class="phase-num" style="background:var(--c8);">3</div>
+          <div class="phase-content">
+            <div class="phase-name">So erzähle ich es meinem Team</div>
+            <div class="phase-desc">Eigene Notiz auf notizen.kita.bayern mit Markdown-Grundlagen (Ausdruck „I love Markdown“). Link für das eigene Team.</div>
+          </div>
+          <div class="phase-time">8'</div>
+        </div>
+        <div class="phase-row">
+          <div class="phase-num" style="background:var(--c8);">4</div>
+          <div class="phase-content">
+            <div class="phase-name">Ausblick &amp; Verabschiedung</div>
+            <div class="phase-desc">Die Chatgruppe bleibt 2 Monate offen. Evaluationslink. Leih-iPads: abmelden!</div>
+          </div>
+          <div class="phase-time">4'</div>
+        </div>
+      </div>
+      <div class="output-row">
+        <span class="output-tag">📝 Team-Notiz in Markdown</span>
+        <span class="output-tag">💬 Chatgruppe für 2 Monate</span>
+        <span class="output-tag">📋 Reflexion im Arbeitsblatt</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- NACHBEREITUNG -->
+  <div class="block-card" id="card-nach">
+    <div class="block-header" onclick="toggle('card-nach')">
+      <div class="block-accent" style="background:var(--c9);"></div>
+      <div class="block-meta">
+        <div class="block-time-row">
+          <span class="block-time">ab 15:00</span>
+          <span class="block-dur">Nachbereitung</span>
+          <span class="block-method-tag" style="background:#E9DFD2; color:#6A6A6A; border:1px solid #BFC5C9;">🔧 Organisation</span>
+        </div>
+        <div class="block-title">Nachbereitung &amp; Abbau</div>
+      </div>
+      <div class="block-toggle">▾</div>
+    </div>
+    <div class="block-body">
+      <ul class="checklist">
+        <li>Auf allen Leih-iPads abmelden, Browserdaten löschen</li>
+        <li>Evaluationslink (LimeSurvey) in die Chatgruppe posten</li>
+        <li>Gemeinsames Notizdokument sichern und in der Chatgruppe anheften</li>
+        <li>Chatgruppe 2 Monate begleiten: Fragen beantworten, nach 4 Wochen kurz nachfragen, wie es läuft</li>
+        <li>Kurznotiz für Paul: Was lief gut, was anpassen?</li>
+        <li>Raum aufräumen, Technik abbauen</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CHEAT SHEET -->
+  <div class="overview" style="margin-top: 40px;">
+    <div class="overview-title">Direkte Links zu allen Diensten</div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin-top: 4px;">
+      <a href="https://kita.bayern/webapp" target="_blank" style="background:var(--paper); border:1px solid var(--border); border-radius:10px; padding:12px 16px; text-decoration:none; display:block;">
+        <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-faint); margin-bottom:4px;">Start</div>
+        <div style="font-size:13px; font-family:monospace; color:var(--ink);">kita.bayern/webapp</div>
+      </a>
+      <a href="https://chat.kita.bayern" target="_blank" style="background:var(--paper); border:1px solid var(--border); border-radius:10px; padding:12px 16px; text-decoration:none; display:block;">
+        <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-faint); margin-bottom:4px;">💬 Chat</div>
+        <div style="font-size:13px; font-family:monospace; color:var(--ink);">chat.kita.bayern</div>
+      </a>
+      <a href="https://meeting.kita.bayern" target="_blank" style="background:var(--paper); border:1px solid var(--border); border-radius:10px; padding:12px 16px; text-decoration:none; display:block;">
+        <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-faint); margin-bottom:4px;">🎥 Meeting</div>
+        <div style="font-size:13px; font-family:monospace; color:var(--ink);">meeting.kita.bayern</div>
+      </a>
+      <a href="https://termine.kita.bayern" target="_blank" style="background:var(--paper); border:1px solid var(--border); border-radius:10px; padding:12px 16px; text-decoration:none; display:block;">
+        <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-faint); margin-bottom:4px;">📅 Termine</div>
+        <div style="font-size:13px; font-family:monospace; color:var(--ink);">termine.kita.bayern</div>
+      </a>
+      <a href="https://link.kita.bayern" target="_blank" style="background:var(--paper); border:1px solid var(--border); border-radius:10px; padding:12px 16px; text-decoration:none; display:block;">
+        <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-faint); margin-bottom:4px;">🔗 Kurzlink & QR</div>
+        <div style="font-size:13px; font-family:monospace; color:var(--ink);">link.kita.bayern</div>
+      </a>
+      <a href="https://notizen.kita.bayern" target="_blank" style="background:var(--paper); border:1px solid var(--border); border-radius:10px; padding:12px 16px; text-decoration:none; display:block;">
+        <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-faint); margin-bottom:4px;">📝 Notizen</div>
+        <div style="font-size:13px; font-family:monospace; color:var(--ink);">notizen.kita.bayern</div>
+      </a>
+      <a href="https://mediensuche.kita.bayern" target="_blank" style="background:var(--paper); border:1px solid var(--border); border-radius:10px; padding:12px 16px; text-decoration:none; display:block;">
+        <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-faint); margin-bottom:4px;">🌿 Medienecke</div>
+        <div style="font-size:13px; font-family:monospace; color:var(--ink);">mediensuche.kita.bayern</div>
+      </a>
+      <a href="https://kurse.kita.bayern" target="_blank" style="background:var(--paper); border:1px solid var(--border); border-radius:10px; padding:12px 16px; text-decoration:none; display:block;">
+        <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-faint); margin-bottom:4px;">📚 Kurse</div>
+        <div style="font-size:13px; font-family:monospace; color:var(--ink);">kurse.kita.bayern</div>
+      </a>
+    </div>
+  </div>
+
+  <!-- MATERIALIEN -->
+  <div class="overview" id="materialien" style="margin-top: 24px;">
+    <div class="overview-title">Materialien</div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin-top: 4px;">
+      <a href="material/livestream-aufgaben.html" target="_blank" style="background:var(--paper); border:1px solid var(--border); border-radius:10px; padding:12px 16px; text-decoration:none; display:block;">
+        <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-faint); margin-bottom:4px;">📡 Livestream</div>
+        <div style="font-size:14px; font-weight:600; color:var(--ink);">Mitmach-Aufgaben online</div>
+      </a>
+      <a href="material/checkliste-vor-ort.html" target="_blank" style="background:var(--paper); border:1px solid var(--border); border-radius:10px; padding:12px 16px; text-decoration:none; display:block;">
+        <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-faint); margin-bottom:4px;">✅ Start vor Ort</div>
+        <div style="font-size:14px; font-weight:600; color:var(--ink);">Checkliste (A5)</div>
+      </a>
+      <a href="material/arbeitsblatt.html" target="_blank" style="background:var(--paper); border:1px solid var(--border); border-radius:10px; padding:12px 16px; text-decoration:none; display:block;">
+        <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-faint); margin-bottom:4px;">📋 Teilnehmende</div>
+        <div style="font-size:14px; font-weight:600; color:var(--ink);">Arbeitsblatt mit Dienstepass (A4)</div>
+      </a>
+      <a href="material/rollenkarten.html" target="_blank" style="background:var(--paper); border:1px solid var(--border); border-radius:10px; padding:12px 16px; text-decoration:none; display:block;">
+        <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-faint); margin-bottom:4px;">🎭 Runde 2</div>
+        <div style="font-size:14px; font-weight:600; color:var(--ink);">Rollenkarten</div>
+      </a>
+      <a href="material/qr-handout.html" target="_blank" style="background:var(--paper); border:1px solid var(--border); border-radius:10px; padding:12px 16px; text-decoration:none; display:block;">
+        <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-faint); margin-bottom:4px;">🔗 Handout</div>
+        <div style="font-size:14px; font-weight:600; color:var(--ink);">Dienste-Quickref</div>
+      </a>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function toggle(id) {
+  const card = document.getElementById(id);
+  if (card) card.classList.toggle('open');
+}
+
+// ── TIMELINE CAROUSEL ──
+(function() {
+  const PAGE_SIZE = 5;
+  let page = 0;
+
+  function render() {
+    const strip = document.getElementById('timeline-strip');
+    if (!strip) return;
+    const blocks = Array.from(strip.querySelectorAll('.ts-block'));
+    const totalPages = Math.ceil(blocks.length / PAGE_SIZE);
+    const start = page * PAGE_SIZE;
+    blocks.forEach(function(b, i) {
+      b.style.display = (i >= start && i < start + PAGE_SIZE) ? '' : 'none';
+    });
+    const prev = document.getElementById('ts-prev');
+    const next = document.getElementById('ts-next');
+    if (prev) prev.classList.toggle('hidden', page === 0);
+    if (next) next.classList.toggle('hidden', page >= totalPages - 1);
+  }
+
+  window.tsNav = function(dir) {
+    const strip = document.getElementById('timeline-strip');
+    if (!strip) return;
+    const blocks = strip.querySelectorAll('.ts-block');
+    const totalPages = Math.ceil(blocks.length / PAGE_SIZE);
+    page = Math.max(0, Math.min(page + dir, totalPages - 1));
+    render();
+  };
+
+  document.addEventListener('DOMContentLoaded', render);
+})();
+</script>
+
+<!-- FOOTER -->
+<footer>
+  <p>Erstellt für die <strong>Pixelwerkstatt Amberg</strong> · Der digitale Werkzeugkoffer für die Kita · Stand Dezember 2026<br>
+  <a href="https://www.kita.bayern">kita.bayern</a> </p>
+</footer>
+</body>
+</html>

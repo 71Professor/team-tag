@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="../favicon.ico" type="image/x-icon">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Livestream: Mitmach-Aufgaben – Der digitale Werkzeugkoffer für die Kita</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --ink: #3A3A3A; --ink-soft: #6A6A6A; --ink-faint: #9A9A9A;
+  --paper: #F4EEE6; --white: #ffffff; --border: #BFC5C9;
+  --sage: #9DB8A5; --blue: #8FA9C4; --terra: #C8927B; --mustard: #D4B46A;
+  --sage-l: #E8F1EC; --blue-l: #E7EEF6; --terra-l: #F3E4DF; --mustard-l: #F2E8CF;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11pt;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.wrap { max-width: 860px; margin: 0 auto; padding: 32px 20px 48px; }
+
+header.hero { border-bottom: 3px solid var(--terra); padding-bottom: 14px; margin-bottom: 20px; }
+.eyebrow { font-size: 9pt; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--terra); }
+h1 { font-family: 'Fraunces', serif; font-weight: 900; font-size: 24pt; line-height: 1.15; margin: 4px 0 6px; }
+.lead { color: var(--ink-soft); }
+.meta { font-size: 9.5pt; color: var(--ink-soft); margin-top: 8px; }
+
+h2 { font-family: 'Fraunces', serif; font-weight: 700; font-size: 16pt; margin: 30px 0 10px; }
+h3 { font-size: 11.5pt; font-weight: 700; }
+
+.callout {
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 14px 0;
+  background: var(--mustard-l);
+  border-left: 5px solid var(--mustard);
+}
+.callout.start { background: var(--sage-l); border-left-color: var(--sage); }
+.callout strong { display: block; margin-bottom: 2px; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+
+.dienst {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-top: 5px solid var(--blue);
+  border-radius: 8px;
+  padding: 12px 14px;
+  break-inside: avoid;
+}
+.dienst .url { font-size: 9pt; color: var(--ink-faint); }
+.dienst .wofuer { font-size: 9.5pt; color: var(--ink-soft); margin: 4px 0 6px; }
+.dienst ol { padding-left: 18px; font-size: 10pt; }
+.dienst li { margin-bottom: 3px; }
+
+.konto {
+  display: inline-block;
+  font-size: 7.5pt;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 10px;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+.konto.ja { background: var(--terra-l); color: #8a4e37; }
+.konto.nein { background: var(--sage-l); color: #3f6b4d; }
+.konto.teils { background: var(--mustard-l); color: #7a6224; }
+
+.wf {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 14px;
+  overflow: hidden;
+  break-inside: avoid;
+}
+.wf-head { padding: 8px 14px; color: var(--white); font-weight: 700; }
+.wf.w1 .wf-head { background: var(--sage); }
+.wf.w2 .wf-head { background: var(--blue); }
+.wf.w3 .wf-head { background: var(--terra); }
+.wf.w4 .wf-head { background: var(--mustard); }
+.wf-body { padding: 10px 14px 12px; }
+.kette { font-size: 9.5pt; color: var(--ink-soft); margin-bottom: 6px; }
+.wf-body ol { padding-left: 18px; font-size: 10pt; }
+.shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+
+/* Screenshot-Platzhalter: Bild in material/screenshots/ ablegen und
+   <div class="shot">…</div> durch ein img-Tag mit class shot-img und src screenshots/DATEINAME.png ersetzen */
+.shot {
+  border: 2px dashed var(--border);
+  border-radius: 6px;
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 8pt;
+  color: var(--ink-faint);
+  padding: 6px;
+  background: var(--paper);
+}
+.shot-img { width: 100%; border-radius: 6px; border: 1px solid var(--border); }
+
+.footer {
+  font-size: 8.5pt;
+  color: var(--ink-faint);
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+  margin-top: 30px;
+}
+
+@media print {
+  body { background: var(--white); font-size: 10pt; }
+  .wrap { max-width: none; padding: 0; }
+  @page { size: A4; margin: 14mm; }
+  h2.neue-seite { break-before: page; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Livestream · 10.12.2026 · 09:00–10:00 Uhr</div>
+  <h1>Der digitale Werkzeugkoffer für die Kita</h1>
+  <p class="lead">Mitmach-Aufgaben zum Livestream: Zu jedem Dienst des KITA HUB gibt es eine kleine Aufgabe, die du direkt ausprobieren kannst. So geht es nach dem Zuschauen gleich weiter.</p>
+  <p class="meta">Referierende: Tanja Hanelt, Michael Kohl · KITA HUB Bayern · <a href="https://www.kita.bayern/webapp">kita.bayern/webapp</a></p>
+</header>
+
+<div class="callout start">
+  <strong>So startest du</strong>
+  Viele Dienste funktionieren ohne Konto (grün markiert). Für Chat, Lesezeichen und eigene Meetings brauchst du ein kostenloses KITA HUB-Konto: Auf <a href="https://www.kita.bayern/webapp">kita.bayern/webapp</a> registrieren, Bestätigungs-E-Mail öffnen, fertig. Danach gilt ein Login für alle Dienste.
+</div>
+
+<div class="callout">
+  <strong>Gut zu wissen</strong>
+  Der KITA HUB entfaltet seinen Nutzen erst, wenn er aktiv und regelmäßig genutzt wird. Einmal ausprobieren reicht nicht: Sucht euch im Team einen Dienst aus und nutzt ihn ein paar Wochen lang für eine feste Aufgabe.
+</div>
+
+<h2>Die Dienste – je eine Aufgabe</h2>
+
+<div class="grid">
+
+  <section class="dienst">
+    <h3>Medienecke <span class="konto nein">ohne Konto</span></h3>
+    <div class="url">mediensuche.kita.bayern</div>
+    <p class="wofuer">Geprüfte, frei nutzbare Materialien (OER) finden.</p>
+    <ol>
+      <li>Suchbegriff zu einem Thema eurer Kita eingeben, z. B. „Sprache“.</li>
+      <li>Ein Material öffnen und die Lizenz anschauen.</li>
+      <li>Den Link kopieren und für die nächste Aufgabe aufheben.</li>
+    </ol>
+  </section>
+
+  <section class="dienst">
+    <h3>Kurzlink &amp; QR-Code <span class="konto teils">Kürzen ohne Konto</span></h3>
+    <div class="url">link.kita.bayern</div>
+    <p class="wofuer">Lange Links kürzen und als QR-Code ausdrucken.</p>
+    <ol>
+      <li>Den Link aus der Medienecke einfügen.</li>
+      <li>Einen sprechenden Namen vergeben, z. B. <em>sprache-material</em>.</li>
+      <li>QR-Code herunterladen und mit dem Handy testen.</li>
+    </ol>
+  </section>
+
+  <section class="dienst">
+    <h3>Termine <span class="konto nein">ohne Konto</span></h3>
+    <div class="url">termine.kita.bayern</div>
+    <p class="wofuer">Termine finden und kleine Umfragen machen.</p>
+    <ol>
+      <li>Neue Terminumfrage anlegen: „Austausch im Team“.</li>
+      <li>Drei Terminvorschläge eintragen.</li>
+      <li>Den Teilnahme-Link kopieren und selbst einmal abstimmen.</li>
+    </ol>
+  </section>
+
+  <section class="dienst">
+    <h3>Notizen <span class="konto teils">Gastnotiz ohne Konto</span></h3>
+    <div class="url">notizen.kita.bayern</div>
+    <p class="wofuer">Gemeinsam an einem Dokument schreiben, z. B. Protokolle.</p>
+    <ol>
+      <li>Neue Notiz anlegen und eine Überschrift schreiben: <code># Teamsitzung</code></li>
+      <li>Drei Tagesordnungspunkte als Liste ergänzen: <code>- Punkt</code></li>
+      <li>Den Link der Notiz sofort sichern (ohne Konto ist er sonst weg).</li>
+    </ol>
+  </section>
+
+  <section class="dienst">
+    <h3>Meeting <span class="konto teils">Teilnehmen ohne Konto</span></h3>
+    <div class="url">meeting.kita.bayern</div>
+    <p class="wofuer">Videokonferenzen für Team, Eltern und Träger.</p>
+    <ol>
+      <li>Mit Konto: einen Raum „Teamsitzung“ anlegen.</li>
+      <li>Den Raum betreten, Mikrofon und Kamera testen.</li>
+      <li>Den Einladungslink kopieren: Gäste brauchen kein Konto.</li>
+    </ol>
+  </section>
+
+  <section class="dienst">
+    <h3>Chat <span class="konto ja">mit Konto</span></h3>
+    <div class="url">chat.kita.bayern</div>
+    <p class="wofuer">Datenschutzkonform im Team schreiben, in Gruppen und direkt.</p>
+    <ol>
+      <li>Einloggen und das eigene Profil kurz ausfüllen.</li>
+      <li>Einen Raum anlegen, z. B. „Test-Team“.</li>
+      <li>Einen Link aus einer anderen Aufgabe hineinposten.</li>
+    </ol>
+  </section>
+
+  <section class="dienst">
+    <h3>Kurse <span class="konto teils">teils ohne Konto</span></h3>
+    <div class="url">kurse.kita.bayern</div>
+    <p class="wofuer">Online-Fortbildungen im eigenen Tempo.</p>
+    <ol>
+      <li>Das Kursangebot durchstöbern.</li>
+      <li>Einen Kurs auswählen, der für dich oder eine neue Kollegin passt.</li>
+      <li>Den Link notieren oder als Lesezeichen speichern.</li>
+    </ol>
+  </section>
+
+  <section class="dienst">
+    <h3>Lesezeichen <span class="konto ja">mit Konto</span></h3>
+    <div class="url">Dashboard auf kita.bayern/webapp</div>
+    <p class="wofuer">Wichtige Seiten an einem Ort sammeln.</p>
+    <ol>
+      <li>Im Dashboard „Lesezeichen hinzufügen“ wählen.</li>
+      <li>Den Kurzlink oder die Notiz aus den Aufgaben speichern.</li>
+      <li>Aus- und wieder einloggen: Das Lesezeichen ist noch da.</li>
+    </ol>
+  </section>
+
+</div>
+
+<h2 class="neue-seite">Dienste verknüpfen: Workflows in Kurzform</h2>
+<p>Richtig hilfreich wird der KITA HUB, wenn mehrere Dienste zusammenspielen. Hier sind vier typische Abläufe aus dem Kita-Alltag in Kurzform. Im Livestream zeigen wir zwei davon, vor Ort arbeiten die Teilnehmenden alle vier durch.</p>
+
+<article class="wf w1">
+  <div class="wf-head">Workflow 1 · Fachwissen ins Team bringen</div>
+  <div class="wf-body">
+    <p class="kette">Medienecke → Kurzlink → Chat → Termine → Meeting</p>
+    <ol>
+      <li>In der Medienecke Material zum Thema „Inklusion“ finden.</li>
+      <li>Daraus einen Kurzlink und einen QR-Code machen.</li>
+      <li>Den Link im Chat-Raum des Teams teilen.</li>
+      <li>Per Terminumfrage einen kurzen Austausch vereinbaren und den Meeting-Link dazulegen.</li>
+    </ol>
+    <div class="shots">
+      <div class="shot">Screenshot folgt<br>wf1-1-medienecke.png</div>
+      <div class="shot">Screenshot folgt<br>wf1-2-kurzlink.png</div>
+      <div class="shot">Screenshot folgt<br>wf1-3-chat.png</div>
+    </div>
+  </div>
+</article>
+
+<article class="wf w2">
+  <div class="wf-head">Workflow 2 · Teamsitzung digital vorbereiten</div>
+  <div class="wf-body">
+    <p class="kette">Notizen → Kurzlink → Chat → Termine → (Meeting)</p>
+    <ol>
+      <li>Eine Notiz „Teamsitzung“ mit Tagesordnung und Aufgabenliste anlegen.</li>
+      <li>Den Link in den Chat posten: Alle ergänzen ihre Themen direkt.</li>
+      <li>Per Terminumfrage den Termin finden.</li>
+      <li>Bei Bedarf einen Meeting-Link für Kolleg:innen in Teilzeit ergänzen.</li>
+    </ol>
+    <div class="shots">
+      <div class="shot">Screenshot folgt<br>wf2-1-notizen.png</div>
+      <div class="shot">Screenshot folgt<br>wf2-2-chat.png</div>
+      <div class="shot">Screenshot folgt<br>wf2-3-termine.png</div>
+    </div>
+  </div>
+</article>
+
+<article class="wf w3">
+  <div class="wf-head">Workflow 3 · Elternabend vor Ort und online</div>
+  <div class="wf-body">
+    <p class="kette">Medienecke → Notizen → Kurzlink → Termine → Meeting → Chat</p>
+    <ol>
+      <li>Material zum Thema „Medienerziehung“ für Eltern heraussuchen.</li>
+      <li>Ablauf und Aufgaben in einer Notiz planen.</li>
+      <li>Eltern per Terminumfrage abstimmen lassen (ohne Konto möglich).</li>
+      <li>Meeting-Link für Eltern zu Hause erstellen und mit QR-Code verteilen.</li>
+    </ol>
+    <div class="shots">
+      <div class="shot">Screenshot folgt<br>wf3-1-notizen.png</div>
+      <div class="shot">Screenshot folgt<br>wf3-2-termine.png</div>
+      <div class="shot">Screenshot folgt<br>wf3-3-meeting.png</div>
+    </div>
+  </div>
+</article>
+
+<article class="wf w4">
+  <div class="wf-head">Workflow 4 · Neue Kolleg:in einarbeiten</div>
+  <div class="wf-body">
+    <p class="kette">Notizen → Kurzlink → Chat → Medienecke → Kurse → Lesezeichen</p>
+    <ol>
+      <li>Ein Willkommensdokument mit Ansprechpersonen und Abläufen anlegen.</li>
+      <li>QR-Code dazu erstellen und aushängen.</li>
+      <li>Der neuen Kollegin eine Direktnachricht mit allen Links schicken.</li>
+      <li>Passende Materialien und einen Einführungskurs als Lesezeichen empfehlen.</li>
+    </ol>
+    <div class="shots">
+      <div class="shot">Screenshot folgt<br>wf4-1-notizen.png</div>
+      <div class="shot">Screenshot folgt<br>wf4-2-chat.png</div>
+      <div class="shot">Screenshot folgt<br>wf4-3-lesezeichen.png</div>
+    </div>
+  </div>
+</article>
+
+<div class="footer">
+  Fragen? Starthilfe: starthilfe@kita.bayern · +49 9621 96552 1991 &nbsp;|&nbsp; Der digitale Werkzeugkoffer für die Kita · Pixelwerkstatt Amberg · 10.12.2026
+</div>
+
+</div>
+</body>
+</html>

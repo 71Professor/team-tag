@@ -1,0 +1,19 @@
+- hybrid mit Teilnehmenden vor Ort und Livestream für den ersten Teil
+- Teilnehmende kommen aus unterschiedlichen Kitas, vermutlich ohne Kita Hub Account
+- livestream (60 Minuten): kita hub vorstellen, Dienste vorstellen (Tanja PowerPoint), verknüpfungen von Diensten für workflows (2 Beispiele, nur in "abgespeckter" Form beschreiben und mit Screenshots versehen, nicht im Vortrag durchführen, das machen wir in Präsenz nach dem Vortrag)
+- für jeden Dienst: Aufgabe vorschlagen für die Online-Teilnehmer (für Anwesende: machen wir später im Workshop)
+- z.B. Chat: 1. Schritt..., 2. Schritt
+- Hinweis: "nur aktive und regelmäßige Nutzung machen Sinn"
+- Checkliste für TN vor Ort
+- Dienstepass plus Screenshots ausgedruckt
+- TN vor Ort: zwischen den Blöcken ausloggen und einloggen üben
+- nach livestream, die vier Blöcke/Workflows mit den Anwesenden durcharbeiten
+- Am Anfang des Tages: erstellen einer Chatgruppe für den Tag und darüber hinaus für noch zwei Monate
+- 9 bis 15 Uhr, 2 Kaffeepausen a 15 Minuten, 45 Minute Mittagspause
+- Arbeitsblatt (kombiniert mit Dienstepass?) mit den vier Workflows. Letzte Seite REflexion mit folgenden Ideen: Diese Frage hab ich noch: ... / Darauf achte ich: ... / Dabei hilft mir der KITA HUB: ... / Wo sehe ich den Kita HuB für mich in meinem Alltag: ... / Was hilft mir wirklich: ... / 
+- auswahl wie die abfolge der vier szenarien sein soll mit https://www.termine.kita.bayern/ umfragetool machen und über link im Chat den TN vor Ort zur Verfügung stellen (ist zugleich ein Beispiel für die Verknüpfung der Dienste
+- erste Runde zwei Workflows zusammen mit unserer Unterstützung
+- zweite Runde: eine Person bedient das ipad, andere Gruppenteilnehmende unterstützen, beraten -> Ergebnis wieder in den Chat als Link
+- Am Anfang des Tages Umfrage: in welcher Funktion sind die Personen hier? Erwartungen für heute?
+- Reflexionsrunde am Ende: was nehme ich mit für meine Kita? Wie macht der KITA HUB für uns Sinn? Wie kommuniziere ich das an mein Team (-> erstellen einer Notiz auf notizen.bayern.de mit Basis Intro zu Markdown (ausdrucken "I love markdown" aus der Medienecke))
+- Am Anfang gemeinsames Notizendokument anlegen

@@ -1,0 +1,4 @@
+Screenshots fuer livestream-aufgaben.html und arbeitsblatt.html hier ablegen.
+Dateinamen stehen in den gestrichelten Platzhaltern ("Screenshot folgt ...").
+Platzhalter <div class="shot">...</div> dann ersetzen durch:
+<img class="shot-img" src="screenshots/DATEINAME.png" alt="Kurze Beschreibung">
