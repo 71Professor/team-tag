@@ -73,8 +73,8 @@ Das Herzstück des Tages sind vier praxisnahe **Workflows** – typische Alltags
 ### WF4 – Neue Kolleg:in einarbeiten
 > Eine neue Fachkraft beginnt; das Team möchte die Einarbeitung digital strukturieren.
 
-**Dienste:** Notizen → Kurzlink → Chat → Medienecke → Kurse → Lesezeichen
-**Ergebnis:** 1 Willkommensdokument + 1 QR + 1 Direktnachricht + Kursliste + Lesezeichen
+**Dienste:** Notizen → Kurzlink → Chat → Medienecke → Kurse
+**Ergebnis:** 1 Willkommensdokument + 1 QR + 1 Direktnachricht + Kursliste
 
 ---
 
@@ -89,7 +89,6 @@ Das Herzstück des Tages sind vier praxisnahe **Workflows** – typische Alltags
 | **Notizen** | notizen.kita.bayern | Gemeinsame Dokumente | Speichern: Ja / Gast: Nein |
 | **Medienecke** | mediensuche.kita.bayern | OER-Materialsuche | Nein |
 | **Kurse** | kurse.kita.bayern | Online-Fortbildungen | Teils offen |
-| **Lesezeichen** | (Dashboard) | Persönliche Link-Sammlung | Ja |
 
 ---
 

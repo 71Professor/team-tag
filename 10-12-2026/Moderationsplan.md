@@ -20,14 +20,13 @@
 |---|---|---|---|
 | **Chat** | chat.kita.bayern | Teamkommunikation in Kanälen & DMs | ✅ Ja |
 | **Meeting** | meeting.kita.bayern | Videokonferenzen (BBB) | Erstellen: ✅ / Teilnehmen: ❌ |
+| **Medienecke** | mediensuche.kita.bayern | Geprüfte OER-Materialien finden | ❌ Nein |
+| **Kurse** | kurse.kita.bayern | Online-Fortbildungen | Teils offen ohne Account |
 | **Termine** | termine.kita.bayern | Terminumfragen & Abstimmungen | ❌ Nein |
 | **Kurzlink** | link.kita.bayern | Links kürzen + QR-Codes erstellen | Verwalten: ✅ / Kürzen: ❌ |
 | **Notizen** | notizen.kita.bayern | Kollaborative Dokumente & Protokolle | Speichern: ✅ / Gast: ❌ |
-| **Medienecke** | mediensuche.kita.bayern | Geprüfte OER-Materialien finden | ❌ Nein |
-| **Kurse** | kurse.kita.bayern | Online-Fortbildungen | Teils offen ohne Account |
+| **Pixelwerkstatt** | pixelwerkstatt.kita.bayern | Vor-Ort-Veranstaltungen buchen | – |
 | **Leichte Linse** | – | Kinderfreundliche Kamera-App | – |
-| **Lesezeichen** | – | Wichtige Seiten im Dashboard speichern | ✅ Ja |
-| **Pixelwerkstatt** | – | Vor-Ort-Veranstaltungen buchen | – |
 
 ---
 
@@ -74,7 +73,7 @@ Workflow A–D = Reihenfolge aus der Abstimmung in Block 2.
 ## Block 3 — Dienstepass
 **Zeit:** 10:45–11:15 | **Dauer:** 30 Min. | **Material:** Arbeitsblatt S. 2–3 (mit Screenshots)
 
-Acht Mini-Aufgaben: Medienecke, Kurzlink & QR, Termine, Notizen, Chat, Meeting, Kurse, Lesezeichen. Zum Schluss einmal **aus- und wieder einloggen**. Ziel ist Sicherheit, nicht Vollständigkeit. Wer schnell ist, hilft den Nachbarn.
+Acht Mini-Aufgaben: Chat, Meeting, Medienecke, Kurse, Termine, Kurzlink & QR, Notizen, Pixelwerkstatt. Zum Schluss einmal **aus- und wieder einloggen**. Ziel ist Sicherheit, nicht Vollständigkeit. Wer schnell ist, hilft den Nachbarn.
 
 ---
 
@@ -160,10 +159,9 @@ Je Workflow: Situation & Problem (5') → Schritt für Schritt gemeinsam, am Bea
 | 3 | **Chat** | Direktnachricht an die neue Kollegin: Willkommensgruß + alle Links + kurze Erklärungen |
 | 4 | **Medienecke** | Relevante Einarbeitungsmaterialien und Fortbildungsempfehlungen raussuchen |
 | 5 | **Kurse** | Passenden Einführungskurs empfehlen → Link teilen |
-| 6 | **Lesezeichen** | Wichtige Seiten als Lesezeichen auf dem Dashboard anlegen (Tipp zeigen) |
 
 **Rollen:** Mentorin · Leitung (Erstzugang)  
-**Output:** 1 Willkommensdokument + 1 QR + 1 DM im Chat + Kursliste + Lesezeichen  
+**Output:** 1 Willkommensdokument + 1 QR + 1 DM im Chat + Kursliste  
 **Nutzen:** Neue Kolleg:in findet sich selbstständig zurecht – weniger Erklärungsaufwand im Alltag.
 
 ---
@@ -194,7 +192,7 @@ Je Workflow: Situation & Problem (5') → Schritt für Schritt gemeinsam, am Bea
 | 1 | Fachwissen ins Team bringen | Medienecke → Kurzlink → Chat → Termine → Meeting | Fachkraft findet Material, initiiert Team-Austausch |
 | 2 | Teamsitzung digital vorbereiten | Notizen → Kurzlink → Chat → Termine → (Meeting) | Leitung organisiert Teamsitzung kollaborativ |
 | 3 | Elternabend hybrid organisieren | Medienecke → Notizen → Kurzlink → Termine → Meeting → Chat | Team plant themenbezogenen Elternabend |
-| 4 | Neue Kolleg:in einarbeiten | Notizen → Kurzlink → Chat → Medienecke → Kurse → Lesezeichen | Team gestaltet digitales Onboarding |
+| 4 | Neue Kolleg:in einarbeiten | Notizen → Kurzlink → Chat → Medienecke → Kurse | Team gestaltet digitales Onboarding |
 
 ---
 
@@ -218,7 +216,7 @@ Je Workflow: Situation & Problem (5') → Schritt für Schritt gemeinsam, am Bea
 ### Skalierung auf einen Blick
 | Situation | Anpassung |
 |---|---|
-| Registrierung dauert länger | Block 3 auf 20' kürzen (Kurse/Lesezeichen weglassen) |
+| Registrierung dauert länger | Block 3 auf 20' kürzen (Kurse/Pixelwerkstatt weglassen) |
 | Gruppe ist schnell | Runde 2: eigene Variante eines Workflows für die eigene Kita bauen |
 | Zeitdruck in Runde 2 | Jede Gruppe nur ein Workflow, im Chat vorstellen |
 | Wenige Teilnehmende | Runde 2 als eine Gruppe am Beamer-iPad |
@@ -251,9 +249,10 @@ Chat:                    https://chat.kita.bayern/
 Meeting:                 https://meeting.kita.bayern/
 Medienecke:              https://mediensuche.kita.bayern/
 Kurse:                   https://kurse.kita.bayern/
-Kurzlinks & QR:          https://link.kita.bayern/
 Termine & Umfragen:      https://termine.kita.bayern/
+Kurzlinks & QR:          https://link.kita.bayern/
 Notizen:                 https://notizen.kita.bayern/
+Pixelwerkstatt:          https://www.pixelwerkstatt.kita.bayern/
 Starthilfe:              starthilfe@kita.bayern
 ```
 

@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="favicon.ico" type="image/x-icon">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moderationsplan – Der digitale Werkzeugkoffer für die Kita</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --ink: #3A3A3A; --ink-soft: #6A6A6A; --ink-faint: #9A9A9A;
+  --paper: #F4EEE6; --beige: #E9DFD2; --white: #ffffff; --border: #BFC5C9;
+  --sage: #9DB8A5; --blue: #8FA9C4; --terra: #C8927B; --mustard: #D4B46A;
+  --sage-l: #E8F1EC; --blue-l: #E7EEF6; --terra-l: #F3E4DF; --mustard-l: #F2E8CF;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 9.8pt;
+  line-height: 1.45;
+  color: var(--ink);
+  background: var(--beige);
+}
+
+.doc {
+  width: 210mm;
+  margin: 10mm auto;
+  padding: 14mm 15mm;
+  background: var(--paper);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+h1, h2 { font-family: 'Fraunces', serif; font-weight: 900; line-height: 1.12; }
+h1 { font-size: 28pt; }
+h2 { font-size: 15pt; margin-bottom: 6px; break-after: avoid; }
+h3 { font-size: 10.5pt; font-weight: 700; margin: 8px 0 4px; break-after: avoid; }
+p { margin-bottom: 5px; }
+ul, ol { padding-left: 17px; }
+li { margin-bottom: 3px; }
+strong { font-weight: 700; }
+code, .mono { font-family: 'Courier New', monospace; font-size: 8.8pt; }
+
+section { margin-top: 9mm; }
+.page-break { break-before: page; }
+.keep { break-inside: avoid; }
+
+.eyebrow {
+  font-size: 8.5pt; font-weight: 700; letter-spacing: 0.09em;
+  text-transform: uppercase; color: var(--terra);
+}
+.section-label {
+  font-size: 8pt; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-faint); margin-bottom: 2px;
+}
+
+/* ---------- Kopf ---------- */
+.hero { display: flex; justify-content: space-between; align-items: flex-end; gap: 8mm;
+  border-bottom: 2px solid var(--blue); padding-bottom: 5mm; }
+.hero .claim { font-size: 12pt; color: var(--ink-soft); margin-top: 6px; }
+.hero img { width: 46mm; flex-shrink: 0; }
+
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 5mm; }
+.fact { background: var(--white); border: 1px solid var(--border); border-radius: 7px; padding: 6px 9px; }
+.fact .k { font-size: 7.5pt; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-faint); }
+.fact .v { font-size: 9.3pt; font-weight: 500; }
+.fact.wide { grid-column: span 3; }
+
+.motto {
+  margin-top: 5mm; padding: 7px 12px; border-left: 4px solid var(--mustard);
+  background: var(--mustard-l); border-radius: 0 7px 7px 0;
+  font-family: 'Fraunces', serif; font-weight: 700; font-size: 11.5pt;
+}
+
+/* ---------- Tabellen ---------- */
+table { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--white);
+  border: 1px solid var(--border); border-radius: 7px; overflow: hidden; font-size: 9pt; }
+th { text-align: left; font-size: 7.8pt; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+  color: var(--ink-soft); background: var(--beige); padding: 5px 8px; }
+td { padding: 5px 8px; border-top: 1px solid #E3E0DA; vertical-align: top; }
+tr { break-inside: avoid; }
+td.num, th.num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* Agenda */
+.agenda td.time { white-space: nowrap; font-weight: 600; font-variant-numeric: tabular-nums; width: 24mm; }
+.agenda td.dur { white-space: nowrap; color: var(--ink-soft); width: 11mm; text-align: right; }
+.agenda td.blk { white-space: nowrap; font-weight: 700; width: 20mm; }
+.agenda tr.pause td { background: var(--paper); color: var(--ink-soft); font-style: italic; }
+.agenda tr.b1 td.blk { box-shadow: inset 4px 0 0 var(--blue); }
+.agenda tr.b2 td.blk, .agenda tr.b3 td.blk { box-shadow: inset 4px 0 0 var(--sage); }
+.agenda tr.b4 td.blk, .agenda tr.b5 td.blk { box-shadow: inset 4px 0 0 var(--terra); }
+.agenda tr.b6 td.blk { box-shadow: inset 4px 0 0 var(--mustard); }
+.note { font-size: 8.5pt; color: var(--ink-soft); margin-top: 4px; }
+
+/* Dienste */
+.yes { color: #4E7A5B; font-weight: 700; }
+.no { color: var(--terra); font-weight: 700; }
+
+/* ---------- Block-Karten ---------- */
+.block {
+  break-inside: avoid; background: var(--white); border: 1px solid var(--border);
+  border-radius: 8px; margin-bottom: 5mm; overflow: hidden;
+}
+.block-head { display: flex; align-items: baseline; gap: 10px; padding: 7px 12px; background: var(--blue-l);
+  border-bottom: 1px solid var(--border); }
+.block-head .nr { font-family: 'Fraunces', serif; font-weight: 900; font-size: 18pt; line-height: 1; color: var(--blue); }
+.block-head h3 { margin: 0; font-size: 11.5pt; flex: 1; }
+.block-head .when { font-size: 8.8pt; font-weight: 600; color: var(--ink-soft); white-space: nowrap; }
+.block.c-sage .block-head { background: var(--sage-l); } .block.c-sage .nr { color: var(--sage); }
+.block.c-terra .block-head { background: var(--terra-l); } .block.c-terra .nr { color: var(--terra); }
+.block.c-mustard .block-head { background: var(--mustard-l); } .block.c-mustard .nr { color: var(--mustard); }
+.block-body { padding: 8px 12px 9px; }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 8.5pt; color: var(--ink-soft); margin-bottom: 6px; }
+.meta b { color: var(--ink); font-weight: 600; }
+
+.steps { list-style: none; padding: 0; counter-reset: s; }
+.steps li { counter-increment: s; display: flex; gap: 8px; padding: 3px 0; border-bottom: 1px dashed #E3E0DA; }
+.steps li:last-child { border-bottom: none; }
+.steps li::before { content: counter(s); flex-shrink: 0; width: 17px; height: 17px; border-radius: 50%;
+  background: var(--beige); font-size: 8pt; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+.steps li .t { margin-left: auto; padding-left: 8px; white-space: nowrap; font-weight: 600; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+
+.flow { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 4px 0; }
+.flow span { background: var(--paper); border: 1px solid var(--border); border-radius: 14px; padding: 1px 9px; font-size: 8.6pt; font-weight: 600; }
+.flow i { font-style: normal; color: var(--ink-faint); }
+
+.roles { display: flex; gap: 5px; flex-wrap: wrap; margin: 4px 0; }
+.roles span { background: var(--terra-l); border-radius: 4px; padding: 2px 8px; font-size: 8.6pt; font-weight: 600; }
+
+.tip { font-size: 8.8pt; background: var(--paper); border-radius: 6px; padding: 5px 9px; margin-top: 6px; }
+.tip b { color: var(--terra); }
+
+/* ---------- Workflows ---------- */
+.wf { break-inside: avoid; background: var(--white); border: 1px solid var(--border); border-radius: 8px;
+  overflow: hidden; margin-bottom: 5mm; border-top: 5px solid var(--c); }
+.wf.w1 { --c: var(--sage); --cl: var(--sage-l); }
+.wf.w2 { --c: var(--blue); --cl: var(--blue-l); }
+.wf.w3 { --c: var(--terra); --cl: var(--terra-l); }
+.wf.w4 { --c: var(--mustard); --cl: var(--mustard-l); }
+.wf-head { padding: 7px 12px 6px; background: var(--cl); }
+.wf-head .k { font-size: 7.8pt; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+.wf-head h3 { margin: 0; font-family: 'Fraunces', serif; font-weight: 900; font-size: 13pt; }
+.wf-body { padding: 7px 12px 9px; }
+.wf .scen { font-size: 9pt; font-style: italic; color: var(--ink-soft); margin-bottom: 6px; }
+.wf table { border-radius: 6px; font-size: 8.8pt; }
+.wf td.svc { font-weight: 700; white-space: nowrap; width: 24mm; }
+.wf td.nr { width: 7mm; text-align: center; font-weight: 700; color: var(--ink-soft); }
+.wf-foot { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 8px; margin-top: 7px; font-size: 8.6pt; }
+.wf-foot .k { font-size: 7.5pt; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-faint); }
+
+/* ---------- Hinweise ---------- */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+.box { break-inside: avoid; background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; }
+.box.warn { background: var(--terra-l); border-color: #E2C6BA; }
+.box.info { background: var(--sage-l); border-color: #C9DACF; }
+
+.prog { list-style: none; padding: 0; counter-reset: p; }
+.prog li { counter-increment: p; display: grid; grid-template-columns: 20px 1fr; gap: 6px; margin-bottom: 4px; }
+.prog li::before { content: counter(p); font-family: 'Fraunces', serif; font-weight: 900; font-size: 12pt; color: var(--blue); line-height: 1.1; }
+.prog li small { color: var(--ink-faint); font-size: 8.3pt; }
+
+.progbar { list-style: none; padding: 0; counter-reset: p; display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+.progbar li { counter-increment: p; background: var(--white); border: 1px solid var(--border); border-top: 4px solid var(--blue);
+  border-radius: 6px; padding: 5px 7px; font-size: 8.6pt; line-height: 1.25; margin: 0; }
+.progbar li:nth-child(2), .progbar li:nth-child(3) { border-top-color: var(--sage); }
+.progbar li:nth-child(4), .progbar li:nth-child(5) { border-top-color: var(--terra); }
+.progbar li:nth-child(6) { border-top-color: var(--mustard); }
+.progbar li::before { content: counter(p); display: block; font-family: 'Fraunces', serif; font-weight: 900; font-size: 13pt; color: var(--ink-faint); }
+.progbar small { display: block; color: var(--ink-soft); font-size: 7.8pt; margin-top: 2px; }
+.checklist { list-style: none; padding: 0; columns: 2; column-gap: 7mm; }
+.checklist li { display: flex; gap: 7px; break-inside: avoid; margin-bottom: 5px; }
+.check { flex-shrink: 0; width: 12px; height: 12px; margin-top: 2px; border: 1.5px solid var(--ink-faint); border-radius: 2px; background: var(--white); }
+
+.links { display: grid; grid-template-columns: auto 1fr; gap: 3px 14px; font-size: 9pt; }
+.links dt { font-weight: 600; }
+.links dd { font-family: 'Courier New', monospace; font-size: 8.8pt; }
+
+footer { margin-top: 8mm; padding-top: 4px; border-top: 1px solid var(--border); font-size: 8pt; color: var(--ink-faint); text-align: center; }
+
+@page {
+  size: A4;
+  margin: 12mm 14mm 14mm;
+  @bottom-left { content: "Moderationsplan · Digitaler Werkzeugkoffer · 10.12.2026"; font-family: 'DM Sans', sans-serif; font-size: 7.5pt; color: #9A9A9A; }
+  @bottom-right { content: counter(page) " / " counter(pages); font-family: 'DM Sans', sans-serif; font-size: 7.5pt; color: #9A9A9A; }
+}
+
+@media print {
+  body { background: none; }
+  .doc { width: auto; margin: 0; padding: 0; box-shadow: none; background: none; }
+}
+</style>
+</head>
+<body>
+<main class="doc">
+
+<!-- ================= Kopf ================= -->
+<header class="hero">
+  <div>
+    <div class="eyebrow">Moderationsplan · 10.12.2026 · Pixelwerkstatt Amberg</div>
+    <h1>Der digitale Werkzeugkoffer für die Kita</h1>
+    <p class="claim">Anwendungen kennenlernen, ausprobieren und direkt nutzen</p>
+  </div>
+  <img src="material/pixelchen/Moderation.svg" alt="">
+</header>
+
+<div class="facts">
+  <div class="fact"><div class="k">Datum &amp; Zeit</div><div class="v">10.12.2026, 09:00–15:00 Uhr</div></div>
+  <div class="fact"><div class="k">Ort</div><div class="v">Pixelwerkstatt Amberg</div></div>
+  <div class="fact"><div class="k">Referierende</div><div class="v">Tanja Hanelt, Michael Kohl</div></div>
+  <div class="fact"><div class="k">Format</div><div class="v">Hybrid: 60 Min. Livestream (kostenlos, ohne Anmeldung), danach Workshop vor Ort</div></div>
+  <div class="fact"><div class="k">Zielgruppe</div><div class="v">Fachkräfte und Leitungen aus verschiedenen Kitas (meist noch ohne KITA HUB-Konto)</div></div>
+  <div class="fact"><div class="k">Pausen</div><div class="v">2× 15 Min. Kaffee + 45 Min. Mittag</div></div>
+  <div class="fact wide"><div class="k">Takeaway</div><div class="v">Eigenes Konto · vier selbst durchgespielte Workflows · Chatgruppe für zwei Monate · Team-Notiz für die eigene Kita</div></div>
+</div>
+
+<div class="motto">„Nur aktive und regelmäßige Nutzung macht Sinn.“</div>
+
+<!-- ================= Agenda ================= -->
+<section>
+  <div class="section-label">Gesamtüberblick</div>
+  <h2>Agenda</h2>
+  <table class="agenda">
+    <thead><tr><th>Zeit</th><th class="num">Dauer</th><th>Block</th><th>Inhalt</th><th>Methode</th></tr></thead>
+    <tbody>
+      <tr class="b1"><td class="time">09:00–10:00</td><td class="dur">60'</td><td class="blk">Block 1</td><td>Livestream: KITA HUB, Dienste, 2 Workflows in Kurzform</td><td>Vortrag (Stream), TN vor Ort schauen mit</td></tr>
+      <tr class="pause"><td class="time">10:00–10:15</td><td class="dur">15'</td><td class="blk">☕ Pause</td><td>Umbau Stream → Workshop</td><td></td></tr>
+      <tr class="b2"><td class="time">10:15–10:45</td><td class="dur">30'</td><td class="blk">Block 2</td><td>Start vor Ort: Konto, Chatgruppe, Umfrage, Notizdokument, Abstimmung</td><td>Plenum + Einzelarbeit</td></tr>
+      <tr class="b3"><td class="time">10:45–11:15</td><td class="dur">30'</td><td class="blk">Block 3</td><td>Dienstepass mit Screenshots, Aus-/Einloggen üben</td><td>Einzelarbeit</td></tr>
+      <tr class="b4"><td class="time">11:15–12:00</td><td class="dur">45'</td><td class="blk">Block 4a</td><td>Runde 1: Workflow A gemeinsam</td><td>Begleitete Praxis</td></tr>
+      <tr class="pause"><td class="time">12:00–12:45</td><td class="dur">45'</td><td class="blk">🍽 Mittag</td><td></td><td></td></tr>
+      <tr class="b4"><td class="time">12:45–13:30</td><td class="dur">45'</td><td class="blk">Block 4b</td><td>Runde 1: Workflow B gemeinsam</td><td>Begleitete Praxis</td></tr>
+      <tr class="pause"><td class="time">13:30–13:45</td><td class="dur">15'</td><td class="blk">☕ Pause</td><td></td><td></td></tr>
+      <tr class="b5"><td class="time">13:45–14:30</td><td class="dur">45'</td><td class="blk">Block 5</td><td>Runde 2: Workflow C + D, eine Person am iPad, andere beraten</td><td>Kleingruppen</td></tr>
+      <tr class="b6"><td class="time">14:30–15:00</td><td class="dur">30'</td><td class="blk">Block 6</td><td>Reflexion, Team-Notiz in Markdown, Abschluss</td><td>Einzel → Plenum</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Workflow A–D = Reihenfolge aus der Abstimmung in Block 2.</p>
+</section>
+
+<!-- ================= Dienste ================= -->
+<section class="keep page-break" style="margin-top:0">
+  <div class="section-label">Auf einen Blick</div>
+  <h2>Die Dienste des KITA HUB</h2>
+  <p class="note" style="margin:0 0 5px">Start: <span class="mono">kita.bayern/webapp</span> · Einmal anmelden – alle Dienste nutzen (Single Sign-On)</p>
+  <table>
+    <thead><tr><th>Dienst</th><th>URL</th><th>Funktion</th><th>Account nötig?</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Chat</strong></td><td class="mono">chat.kita.bayern</td><td>Teamkommunikation in Kanälen &amp; DMs</td><td><span class="yes">Ja</span></td></tr>
+      <tr><td><strong>Meeting</strong></td><td class="mono">meeting.kita.bayern</td><td>Videokonferenzen (BBB)</td><td>Erstellen: <span class="yes">Ja</span> · Teilnehmen: <span class="no">Nein</span></td></tr>
+      <tr><td><strong>Medienecke</strong></td><td class="mono">mediensuche.kita.bayern</td><td>Geprüfte OER-Materialien finden</td><td><span class="no">Nein</span></td></tr>
+      <tr><td><strong>Kurse</strong></td><td class="mono">kurse.kita.bayern</td><td>Online-Fortbildungen</td><td>Teils offen ohne Account</td></tr>
+      <tr><td><strong>Termine</strong></td><td class="mono">termine.kita.bayern</td><td>Terminumfragen &amp; Abstimmungen</td><td><span class="no">Nein</span></td></tr>
+      <tr><td><strong>Kurzlink</strong></td><td class="mono">link.kita.bayern</td><td>Links kürzen + QR-Codes erstellen</td><td>Verwalten: <span class="yes">Ja</span> · Kürzen: <span class="no">Nein</span></td></tr>
+      <tr><td><strong>Notizen</strong></td><td class="mono">notizen.kita.bayern</td><td>Kollaborative Dokumente &amp; Protokolle</td><td>Speichern: <span class="yes">Ja</span> · Gast: <span class="no">Nein</span></td></tr>
+      <tr><td><strong>Pixelwerkstatt</strong></td><td class="mono">pixelwerkstatt.kita.bayern</td><td>Vor-Ort-Veranstaltungen buchen</td><td>–</td></tr>
+      <tr><td><strong>Leichte Linse</strong></td><td>–</td><td>Kinderfreundliche Kamera-App</td><td>–</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ================= Ablauf im Detail ================= -->
+<section>
+  <div class="section-label">Ablauf im Detail</div>
+  <h2>Die Blöcke</h2>
+
+  <div class="block">
+    <div class="block-head"><span class="nr">1</span><h3>Livestream: KITA HUB vorstellen</h3><span class="when">09:00–10:00 · 60'</span></div>
+    <div class="block-body">
+      <div class="meta"><span><b>Leitung:</b> Tanja (PowerPoint)</span><span><b>Material:</b> <code>material/livestream-aufgaben.html</code></span></div>
+      <ul>
+        <li>Was ist der KITA HUB? (IFP, Open Source, DSGVO, kostenlos, ein Login für alle Dienste)</li>
+        <li>Dienste vorstellen. <strong>Zu jedem Dienst eine Mitmach-Aufgabe für die Online-Teilnehmenden</strong> einblenden (z. B. Chat: 1. Schritt …, 2. Schritt …). Die TN vor Ort machen diese Aufgaben später im Dienstepass.</li>
+        <li>Dienste verknüpfen: <strong>zwei Workflows</strong> in abgespeckter Form mit Screenshots beschreiben, <strong>nicht live durchführen</strong> (Auswahl trifft Tanja; Kurzfassungen aller vier in den Livestream-Aufgaben).</li>
+        <li>Hinweis: „Nur aktive und regelmäßige Nutzung macht Sinn.“</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="block c-sage">
+    <div class="block-head"><span class="nr">2</span><h3>Start vor Ort</h3><span class="when">10:15–10:45 · 30'</span></div>
+    <div class="block-body">
+      <div class="meta"><span><b>Material:</b> <code>material/checkliste-vor-ort.html</code></span></div>
+      <ol class="steps">
+        <li><span>KITA HUB-Konto anlegen (eigenes Gerät oder Leih-iPad)</span><span class="t">10'</span></li>
+        <li><span>Der <strong>Chatgruppe des Tages</strong> beitreten (QR an der Wand; bleibt zwei Monate offen)</span><span class="t">5'</span></li>
+        <li><span>Umfrage: In welcher Funktion bist du hier? Was erwartest du heute?</span><span class="t">5'</span></li>
+        <li><span><strong>Gemeinsames Notizdokument</strong> öffnen (Fragen, Ergebnis-Links, Erkenntnisse)</span><span class="t">3'</span></li>
+        <li><span>Abstimmung über die <strong>Reihenfolge der vier Workflows</strong> auf termine.kita.bayern, Link im Chat. Zugleich ein Beispiel für verknüpfte Dienste</span><span class="t">7'</span></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="block c-sage">
+    <div class="block-head"><span class="nr">3</span><h3>Dienstepass</h3><span class="when">10:45–11:15 · 30'</span></div>
+    <div class="block-body">
+      <div class="meta"><span><b>Material:</b> Arbeitsblatt S. 2–3 (mit Screenshots)</span><span><b>Methode:</b> Einzelarbeit</span></div>
+      <p>Acht Mini-Aufgaben:</p>
+      <div class="flow"><span>Chat</span><span>Meeting</span><span>Medienecke</span><span>Kurse</span><span>Termine</span><span>Kurzlink &amp; QR</span><span>Notizen</span><span>Pixelwerkstatt</span></div>
+      <p>Zum Schluss einmal <strong>aus- und wieder einloggen</strong>.</p>
+      <div class="tip"><b>Ziel:</b> Sicherheit, nicht Vollständigkeit. Wer schnell ist, hilft den Nachbarn.</div>
+    </div>
+  </div>
+
+  <div class="block c-terra">
+    <div class="block-head"><span class="nr">4</span><h3>Runde 1: zwei Workflows gemeinsam</h3><span class="when">11:15–12:00 (WF A) · 12:45–13:30 (WF B)</span></div>
+    <div class="block-body">
+      <div class="meta"><span><b>Methode:</b> Begleitete Praxis</span></div>
+      <p>Je Workflow:</p>
+      <ol class="steps">
+        <li><span>Situation &amp; Problem</span><span class="t">5'</span></li>
+        <li><span>Schritt für Schritt gemeinsam, am Beamer mitgezeigt</span><span class="t">30'</span></li>
+        <li><span>Ergebnis-Link in die Chatgruppe, kurz „leicht / schwer“</span><span class="t">10'</span></li>
+      </ol>
+      <div class="tip"><b>Vor jedem Workflow:</b> aus- und wieder einloggen.</div>
+    </div>
+  </div>
+
+  <div class="block c-terra">
+    <div class="block-head"><span class="nr">5</span><h3>Runde 2: zwei Workflows in Kleingruppen</h3><span class="when">13:45–14:30 · 45'</span></div>
+    <div class="block-body">
+      <div class="meta"><span><b>Material:</b> <code>material/rollenkarten.html</code></span><span><b>Methode:</b> Kleingruppen</span></div>
+      <p>Gemischte Gruppen à 3 Personen, Rollen:</p>
+      <div class="roles"><span>iPad-Bedienung</span><span>Beratung</span><span>Chat &amp; Ergebnis</span></div>
+      <ul>
+        <li>Eine Person bedient das iPad, die anderen beraten. Beim zweiten Workflow werden die Rollen getauscht (vorher aus- und einloggen).</li>
+        <li>Ergebnis jeweils <strong>als Link in die Chatgruppe</strong>. Zum Schluss 2–3 Ergebnisse am Beamer öffnen.</li>
+      </ul>
+      <div class="tip"><b>Bei Zeitdruck:</b> Jede Gruppe macht nur einen Workflow.</div>
+    </div>
+  </div>
+
+  <div class="block c-mustard">
+    <div class="block-head"><span class="nr">6</span><h3>Reflexion &amp; Abschluss</h3><span class="when">14:30–15:00 · 30'</span></div>
+    <div class="block-body">
+      <div class="meta"><span><b>Material:</b> Arbeitsblatt S. 8, Ausdruck „I love Markdown“ (Medienecke)</span></div>
+      <ol class="steps">
+        <li><span><strong>Reflexion allein:</strong> Diese Frage habe ich noch … / Darauf achte ich … / Dabei hilft mir der KITA HUB … / Wo sehe ich den KITA HUB in meinem Alltag … / Was hilft mir wirklich …</span><span class="t">8'</span></li>
+        <li><span><strong>Runde:</strong> Was nehme ich mit für meine Kita? Wie macht der KITA HUB für uns Sinn? Offene Fragen ins gemeinsame Notizdokument.</span><span class="t">10'</span></li>
+        <li><span><strong>Team-Notiz:</strong> Wie kommuniziere ich das an mein Team? → eigene Notiz auf notizen.kita.bayern mit Markdown-Grundlagen anlegen.</span><span class="t">8'</span></li>
+        <li><span><strong>Abschluss:</strong> Chatgruppe bleibt zwei Monate offen, Evaluationslink, Leih-iPads abmelden.</span><span class="t">4'</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Workflows ================= -->
+<section class="page-break" style="margin-top:0">
+  <div class="section-label">Praxisteil</div>
+  <h2>Die vier Workflows</h2>
+
+  <article class="wf w1">
+    <div class="wf-head"><div class="k">Workflow 1</div><h3>Fachwissen ins Team bringen</h3></div>
+    <div class="wf-body">
+      <p class="scen">Eine Fachkraft entdeckt in der Medienecke spannendes Material zum Thema „Inklusion“ und möchte es mit dem Team teilen und besprechen.</p>
+      <table>
+        <tbody>
+          <tr><td class="nr">1</td><td class="svc">Medienecke</td><td>Material zu „Inklusion“ suchen → Link kopieren</td></tr>
+          <tr><td class="nr">2</td><td class="svc">Kurzlink</td><td>Sprechenden Kurzlink + QR-Code erstellen (z. B. <code>link.kita.bayern/inklusion-material</code>)</td></tr>
+          <tr><td class="nr">3</td><td class="svc">Chat</td><td>Neuen Kanal „Inklusion im Kita-Alltag“ erstellen → QR + Link + kurze Beschreibung posten</td></tr>
+          <tr><td class="nr">4</td><td class="svc">Termine</td><td>Terminumfrage für ein 30-Min-Austauschtreffen erstellen → Link im Chat-Kanal teilen</td></tr>
+          <tr><td class="nr">5</td><td class="svc">Meeting</td><td>Zum vereinbarten Termin Meeting-Link erstellen und im Kanal fixieren</td></tr>
+        </tbody>
+      </table>
+      <div class="wf-foot">
+        <div><div class="k">Rollen</div>Materialscout · Moderator:in · Organizer</div>
+        <div><div class="k">Output</div>1 Chatraum + 1 Kurzlink + 1 QR + 1 Terminumfrage + 1 Meeting-Link</div>
+        <div><div class="k">Nutzen</div>Team kennt Material, Termin steht, Austausch findet statt – alles an einem Ort.</div>
+      </div>
+    </div>
+  </article>
+
+  <article class="wf w2">
+    <div class="wf-head"><div class="k">Workflow 2</div><h3>Teamsitzung digital vorbereiten und dokumentieren</h3></div>
+    <div class="wf-body">
+      <p class="scen">Die Kitaleitung bereitet die nächste Teamsitzung vor, sammelt vorab Themen und protokolliert die Ergebnisse gemeinsam.</p>
+      <table>
+        <tbody>
+          <tr><td class="nr">1</td><td class="svc">Notizen</td><td>Dokument „Teamsitzung [Datum]“ anlegen: Tagesordnung, Entscheidungen, Aufgaben (Wer/Was/Bis), Linksammlung</td></tr>
+          <tr><td class="nr">2</td><td class="svc">Kurzlink</td><td>QR-Code zum Notizen-Dokument erstellen (optional: ausdrucken &amp; aushängen)</td></tr>
+          <tr><td class="nr">3</td><td class="svc">Chat</td><td>Link zur Agenda im Team-Kanal posten + Bitte um Themenvorschläge</td></tr>
+          <tr><td class="nr">4</td><td class="svc">Notizen</td><td>Kolleg:innen ergänzen Themenvorschläge direkt im Dokument (gleichzeitig, kollaborativ)</td></tr>
+          <tr><td class="nr">5</td><td class="svc">Termine</td><td>Terminumfrage für die Sitzung erstellen → Link in den Chat</td></tr>
+          <tr><td class="nr">6</td><td class="svc">Meeting</td><td>Falls nötig (z. B. Teilzeit/Schicht): Meeting-Link erstellen, in Notiz + Chat ergänzen</td></tr>
+        </tbody>
+      </table>
+      <div class="wf-foot">
+        <div><div class="k">Rollen</div>Orga (Leitung) · alle kommentieren/editieren</div>
+        <div><div class="k">Output</div>1 lebendes Protokoll + Aufgabenliste + Link-Hub im Chat</div>
+        <div><div class="k">Nutzen</div>Planung bleibt nicht in Köpfen oder E-Mails – Transparenz und Mindestdokumentation.</div>
+      </div>
+    </div>
+  </article>
+
+  <article class="wf w3">
+    <div class="wf-head"><div class="k">Workflow 3</div><h3>Elternabend oder Trägeraustausch hybrid organisieren</h3></div>
+    <div class="wf-body">
+      <p class="scen">Das Team plant einen thematischen Elternabend zum Thema „Medienerziehung“ und möchte Eltern vorab informieren und einbinden.</p>
+      <table>
+        <tbody>
+          <tr><td class="nr">1</td><td class="svc">Medienecke</td><td>Material zu „Medienerziehung“ für Eltern recherchieren</td></tr>
+          <tr><td class="nr">2</td><td class="svc">Notizen</td><td>Planungsdokument anlegen: Ablauf, Verantwortlichkeiten, Materialliste, Agenda</td></tr>
+          <tr><td class="nr">3</td><td class="svc">Kurzlink</td><td>QR-Code zu einer Eltern-Ressource aus der Medienecke erstellen</td></tr>
+          <tr><td class="nr">4</td><td class="svc">Termine</td><td>Terminumfrage für den Elternabend erstellen (kein Account nötig – auch Eltern können abstimmen)</td></tr>
+          <tr><td class="nr">5</td><td class="svc">Meeting</td><td>Meeting-Link erstellen (Eltern nehmen per Link teil, kein Account nötig)</td></tr>
+          <tr><td class="nr">6</td><td class="svc">Chat</td><td>Alles im Team-Kanal bündeln: QR-Code, Terminlink, Planungsdokument, Meeting-Link</td></tr>
+        </tbody>
+      </table>
+      <div class="wf-foot">
+        <div><div class="k">Rollen</div>Elternkommunikation · Moderator:in · Technikbegleitung</div>
+        <div><div class="k">Output</div>1 Terminlink + 1 Agenda-Notiz + 1 Meeting-Link + 2 Kurzlinks + 2 QR-Codes</div>
+        <div><div class="k">Nutzen</div>Infos gehen nicht im Postfach unter – stabiler Link/QR, der bleibt.</div>
+      </div>
+    </div>
+  </article>
+
+  <article class="wf w4">
+    <div class="wf-head"><div class="k">Workflow 4</div><h3>Neue Kolleg:in einarbeiten (Digitales Onboarding)</h3></div>
+    <div class="wf-body">
+      <p class="scen">Eine neue Ergänzungskraft beginnt. Das Team möchte ihr den Einstieg erleichtern und wichtige Informationen digital bündeln.</p>
+      <table>
+        <tbody>
+          <tr><td class="nr">1</td><td class="svc">Notizen</td><td>Willkommensdokument erstellen: wichtige Infos, Ansprechpersonen, Abläufe, Hausregeln</td></tr>
+          <tr><td class="nr">2</td><td class="svc">Kurzlink</td><td>QR-Code zum Willkommensdokument erstellen (z. B. ausdrucken &amp; aushängen)</td></tr>
+          <tr><td class="nr">3</td><td class="svc">Chat</td><td>Direktnachricht an die neue Kollegin: Willkommensgruß + alle Links + kurze Erklärungen</td></tr>
+          <tr><td class="nr">4</td><td class="svc">Medienecke</td><td>Relevante Einarbeitungsmaterialien und Fortbildungsempfehlungen raussuchen</td></tr>
+          <tr><td class="nr">5</td><td class="svc">Kurse</td><td>Passenden Einführungskurs empfehlen → Link teilen</td></tr>
+        </tbody>
+      </table>
+      <div class="wf-foot">
+        <div><div class="k">Rollen</div>Mentorin · Leitung (Erstzugang)</div>
+        <div><div class="k">Output</div>1 Willkommensdokument + 1 QR + 1 DM im Chat + Kursliste</div>
+        <div><div class="k">Nutzen</div>Neue Kolleg:in findet sich selbstständig zurecht – weniger Erklärungsaufwand im Alltag.</div>
+      </div>
+    </div>
+  </article>
+
+  <div class="keep">
+    <h3>Takeaway-Übersicht</h3>
+    <table>
+      <thead><tr><th>Nr.</th><th>Workflow</th><th>Dienste</th><th>Typische Situation</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1</strong></td><td>Fachwissen ins Team bringen</td><td>Medienecke → Kurzlink → Chat → Termine → Meeting</td><td>Fachkraft findet Material, initiiert Team-Austausch</td></tr>
+        <tr><td><strong>2</strong></td><td>Teamsitzung digital vorbereiten</td><td>Notizen → Kurzlink → Chat → Termine → (Meeting)</td><td>Leitung organisiert Teamsitzung kollaborativ</td></tr>
+        <tr><td><strong>3</strong></td><td>Elternabend hybrid organisieren</td><td>Medienecke → Notizen → Kurzlink → Termine → Meeting → Chat</td><td>Team plant themenbezogenen Elternabend</td></tr>
+        <tr><td><strong>4</strong></td><td>Neue Kolleg:in einarbeiten</td><td>Notizen → Kurzlink → Chat → Medienecke → Kurse</td><td>Team gestaltet digitales Onboarding</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ================= Moderationshinweise ================= -->
+<section class="page-break" style="margin-top:0">
+  <div class="section-label">Für die Moderation</div>
+  <h2>Moderationshinweise</h2>
+
+  <h3>Didaktische Progression</h3>
+  <ol class="progbar">
+    <li><b>Kennenlernen</b><small>Livestream · B1</small></li>
+    <li><b>Ankommen im Tool</b><small>Konto, Chat, Abstimmung · B2</small></li>
+    <li><b>Nachmachen</b><small>Dienstepass · B3</small></li>
+    <li><b>Geführt anwenden</b><small>Runde 1 · B4</small></li>
+    <li><b>Selbst machen &amp; beraten</b><small>Runde 2 · B5</small></li>
+    <li><b>Übertragen</b><small>Reflexion, Team-Notiz · B6</small></li>
+  </ol>
+
+  <div class="grid2" style="margin-top:5mm">
+    <div class="box warn">
+      <h3 style="margin-top:0">Häufige Stolpersteine</h3>
+      <ul>
+        <li>Registrierung: Bestätigungs-E-Mail landet im Spam / kein Zugriff aufs Postfach am Gerät</li>
+        <li>Passwort vergessen nach dem Ausloggen → Aus-/Einloggen deshalb früh üben</li>
+        <li>Leih-iPads: am Ende unbedingt abmelden</li>
+        <li>Meeting-Raum erstellen braucht Konto; Teilnahme per Link ohne Konto möglich</li>
+        <li>Browser-Empfehlung für Meeting: Chrome oder Firefox (auf iPad: Safari testen)</li>
+      </ul>
+    </div>
+    <div class="keep">
+      <h3 style="margin-top:0">Skalierung auf einen Blick</h3>
+      <table>
+        <thead><tr><th>Situation</th><th>Anpassung</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Registrierung dauert länger</strong></td><td>Block 3 auf 20' kürzen (Kurse/Pixelwerkstatt weglassen)</td></tr>
+          <tr><td><strong>Gruppe ist schnell</strong></td><td>Runde 2: eigene Variante eines Workflows für die eigene Kita bauen</td></tr>
+          <tr><td><strong>Zeitdruck in Runde 2</strong></td><td>Jede Gruppe nur ein Workflow, im Chat vorstellen</td></tr>
+          <tr><td><strong>Wenige Teilnehmende</strong></td><td>Runde 2 als eine Gruppe am Beamer-iPad</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="box keep" style="margin-top:5mm">
+    <h3 style="margin-top:0">Materialcheckliste</h3>
+    <ul class="checklist">
+      <li><span class="check"></span><span>Livestream-Technik und Folien (Tanja), Link auf der Veranstaltungsseite</span></li>
+      <li><span class="check"></span><span>Chatgruppe des Tages vorab angelegt, QR-Code zum Beitreten ausgedruckt</span></li>
+      <li><span class="check"></span><span>Umfrage „Funktion &amp; Erwartungen“ vorbereitet</span></li>
+      <li><span class="check"></span><span>Gemeinsames Notizdokument angelegt</span></li>
+      <li><span class="check"></span><span>Termine-Abstimmung zur Reihenfolge der Workflows angelegt</span></li>
+      <li><span class="check"></span><span>Leih-iPads geladen und abgemeldet, WLAN-Daten zum Aushängen</span></li>
+      <li><span class="check"></span><span>Beamer/Bildschirm</span></li>
+      <li><span class="check"></span><span>Ausdrucke: Arbeitsblatt (A4) und Checkliste (A5) 1× pro Person</span></li>
+      <li><span class="check"></span><span>Rollenkarten (1 Set pro Gruppe), QR-Handout</span></li>
+      <li><span class="check"></span><span>„I love Markdown“ aus der Medienecke, 1× pro Person</span></li>
+      <li><span class="check"></span><span>Screenshots in <code>material/screenshots/</code> abgelegt</span></li>
+      <li><span class="check"></span><span>Kopfhörer für die Meeting-Aufgabe</span></li>
+      <li><span class="check"></span><span>Kontaktkarte: starthilfe@kita.bayern / +49 9621 96552 1991</span></li>
+    </ul>
+  </div>
+
+  <div class="grid2" style="margin-top:5mm">
+    <div class="box info">
+      <h3 style="margin-top:0">Nachbereitung</h3>
+      <ul class="checklist" style="columns:1">
+        <li><span class="check"></span><span>Alle Leih-iPads abmelden, Browserdaten löschen</span></li>
+        <li><span class="check"></span><span>Evaluationslink (LimeSurvey) in die Chatgruppe</span></li>
+        <li><span class="check"></span><span>Gemeinsames Notizdokument sichern und im Chat anheften</span></li>
+        <li><span class="check"></span><span>Chatgruppe zwei Monate begleiten (nach ca. 4 Wochen kurz nachfragen)</span></li>
+        <li><span class="check"></span><span>Kurznotiz für Paul: Was lief gut, was anpassen</span></li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3 style="margin-top:0">Direkte Links</h3>
+      <dl class="links">
+        <dt>KITA HUB Start</dt><dd>www.kita.bayern/webapp</dd>
+        <dt>Chat</dt><dd>chat.kita.bayern</dd>
+        <dt>Meeting</dt><dd>meeting.kita.bayern</dd>
+        <dt>Medienecke</dt><dd>mediensuche.kita.bayern</dd>
+        <dt>Kurse</dt><dd>kurse.kita.bayern</dd>
+        <dt>Termine</dt><dd>termine.kita.bayern</dd>
+        <dt>Kurzlinks &amp; QR</dt><dd>link.kita.bayern</dd>
+        <dt>Notizen</dt><dd>notizen.kita.bayern</dd>
+        <dt>Pixelwerkstatt</dt><dd>pixelwerkstatt.kita.bayern</dd>
+        <dt>Starthilfe</dt><dd>starthilfe@kita.bayern</dd>
+      </dl>
+    </div>
+  </div>
+
+  <footer>Erstellt für die Pixelwerkstatt – Der digitale Werkzeugkoffer für die Kita, 10.12.2026</footer>
+</section>
+
+</main>
+</body>
+</html>

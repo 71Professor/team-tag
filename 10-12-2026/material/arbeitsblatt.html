@@ -84,11 +84,14 @@ h3 { font-size: 10.5pt; font-weight: 700; margin: 10px 0 4px; }
 .namefeld { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
 
 /* Dienstepass */
-.pass { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.pass { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 9px; flex: 1; max-height: 215mm; }
 .task { background: var(--white); border: 1px solid var(--border); border-radius: 7px; padding: 7px 9px; display: flex; flex-direction: column; }
 .task-title { font-weight: 700; font-size: 10pt; display: flex; gap: 6px; align-items: center; }
 .task-url { font-size: 8pt; color: var(--ink-faint); margin-left: 19px; }
-.task ol { font-size: 9pt; padding-left: 18px; margin: 4px 0; }
+.task .lines .line { height: 26px; }
+.task-top { display: flex; gap: 9px; align-items: flex-start; }
+.tile { width: 30mm; height: 30mm; flex-shrink: 0; border-radius: 6px; object-fit: cover; }
+.task ol { font-size: 9.5pt; padding-left: 18px; margin: 4px 0; }
 .task .label { margin-top: auto; }
 
 /* Screenshot-Platzhalter: Bild in material/screenshots/ ablegen und
@@ -184,36 +187,52 @@ h3 { font-size: 10.5pt; font-weight: 700; margin: 10px 0 4px; }
 <!-- ============ Seite 2: Dienstepass I ============ -->
 <section class="page">
   <div class="page-head"><h2>Dienstepass</h2><span class="nr">10:45–11:15 · Seite 2</span></div>
-  <p class="sub">Jeder Dienst einmal in der Hand. Abhaken, wenn erledigt. Die Screenshots zeigen, wo du klicken musst. Zwischendurch einmal aus- und wieder einloggen.</p>
+  <p class="sub">Jeder Dienst einmal in der Hand. Abhaken, wenn erledigt. Die Bilder zeigen die Kachel, auf die du im Dashboard (kita.bayern/webapp) tippst. Zwischendurch einmal aus- und wieder einloggen.</p>
 
   <div class="pass">
     <div class="task">
-      <div class="task-title"><span class="check"></span>1 · Medienecke</div>
-      <div class="task-url">mediensuche.kita.bayern</div>
-      <ol><li>Material zu einem Thema deiner Kita suchen</li><li>Link kopieren</li></ol>
-      <div class="shot">Screenshot folgt<br>pass-1-medienecke.png</div>
-      <div class="label">Mein Thema:</div><div class="lines"><div class="line"></div></div>
+      <div class="task-top">
+        <img class="tile" src="screenshots/chat.png" alt="Kachel Chat im Dashboard">
+        <div>
+          <div class="task-title"><span class="check"></span>1 · Chat</div>
+          <div class="task-url">chat.kita.bayern</div>
+          <ol><li>Profil kurz ausfüllen</li><li>In der Chatgruppe des Tages Hallo sagen</li><li>Einer Person eine Direktnachricht schreiben</li></ol>
+        </div>
+      </div>
+      <div class="label">Direktnachricht an:</div><div class="lines"><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
     </div>
     <div class="task">
-      <div class="task-title"><span class="check"></span>2 · Kurzlink &amp; QR-Code</div>
-      <div class="task-url">link.kita.bayern</div>
-      <ol><li>Medienecke-Link einfügen, sprechenden Namen vergeben</li><li>QR-Code mit dem Handy testen</li></ol>
-      <div class="shot">Screenshot folgt<br>pass-2-kurzlink.png</div>
-      <div class="label">Mein Kurzlink:</div><div class="lines"><div class="line"></div></div>
+      <div class="task-top">
+        <img class="tile" src="screenshots/meeting.png" alt="Kachel Meeting im Dashboard">
+        <div>
+          <div class="task-title"><span class="check"></span>2 · Meeting</div>
+          <div class="task-url">meeting.kita.bayern</div>
+          <ol><li>Eigenen Raum anlegen</li><li>Mikrofon und Kamera testen</li><li>Einladungslink kopieren</li></ol>
+        </div>
+      </div>
+      <div class="label">Mein Raumname:</div><div class="lines"><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
     </div>
     <div class="task">
-      <div class="task-title"><span class="check"></span>3 · Termine</div>
-      <div class="task-url">termine.kita.bayern</div>
-      <ol><li>Terminumfrage mit 3 Vorschlägen anlegen</li><li>Link in die Chatgruppe des Tages posten</li></ol>
-      <div class="shot">Screenshot folgt<br>pass-3-termine.png</div>
-      <div class="label">Mein Terminlink:</div><div class="lines"><div class="line"></div></div>
+      <div class="task-top">
+        <img class="tile" src="screenshots/medienecke.png" alt="Kachel Medienecke im Dashboard">
+        <div>
+          <div class="task-title"><span class="check"></span>3 · Medienecke</div>
+          <div class="task-url">mediensuche.kita.bayern</div>
+          <ol><li>Material zu einem Thema deiner Kita suchen</li><li>Link kopieren</li></ol>
+        </div>
+      </div>
+      <div class="label">Mein Thema:</div><div class="lines"><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
     </div>
     <div class="task">
-      <div class="task-title"><span class="check"></span>4 · Notizen</div>
-      <div class="task-url">notizen.kita.bayern</div>
-      <ol><li>Neue Notiz anlegen, Überschrift mit <code>#</code></li><li>Notiz speichern und im Dashboard wiederfinden</li></ol>
-      <div class="shot">Screenshot folgt<br>pass-4-notizen.png</div>
-      <div class="label">Titel meiner Notiz:</div><div class="lines"><div class="line"></div></div>
+      <div class="task-top">
+        <img class="tile" src="screenshots/kurse.png" alt="Kachel Kurse im Dashboard">
+        <div>
+          <div class="task-title"><span class="check"></span>4 · Kurse</div>
+          <div class="task-url">kurse.kita.bayern</div>
+          <ol><li>Kursangebot durchstöbern</li><li>Einen passenden Kurs für dich notieren</li></ol>
+        </div>
+      </div>
+      <div class="label">Interessanter Kurs:</div><div class="lines"><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
     </div>
   </div>
   <div class="foot"><span>Der digitale Werkzeugkoffer für die Kita · 10.12.2026</span><span>Starthilfe: starthilfe@kita.bayern · +49 9621 96552 1991</span></div>
@@ -225,29 +244,48 @@ h3 { font-size: 10.5pt; font-weight: 700; margin: 10px 0 4px; }
 
   <div class="pass">
     <div class="task">
-      <div class="task-title"><span class="check"></span>5 · Chat</div>
-      <div class="task-url">chat.kita.bayern</div>
-      <ol><li>Profil kurz ausfüllen</li><li>In der Chatgruppe des Tages Hallo sagen</li><li>Einer Person eine Direktnachricht schreiben</li></ol>
-      <div class="shot">Screenshot folgt<br>pass-5-chat.png</div>
+      <div class="task-top">
+        <img class="tile" src="screenshots/termine.png" alt="Kachel Termine im Dashboard">
+        <div>
+          <div class="task-title"><span class="check"></span>5 · Termine</div>
+          <div class="task-url">termine.kita.bayern</div>
+          <ol><li>Terminumfrage mit 3 Vorschlägen anlegen</li><li>Link in die Chatgruppe des Tages posten</li></ol>
+        </div>
+      </div>
+      <div class="label">Mein Terminlink:</div><div class="lines"><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
     </div>
     <div class="task">
-      <div class="task-title"><span class="check"></span>6 · Meeting</div>
-      <div class="task-url">meeting.kita.bayern</div>
-      <ol><li>Eigenen Raum anlegen</li><li>Mikrofon und Kamera testen</li><li>Einladungslink kopieren</li></ol>
-      <div class="shot">Screenshot folgt<br>pass-6-meeting.png</div>
+      <div class="task-top">
+        <img class="tile" src="screenshots/kurzlink.png" alt="Kachel Kurzlink im Dashboard">
+        <div>
+          <div class="task-title"><span class="check"></span>6 · Kurzlink &amp; QR-Code</div>
+          <div class="task-url">link.kita.bayern</div>
+          <ol><li>Medienecke-Link einfügen, sprechenden Namen vergeben</li><li>QR-Code mit dem Handy testen</li></ol>
+        </div>
+      </div>
+      <div class="label">Mein Kurzlink:</div><div class="lines"><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
     </div>
     <div class="task">
-      <div class="task-title"><span class="check"></span>7 · Kurse</div>
-      <div class="task-url">kurse.kita.bayern</div>
-      <ol><li>Kursangebot durchstöbern</li><li>Einen passenden Kurs für dich notieren</li></ol>
-      <div class="shot">Screenshot folgt<br>pass-7-kurse.png</div>
-      <div class="label">Interessanter Kurs:</div><div class="lines"><div class="line"></div></div>
+      <div class="task-top">
+        <img class="tile" src="screenshots/notizen.png" alt="Kachel Notizen im Dashboard">
+        <div>
+          <div class="task-title"><span class="check"></span>7 · Notizen</div>
+          <div class="task-url">notizen.kita.bayern</div>
+          <ol><li>Neue Notiz anlegen, Überschrift mit <code>#</code></li><li>Notiz speichern und im Dashboard wiederfinden</li></ol>
+        </div>
+      </div>
+      <div class="label">Titel meiner Notiz:</div><div class="lines"><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
     </div>
     <div class="task">
-      <div class="task-title"><span class="check"></span>8 · Lesezeichen</div>
-      <div class="task-url">Dashboard auf kita.bayern/webapp</div>
-      <ol><li>Deinen Kurzlink als Lesezeichen speichern</li><li>Aus- und wieder einloggen: Ist es noch da?</li></ol>
-      <div class="shot">Screenshot folgt<br>pass-8-lesezeichen.png</div>
+      <div class="task-top">
+        <img class="tile" src="screenshots/pixelwerkstatt.png" alt="Kachel Pixelwerkstatt im Dashboard">
+        <div>
+          <div class="task-title"><span class="check"></span>8 · Pixelwerkstatt</div>
+          <div class="task-url">pixelwerkstatt.kita.bayern</div>
+          <ol><li>Veranstaltungen vor Ort durchstöbern</li><li>Ein Angebot für dich oder dein Team notieren</li></ol>
+        </div>
+      </div>
+      <div class="label">Interessantes Angebot:</div><div class="lines"><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
     </div>
   </div>
 
@@ -274,7 +312,7 @@ h3 { font-size: 10.5pt; font-weight: 700; margin: 10px 0 4px; }
     <div class="box"><div class="label">Beraten:</div><div class="lines"><div class="line"></div></div></div>
   </div>
   <h3>Das war leicht / das war schwer</h3>
-  <div class="box lines"><div class="line"></div><div class="line"></div></div>
+  <div class="box lines"><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
   <div class="ergebnis"><div class="label">Unser Ergebnis-Link (auch in die Chatgruppe posten):</div><div class="lines"><div class="line"></div></div></div>
   <div class="foot"><span>Der digitale Werkzeugkoffer für die Kita · 10.12.2026</span><span>Anleitung ausführlich: teamtag.digitales-und-bildung.de</span></div>
 </section>
@@ -299,7 +337,7 @@ h3 { font-size: 10.5pt; font-weight: 700; margin: 10px 0 4px; }
     <div class="box"><div class="label">Beraten:</div><div class="lines"><div class="line"></div></div></div>
   </div>
   <h3>Das war leicht / das war schwer</h3>
-  <div class="box lines"><div class="line"></div><div class="line"></div></div>
+  <div class="box lines"><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
   <div class="ergebnis"><div class="label">Unser Ergebnis-Link (auch in die Chatgruppe posten):</div><div class="lines"><div class="line"></div></div></div>
   <div class="foot"><span>Der digitale Werkzeugkoffer für die Kita · 10.12.2026</span><span>Anleitung ausführlich: teamtag.digitales-und-bildung.de</span></div>
 </section>
@@ -309,7 +347,6 @@ h3 { font-size: 10.5pt; font-weight: 700; margin: 10px 0 4px; }
   <div class="page-head"><h2>Die vier Workflows</h2><span class="nr">Seite 6</span></div>
   <div class="wf-band"><h2>WF 3 · Elternabend vor Ort und online</h2><span class="reihe">Reihenfolge: ___ · Runde ___</span></div>
   <div class="situation">Das Team plant einen Elternabend zum Thema „Medienerziehung“. Eltern sollen vor Ort oder von zu Hause teilnehmen können und vorab Material bekommen.</div>
-  <p class="kette"><b>Dienste:</b> Medienecke → Notizen → Kurzlink → Termine → Meeting → Chat</p>
   <h3>Unser Vorgehen (selbst notieren)</h3>
   <table class="steps">
     <tr><td>1</td><td class="dienst">&nbsp;</td><td>&nbsp;</td></tr>
@@ -334,7 +371,6 @@ h3 { font-size: 10.5pt; font-weight: 700; margin: 10px 0 4px; }
   <div class="page-head"><h2>Die vier Workflows</h2><span class="nr">Seite 7</span></div>
   <div class="wf-band"><h2>WF 4 · Neue Kolleg:in einarbeiten</h2><span class="reihe">Reihenfolge: ___ · Runde ___</span></div>
   <div class="situation">Petra fängt nächste Woche als Ergänzungskraft an. Das Team möchte alle wichtigen Infos digital bündeln, damit sie sich selbst zurechtfindet.</div>
-  <p class="kette"><b>Dienste:</b> Notizen → Kurzlink → Chat → Medienecke → Kurse → Lesezeichen</p>
   <h3>Unser Vorgehen (selbst notieren)</h3>
   <table class="steps">
     <tr><td>1</td><td class="dienst">&nbsp;</td><td>&nbsp;</td></tr>
@@ -342,7 +378,6 @@ h3 { font-size: 10.5pt; font-weight: 700; margin: 10px 0 4px; }
     <tr><td>3</td><td class="dienst">&nbsp;</td><td>&nbsp;</td></tr>
     <tr><td>4</td><td class="dienst">&nbsp;</td><td>&nbsp;</td></tr>
     <tr><td>5</td><td class="dienst">&nbsp;</td><td>&nbsp;</td></tr>
-    <tr><td>6</td><td class="dienst">&nbsp;</td><td>&nbsp;</td></tr>
   </table>
   <p class="hint"><b>Tipp:</b> Ein QR-Code zum Willkommensdokument am Infobrett hilft auch Vertretungskräften.</p>
   <h3>Wer macht was?</h3>
