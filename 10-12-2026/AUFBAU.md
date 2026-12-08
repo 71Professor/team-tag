@@ -47,6 +47,7 @@ Die Reihenfolge der Workflows (A–D) stimmen die Teilnehmenden in Block 2 per t
 Das Herzstück des Tages sind vier praxisnahe **Workflows** – typische Alltagssituationen, die das Team gemeinsam digital durcharbeitet und dabei echte, nutzbare Artefakte erzeugt.
 
 ### WF1 – Fachwissen ins Team bringen
+
 > Eine Fachkraft entdeckt interessantes Material und möchte es teilen & besprechen.
 
 **Dienste:** Medienecke → Kurzlink → Chat → Termine → Meeting
@@ -55,6 +56,7 @@ Das Herzstück des Tages sind vier praxisnahe **Workflows** – typische Alltags
 ---
 
 ### WF2 – Teamsitzung digital vorbereiten
+
 > Die Leitung bereitet die nächste Teamsitzung vor und sammelt Themen gemeinsam.
 
 **Dienste:** Notizen → Kurzlink → Chat → Termine → Meeting
@@ -63,6 +65,7 @@ Das Herzstück des Tages sind vier praxisnahe **Workflows** – typische Alltags
 ---
 
 ### WF3 – Elternabend vor Ort und online organisieren
+
 > Das Team plant einen Elternabend zum Thema „Medienbildung" vor Ort und online.
 
 **Dienste:** Medienecke → Notizen → Kurzlink → Termine → Meeting → Chat
@@ -71,6 +74,7 @@ Das Herzstück des Tages sind vier praxisnahe **Workflows** – typische Alltags
 ---
 
 ### WF4 – Neue Kolleg:in einarbeiten
+
 > Eine neue Fachkraft beginnt; das Team möchte die Einarbeitung digital strukturieren.
 
 **Dienste:** Notizen → Kurzlink → Chat → Medienecke → Kurse
@@ -80,15 +84,15 @@ Das Herzstück des Tages sind vier praxisnahe **Workflows** – typische Alltags
 
 ## 4. KITA HUB Dienste im Überblick
 
-| Dienst | URL | Funktion | Konto nötig? |
-|---|---|---|---|
-| **Chat** | chat.kita.bayern | Team-Kommunikation (Kanäle & DMs) | Ja |
-| **Meeting** | meeting.kita.bayern | Videokonferenzen (BigBlueButton) | Erstellen: Ja / Beitreten: Nein |
-| **Termine** | termine.kita.bayern | Terminabstimmung & Umfragen | Nein |
-| **Kurzlink** | link.kita.bayern | URL-Shortener + QR-Code-Generator | Verwalten: Ja / Erstellen: Nein |
-| **Notizen** | notizen.kita.bayern | Gemeinsame Dokumente | Speichern: Ja / Gast: Nein |
-| **Medienecke** | mediensuche.kita.bayern | OER-Materialsuche | Nein |
-| **Kurse** | kurse.kita.bayern | Online-Fortbildungen | Teils offen |
+| Dienst         | URL                     | Funktion                          | Konto nötig?                    |
+| -------------- | ----------------------- | --------------------------------- | ------------------------------- |
+| **Chat**       | chat.kita.bayern        | Team-Kommunikation (Kanäle & DMs) | Ja                              |
+| **Meeting**    | meeting.kita.bayern     | Videokonferenzen (BigBlueButton)  | Erstellen: Ja / Beitreten: Nein |
+| **Termine**    | termine.kita.bayern     | Terminabstimmung & Umfragen       | Nein                            |
+| **Kurzlink**   | link.kita.bayern        | URL-Shortener + QR-Code-Generator | Verwalten: Ja / Erstellen: Nein |
+| **Notizen**    | notizen.kita.bayern     | Gemeinsame Dokumente              | Speichern: Ja / Gast: Nein      |
+| **Medienecke** | mediensuche.kita.bayern | OER-Materialsuche                 | Nein                            |
+| **Kurse**      | kurse.kita.bayern       | Online-Fortbildungen              | Teils offen                     |
 
 ---
 
@@ -97,37 +101,41 @@ Das Herzstück des Tages sind vier praxisnahe **Workflows** – typische Alltags
 Das Repository bildet den gesamten Workshop digital ab. Jede Datei hat eine klare Rolle:
 
 ### Planungsdokument
-| Datei | Inhalt |
-|---|---|
+
+| Datei                | Inhalt                                                                   |
+| -------------------- | ------------------------------------------------------------------------ |
 | `Moderationsplan.md` | Detailliertes Moderationskonzept mit Timing, Methoden & Moderationstipps |
 
 ### Haupt-Webseiten
-| Datei | Inhalt |
-|---|---|
-| `index-team.html` | Moderationsablauf – Einstiegsseite (online: teamtag.digitales-und-bildung.de) |
-| `wf1-fachwissen.html` | Schritt-für-Schritt-Anleitung Workflow 1 |
-| `wf2-teamsitzung.html` | Schritt-für-Schritt-Anleitung Workflow 2 |
-| `wf3-elternabend.html` | Schritt-für-Schritt-Anleitung Workflow 3 |
-| `wf4-einarbeiten.html` | Schritt-für-Schritt-Anleitung Workflow 4 |
+
+| Datei                  | Inhalt                                                                        |
+| ---------------------- | ----------------------------------------------------------------------------- |
+| `index-team.html`      | Moderationsablauf – Einstiegsseite (online: teamtag.digitales-und-bildung.de) |
+| `wf1-fachwissen.html`  | Schritt-für-Schritt-Anleitung Workflow 1                                      |
+| `wf2-teamsitzung.html` | Schritt-für-Schritt-Anleitung Workflow 2                                      |
+| `wf3-elternabend.html` | Schritt-für-Schritt-Anleitung Workflow 3                                      |
+| `wf4-einarbeiten.html` | Schritt-für-Schritt-Anleitung Workflow 4                                      |
 
 ### Fallbeispiel-Seiten (Personas)
-| Datei | Inhalt |
-|---|---|
-| `wf1-miriams-geschichte.html` | WF1 als Erzählung aus Miriams Perspektive |
-| `wf2-sandras-geschichte.html` | WF2 als Erzählung aus Sandras Perspektive |
-| `wf3-elternabend-geschichte.html` | WF3 als narrative Erzählung |
-| `wf4-petras-geschichte.html` | WF4 als Erzählung aus Petras Perspektive |
+
+| Datei                             | Inhalt                                    |
+| --------------------------------- | ----------------------------------------- |
+| `wf1-miriams-geschichte.html`     | WF1 als Erzählung aus Miriams Perspektive |
+| `wf2-sandras-geschichte.html`     | WF2 als Erzählung aus Sandras Perspektive |
+| `wf3-elternabend-geschichte.html` | WF3 als narrative Erzählung               |
+| `wf4-petras-geschichte.html`      | WF4 als Erzählung aus Petras Perspektive  |
 
 ### Druckfertige Materialien (`material/`)
-| Datei | Format | Inhalt |
-|---|---|---|
-| `livestream-aufgaben.html` | online / A4 | Mitmach-Aufgaben je Dienst + Kurzfassung der 4 Workflows mit Screenshot-Platzhaltern |
-| `checkliste-vor-ort.html` | A5 | Start vor Ort: Konto, Chatgruppe, Umfrage, Notizdokument, Abstimmung, Aus-/Einloggen |
-| `arbeitsblatt.html` | A4, 8 Seiten | Deckblatt, Dienstepass mit Screenshots, 4 Workflow-Seiten, Reflexion + Markdown-Spickzettel |
-| `rollenkarten.html` | A6 | Rollen für Runde 2: iPad-Bedienung, Beratung, Chat & Ergebnis |
-| `qr-handout.html` | A5 | QR-Codes & URLs aller Dienste als Schnellreferenz |
-| `screenshots/` | – | Ablage für die Screenshots (Dateinamen stehen in den Platzhaltern) |
-| `pixelchen/` | – | Illustrationen für das Arbeitsblatt |
+
+| Datei                      | Format       | Inhalt                                                                                      |
+| -------------------------- | ------------ | ------------------------------------------------------------------------------------------- |
+| `livestream-aufgaben.html` | online / A4  | Mitmach-Aufgaben je Dienst + Kurzfassung der 4 Workflows mit Screenshot-Platzhaltern        |
+| `checkliste-vor-ort.html`  | A5           | Start vor Ort: Konto, Chatgruppe, Umfrage, Notizdokument, Abstimmung, Aus-/Einloggen        |
+| `arbeitsblatt.html`        | A4, 8 Seiten | Deckblatt, Dienstepass mit Screenshots, 4 Workflow-Seiten, Reflexion + Markdown-Spickzettel |
+| `rollenkarten.html`        | A6           | Rollen für Runde 2: iPad-Bedienung, Beratung, Chat & Ergebnis                               |
+| `qr-handout.html`          | A5           | QR-Codes & URLs aller Dienste als Schnellreferenz                                           |
+| `screenshots/`             | –            | Ablage für die Screenshots (Dateinamen stehen in den Platzhaltern)                          |
+| `pixelchen/`               | –            | Illustrationen für das Arbeitsblatt                                                         |
 
 Die ursprünglichen Materialien im Hauptordner (Booklet, Dienstepass, Laufzettel, Transfer-Planer, Workflow-Karte) bleiben unverändert; für den 10.12. ersetzen Arbeitsblatt und Checkliste sie. Die Workflow-Seiten `wf*.html` sind unveränderte Kopien.
 
