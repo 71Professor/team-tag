@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schreibtisch MVP</title>
+<meta name="claude:search" content="Klickbarer MVP-Prototyp eines KI-gestützten digitalen Schreibtischs für Kita-Teams und Institutsmitarbeitende. Morgen-Briefing mit To-dos aus dem Chat, Terminen, offenen Umfragen und Dokumentänderungen, dazu Wochenkalender, Chat, Projekte mit Aufgaben, Dateiliste, Umfragen, Freigaben und Aktionsverlauf. Eine Assistenz nimmt Befehle wie Nachricht senden oder Termin eintragen an und handelt nach Bestätigung. Ähnlich einem Intranet-Dashboard oder Groupware-Startseite.">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+/* VOICE work: ein ausgeliefertes Produkt, ruhig und dicht, keine Show
+   IDEA die Startseite einer Groupware: Seitenleiste, Arbeitsfläche, Assistenz am rechten Rand
+   PICTURE das Morgen-Briefing selbst, vier Spalten mit echten Handgriffen
+   COLOUR Team-Tag-System: Sand-Grund, weiße Flächen, Salbei als Marke, Staubblau, Terrakotta, Senf
+   TYPE Fraunces nur für Seitentitel, DM Sans für alles andere (lokal gehostet)
+   LAYOUT Seitenleiste 228px, Inhalt, Kiki 360px; unter 1180px Kiki als Schublade, unter 900px Menü als Overlay */
+:root{color-scheme:light dark;
+--bg:light-dark(#F4EEE6,#1b1f1d);--paper:light-dark(#fff,#242927);--ink:light-dark(#33312e,#ece6dc);--soft:light-dark(#66625c,#b3ada3);
+--line:light-dark(#e2dace,#363d39);--sage:light-dark(#4f7d5e,#9DB8A5);--sageL:light-dark(#E8F1EC,#2a3830);--onsage:light-dark(#fff,#10201a);
+--blue:light-dark(#46698f,#8FA9C4);--blueL:light-dark(#E7EEF6,#25303d);--terra:light-dark(#a95f43,#d9a089);--terraL:light-dark(#F3E4DF,#3a2a23);
+--must:light-dark(#8a6a1f,#e0c27a);--mustL:light-dark(#F2E8CF,#38321f);--side:light-dark(#E9DFD2,#151816)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+h1{font:700 clamp(24px,2.6vw,32px)/1.1 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:17px;margin:0;font-weight:700}
+h3{font-size:15px;margin:0;font-weight:700}
+p{margin:0}
+.app{display:grid;grid-template-columns:228px minmax(0,1fr) 360px;height:100%}
+.app.kc{grid-template-columns:228px minmax(0,1fr)}
+/* Seitenleiste */
+.side{background:var(--side);display:flex;flex-direction:column;gap:4px;padding:14px 10px;overflow-y:auto}
+.brand{display:flex;gap:9px;align-items:center;padding:4px 8px 14px;font-weight:700;line-height:1.15}
+.brand small{display:block;font-weight:400;color:var(--soft);font-size:12.5px}
+.logo{width:32px;height:32px;border-radius:9px;background:var(--sage);display:grid;place-items:center;flex:none}
+.nav a{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:9px;color:var(--ink);text-decoration:none;font-weight:500;min-height:40px}
+.nav a:hover{background:color-mix(in srgb,var(--paper) 60%,transparent)}
+.nav a[aria-current=page]{background:var(--paper);font-weight:700}
+.nav svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.badge{margin-left:auto;background:var(--sage);color:var(--onsage);border-radius:99px;font-size:12px;font-weight:700;padding:0 7px;line-height:20px}
+.sep{height:1px;background:var(--line);margin:10px 8px}
+.ext{font-size:13px;color:var(--soft);padding:0 10px}
+.ext a{display:block;color:var(--soft);padding:3px 0;text-decoration:none}
+.ext a:hover{color:var(--ink)}
+.demo{margin-top:auto;padding:10px;background:var(--paper);border-radius:10px;font-size:13px;display:grid;gap:6px}
+.seg{display:flex;background:var(--bg);border-radius:8px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:transparent;border-radius:6px;min-height:32px;font-size:13px}
+.seg button[aria-pressed=true]{background:var(--sage);color:var(--onsage);font-weight:700}
+/* Hauptbereich */
+.main{display:flex;flex-direction:column;overflow:hidden}
+.top{display:flex;align-items:center;gap:10px;padding:10px 20px;border-bottom:1px solid var(--line);background:var(--paper);min-height:58px}
+.top .menu{display:none}
+.crumb{font-weight:700;flex:1}
+.who{display:flex;align-items:center;gap:8px;font-size:14px}
+.who span:first-child{text-align:right;line-height:1.2}
+.who small{display:block;color:var(--soft);font-size:12.5px}
+.view{flex:1;overflow-y:auto;padding:22px clamp(14px,2.4vw,30px) 60px}
+.vh{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.vh p{color:var(--soft)}
+.ava{width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;font-weight:700;font-size:12px;flex:none;background:var(--terraL);color:var(--terra)}
+.ava.c1{background:var(--sageL);color:var(--sage)}.ava.c2{background:var(--blueL);color:var(--blue)}.ava.c3{background:var(--mustL);color:var(--must)}
+.ppl{display:flex}.ppl .ava{width:26px;height:26px;font-size:11px;margin-right:-6px;border:2px solid var(--paper)}
+.btn{min-height:38px;padding:0 13px;border-radius:9px;border:1.5px solid var(--line);background:var(--paper);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{border-color:var(--sage)}
+.btn.pri{background:var(--sage);border-color:var(--sage);color:var(--onsage)}
+.btn.sm{min-height:32px;padding:0 10px;font-size:13px}
+.btn.ghost{border-color:transparent;background:transparent}
+.btn:disabled{opacity:.6;cursor:default}
+.kbtn{display:inline-flex;align-items:center;gap:8px}
+.kbtn kbd{font:12px "DM Sans",sans-serif;border:1px solid var(--line);border-radius:5px;padding:0 5px;color:var(--soft)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}
+.muted{color:var(--soft)}
+.sm{font-size:13px}
+.pill{font-size:12px;font-weight:700;border-radius:99px;padding:2px 8px;white-space:nowrap;display:inline-block}
+.p-s{background:var(--sageL);color:var(--sage)}.p-b{background:var(--blueL);color:var(--blue)}.p-t{background:var(--terraL);color:var(--terra)}.p-m{background:var(--mustL);color:var(--must)}
+.meter{height:7px;border-radius:9px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;background:var(--sage);transition:width .3s}
+.empty{color:var(--soft);font-size:14px;padding:6px 0}
+.list{list-style:none;margin:0;padding:0}
+.list>li{padding:9px 0;border-top:1px solid var(--line)}
+.list>li:first-child{border-top:0;padding-top:0}
+.chk{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start;cursor:pointer}
+.chk input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--sage)}
+.chk input:checked~span{text-decoration:line-through;color:var(--soft)}
+/* Briefing */
+.bhero{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--sageL);border-radius:16px;padding:18px 20px;margin-bottom:16px}
+.bhero svg{width:54px;height:54px}
+.bgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:start}
+.bcol h2{display:flex;justify-content:space-between;gap:8px;margin-bottom:10px}
+.bcol h2 small{font-weight:400;color:var(--soft);font-size:12.5px}
+.ag{display:grid;grid-template-columns:3.3em minmax(0,1fr);gap:4px 8px;align-items:start}
+.ag b{font-variant-numeric:tabular-nums}
+.ag .past{color:var(--soft)}
+.row2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.sug{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.go{display:flex;justify-content:flex-end;gap:10px;margin-top:16px;flex-wrap:wrap;align-items:center}
+/* Schreibtisch */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tile{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit}
+.tile:hover{border-color:var(--sage)}
+.tile .big{font:700 28px/1 Fraunces,Georgia,serif}
+.favs{display:flex;flex-wrap:wrap;gap:8px}
+.fav{display:inline-flex;align-items:center;gap:6px;background:var(--mustL);border-radius:9px;padding:0 4px 0 11px;min-height:38px;font-size:14px}
+.fav a{color:inherit;text-decoration:none;font-weight:600}
+.fav button{border:0;background:transparent;width:30px;height:30px;border-radius:6px;color:var(--soft)}
+.star{border:0;background:transparent;font-size:17px;width:34px;height:34px;border-radius:8px;color:var(--must)}
+/* Kalender */
+.week{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.day{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px;min-height:280px;display:flex;flex-direction:column;gap:8px}
+.day.today{border-color:var(--sage);box-shadow:inset 0 3px 0 var(--sage)}
+.day h3{display:flex;justify-content:space-between}
+.ev{border-radius:10px;padding:8px 9px;background:var(--blueL);font-size:13.5px;display:grid;gap:4px}
+.ev.meet{background:var(--sageL)}
+.ev.kiki{background:var(--mustL)}
+.ev b{font-variant-numeric:tabular-nums}
+/* Chat */
+.chat{display:grid;grid-template-columns:210px minmax(0,1fr);gap:14px;align-items:start}
+.chans{display:flex;flex-direction:column;gap:4px}
+.chans button{display:flex;align-items:center;gap:8px;border:0;background:transparent;text-align:left;padding:9px 10px;border-radius:9px;min-height:40px}
+.chans button[aria-pressed=true]{background:var(--paper);font-weight:700}
+.chans .off{color:var(--soft)}
+.msgs{display:flex;flex-direction:column;gap:12px;padding:16px}
+.msg{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px}
+.msg .h{font-size:13.5px}.msg .h b{margin-right:6px}
+.msg.me .bub{background:var(--sageL)}
+.bub{background:var(--bg);border-radius:4px 12px 12px 12px;padding:8px 11px;margin-top:3px;overflow-wrap:anywhere}
+.at{color:var(--blue);font-weight:700}
+.kk{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px;font-size:13px}
+.compose{display:flex;gap:8px;border-top:1px solid var(--line);padding:12px 16px}
+.compose input,.kin input,.inp{flex:1;font-size:16px;padding:9px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg)}
+/* Projekte */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px;align-items:start}
+.proj{display:grid;gap:10px}
+.pt{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.stand{background:var(--mustL);border-radius:10px;padding:10px 12px;font-size:14px}
+.links{display:flex;flex-wrap:wrap;gap:6px}
+.links a{font-size:13px;color:var(--blue);text-decoration:none;background:var(--blueL);border-radius:8px;padding:4px 9px}
+/* Tabellen */
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;color:var(--soft);font-weight:700}
+td.nw{white-space:nowrap}
+tr.forme td:first-child{box-shadow:inset 3px 0 0 var(--sage)}
+/* Umfragen */
+.opt{display:grid;grid-template-columns:minmax(0,1fr) 3em;gap:8px;align-items:center;margin-top:8px}
+.opt label{display:flex;gap:8px;align-items:center;cursor:pointer}
+.opt input{width:18px;height:18px;accent-color:var(--sage)}
+.bar{height:8px;border-radius:9px;background:var(--line);grid-column:1/-1;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue)}
+.opt .n{text-align:right;font-variant-numeric:tabular-nums;color:var(--soft);font-size:13px}
+/* E-Mail, Profil */
+.mail{border-top:1px solid var(--line)}.mail:first-child{border-top:0}
+.mail summary{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;cursor:pointer;list-style:none}
+.mail summary::-webkit-details-marker{display:none}
+.ms{display:grid;line-height:1.3}.ms span{color:var(--soft);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mk{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.mb{padding:0 0 14px 44px;display:grid;gap:6px}
+.fld{display:grid;gap:8px}.fld label{font-size:14px;font-weight:600}
+textarea.inp,select.inp{font:inherit;font-size:16px;width:100%}
+.hrow{display:grid;grid-template-columns:7em minmax(0,1fr) auto minmax(0,1fr) auto;gap:8px;align-items:center}
+.hrow input[type=time]{font-size:16px;padding:6px 8px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg)}
+.hrow label{display:flex;gap:4px;align-items:center;font-weight:400}
+@media(max-width:600px){.mb{padding-left:0}.hrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hrow>span:first-child{grid-column:1/-1}.hrow>span:nth-child(3){display:none}.mail summary{grid-template-columns:34px minmax(0,1fr)}.mk{grid-column:2;justify-content:flex-start}}
+/* Freigaben */
+.tog{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.tog:first-of-type{border-top:0}
+.sw{appearance:none;width:44px;height:26px;border-radius:99px;background:var(--line);position:relative;cursor:pointer;flex:none;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw:checked{background:var(--sage)}.sw:checked::after{transform:translateX(18px)}
+/* Kiki */
+.kiki{background:var(--paper);border-left:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
+.app.kc .kiki{display:none}
+.kh{display:flex;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+.kh svg{width:38px;height:38px}
+.kh div{flex:1;line-height:1.2}
+.kh small{color:var(--soft);font-size:12.5px}
+.klog{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.ku{align-self:flex-end;background:var(--sage);color:var(--onsage);border-radius:12px 12px 4px 12px;padding:8px 11px;max-width:88%;overflow-wrap:anywhere}
+.kb{background:var(--bg);border-radius:12px 12px 12px 4px;padding:10px 12px;max-width:96%;display:grid;gap:8px;font-size:14px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.steps li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:start}
+.quote{border-left:3px solid var(--sage);padding:6px 10px;background:var(--paper);border-radius:0 8px 8px 0;overflow-wrap:anywhere}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.ksug{display:flex;gap:6px;overflow-x:auto;padding:8px 14px 0}
+.ksug button{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:5px 11px;font-size:13px;min-height:34px}
+.kin{display:flex;gap:8px;padding:10px 14px 14px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;font-size:14px;display:flex;gap:12px;align-items:center;z-index:50;max-width:calc(100% - 32px)}
+.toast button{background:transparent;border:0;color:inherit;font-weight:700;text-decoration:underline}
+.toast[hidden]{display:none}
+.scrim{display:none}
+@media(max-width:1280px){.bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1180px){.app,.app.kc{grid-template-columns:228px minmax(0,1fr)}.kiki{position:fixed;right:0;top:0;bottom:0;width:min(380px,100%);z-index:30;box-shadow:-12px 0 30px rgba(0,0,0,.15)}.app.kc .kiki{display:none}.app:not(.kc) .scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.25);z-index:25}}
+@media(max-width:1000px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.week{grid-template-columns:minmax(0,1fr)}.day{min-height:0}.row2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.app,.app.kc{grid-template-columns:minmax(0,1fr)}.side{position:fixed;left:0;top:0;bottom:0;width:260px;z-index:40;transform:translateX(-100%);transition:transform .2s}.side.open{transform:none;box-shadow:12px 0 30px rgba(0,0,0,.2)}.top .menu{display:inline-flex}.who span:first-child{display:none}.chat{grid-template-columns:minmax(0,1fr)}.chans{flex-direction:row;overflow-x:auto}.chans button{flex:none}}
+@media(max-width:600px){.bgrid,.tiles{grid-template-columns:minmax(0,1fr)}.bhero{grid-template-columns:auto minmax(0,1fr)}.bhero .btn{grid-column:1/-1}.top{padding:8px 12px}.kbtn kbd{display:none}.stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="kk" viewBox="0 0 44 44"><rect x="4" y="6" width="36" height="32" rx="12" fill="var(--sage)"/><rect x="4" y="22" width="36" height="16" rx="10" fill="#000" opacity=".1"/><circle cx="16" cy="20" r="4" fill="#fff"/><circle cx="28" cy="20" r="4" fill="#fff"/><circle cx="17" cy="21" r="2" fill="#33312e"/><circle cx="29" cy="21" r="2" fill="#33312e"/><path d="M17 29q5 4 10 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><rect x="19" y="1" width="6" height="7" rx="3" fill="#D4B46A"/><circle cx="9" cy="27" r="2.5" fill="#C8927B" opacity=".7"/><circle cx="35" cy="27" r="2.5" fill="#C8927B" opacity=".7"/></symbol>
+ <symbol id="i-start" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+ <symbol id="i-desk" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+ <symbol id="i-kalender" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+ <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
+ <symbol id="i-projekte" viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/><circle cx="19" cy="17" r="3"/></symbol>
+ <symbol id="i-daten" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+ <symbol id="i-umfragen" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></symbol>
+ <symbol id="i-post" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+ <symbol id="i-profil" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+ <symbol id="i-einstellungen" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+</svg>
+<div class="app" id="app">
+ <aside class="side" id="side" aria-label="Navigation">
+  <div class="brand"><span class="logo"><svg width="22" height="22" aria-hidden="true"><use href="#kk"/></svg></span><span>KITA HUB<small>Schreibtisch · MVP</small></span></div>
+  <nav class="nav" id="nav"></nav>
+  <div class="sep"></div>
+  <div class="ext"><b>Weitere Dienste</b>
+   <a href="https://meeting.kita.bayern" target="_blank" rel="noopener">Meeting ↗</a>
+   <a href="https://notizen.kita.bayern" target="_blank" rel="noopener">Notizen ↗</a>
+   <a href="https://link.kita.bayern" target="_blank" rel="noopener">Kurzlink ↗</a>
+   <a href="https://mediensuche.kita.bayern" target="_blank" rel="noopener">Medienecke ↗</a>
+   <a href="https://kurse.kita.bayern" target="_blank" rel="noopener">Kurse ↗</a>
+  </div>
+  <div class="demo"><b>Demo-Ansicht</b><div class="seg" role="group" aria-label="Demo-Ansicht"><button type="button" data-act="pv" data-v="kita">Kita-Leitung</button><button type="button" data-act="pv" data-v="ifp">IFP</button></div><span class="muted">Beispieldaten, im Browser gespeichert.</span></div>
+ </aside>
+ <div class="main">
+  <header class="top">
+   <button type="button" class="btn ghost menu" data-act="menu" aria-label="Menü öffnen">☰</button>
+   <span class="crumb" id="crumb"></span>
+   <button type="button" class="btn kbtn" data-act="kiki"><svg width="20" height="20" aria-hidden="true"><use href="#kk"/></svg>Kiki <kbd>Strg K</kbd></button>
+   <a class="who" href="#profil" style="color:inherit;text-decoration:none"><span id="who"></span><span class="ava c1" id="me"></span></a>
+  </header>
+  <main class="view" id="view" tabindex="-1"></main>
+ </div>
+ <div class="scrim" data-act="kiki"></div>
+ <aside class="kiki" aria-label="Kiki">
+  <div class="kh"><svg aria-hidden="true"><use href="#kk"/></svg><div><b>Kiki</b><br><small>KI-Assistenz · Open-Weight-Modell bei der GWDG</small></div><button type="button" class="btn ghost sm" data-act="kiki" aria-label="Kiki schließen">✕</button></div>
+  <div class="klog" id="klog" aria-live="polite"></div>
+  <div class="ksug" id="ksug"></div>
+  <form class="kin" id="kform"><label for="kq" style="position:absolute;left:-9999px">Auftrag an Kiki</label><input id="kq" autocomplete="off" placeholder="Was soll ich tun?"><button class="btn pri" type="submit">Senden</button></form>
+ </aside>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+{
+/* ---------- Grundlagen ---------- */
+const $=id=>document.getElementById(id);
+const e=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const now=new Date();
+const hhmm=d=>pad(d.getHours())+":"+pad(d.getMinutes());
+const wd=now.getDay();
+const TODAY=(wd>=1&&wd<=5)?wd-1:0;
+const monday=new Date(now.getFullYear(),now.getMonth(),now.getDate()-(wd===0?-1:wd===6?-2:wd-1));
+const dayDate=i=>new Date(monday.getFullYear(),monday.getMonth(),monday.getDate()+i);
+const DN=["Montag","Dienstag","Mittwoch","Donnerstag","Freitag"];
+const DS=["Mo","Di","Mi","Do","Fr"];
+const fmtDay=i=>dayDate(i).toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"});
+const todayKey=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+const avc=s=>"c"+([...String(s)].reduce((a,c)=>a+c.charCodeAt(0),0)%4);
+const ava=(i,cls="")=>`<span class="ava ${avc(i)} ${cls}">${e(i)}</span>`;
+let uid=1000;const nid=()=>"x"+(++uid)+Math.random().toString(36).slice(2,6);
+
+/* ---------- Beispieldaten ---------- */
+function seed(pv){
+ const d=r=>(TODAY+r)%5;
+ if(pv==="kita")return{
+  me:{name:"Anna Kraus",first:"Anna",ini:"AK",role:"Kita-Leitung · Kita Sonnenblume"},
+  ch:[
+   {id:"team",name:"team",msgs:[
+    {w:"Sabine Berger",i:"SB",t:"gestern 16:40",x:"Wer kann die Laternen aus dem Keller holen?"},
+    {w:"Mehmet Taş",i:"MT",t:"07:05",x:"Ich übernehme die Laternen. @Anna, kannst du bitte noch den Punsch fürs Fest bestellen?",todo:"Punsch fürs Laternenfest bestellen"},
+    {w:"Lena Vogt",i:"LV",t:"07:21",x:"@alle, die Umfrage für die Helferliste ist offen. Bitte bis Freitag eintragen.",poll:"p1"}]},
+   {id:"leitung",name:"leitung",msgs:[
+    {w:"Fr. Huber (Träger)",i:"FH",t:"gestern 14:02",x:"Liebe Leitungen, bitte gebt bis Mittwoch den Dienstplan für KW 7 frei.",todo:"Dienstplan KW 7 bis Mittwoch freigeben"},
+    {w:"Fr. Huber (Träger)",i:"FH",t:"gestern 14:05",x:"@Anna, deine Rückmeldung zum Fortbildungstag bitte direkt an mich.",todo:"Rückmeldung an den Träger zum Fortbildungstag"}]},
+   {id:"elternbeirat",name:"elternbeirat",msgs:[
+    {w:"Hr. Klein (Elternbeirat)",i:"HK",t:"06:48",x:"Wir schlagen für die nächste Sitzung "+DN[d(3)]+", 19 Uhr vor. Passt das?",ev:{title:"Sitzung Elternbeirat",day:d(3),s:"19:00",e:"20:30"}}]},
+   {id:"igelgruppe",name:"igelgruppe",msgs:[
+    {w:"Petra Huber",i:"PH",t:"07:30",x:"Morgenkreis heute im Garten, falls es trocken bleibt."},
+    {w:"Petra Huber",i:"PH",t:"07:34",x:"Für die Igel-Eltern: Die Umfrage zum Grillfest ist online.",poll:"p4"}]}],
+  ev:[[0,"09:30","10:00","Morgenkreis Igelgruppe"],[0,"14:00","14:45","Elterngespräch"],[0,"15:00","16:30","Teamsitzung",1],[1,"14:00","17:00","Aufbau Laternenfest"],[2,"08:00","16:00","Fortbildungstag"],[3,"10:00","11:00","Fachberatung",1],[4,"17:00","19:00","Laternenfest"]].map(([r,s,en,t,m])=>({id:nid(),day:d(r),s,e:en,t,meet:!!m})),
+  pj:[
+   {id:"laterne",name:"Laternenfest",ppl:["AK","SB","MT","LV"],ch:"team",lib:"Team",stand:"Fast alles steht. Offen sind die Route mit der Polizei und der Punsch. In der Helferliste sind noch Plätze frei.",
+    tasks:[["Route mit der Polizei klären","SB",0],["Punsch bestellen","AK",0],["Laternen basteln","alle",1],["Elternbrief verschicken","AK",1],["Helferliste anlegen","LV",1],["Lieder üben","MT",1],["Aufbauplan","SB",1],["Becher besorgen","LV",1]]},
+   {id:"petra",name:"Einarbeitung Petra",ppl:["AK","PH"],ch:"leitung",lib:"Leitung",stand:"Willkommensdokument und Zugänge sind fertig. Als Nächstes: Kurs KI-Kompetenz und das erste Patengespräch.",
+    tasks:[["Willkommensdokument","AK",1],["SSO-Zugang einrichten","AK",1],["Kurs KI-Kompetenz","PH",0],["Patengespräch Woche 1","AK",0],["Hospitation Igelgruppe","PH",0]]}],
+  files:[
+   {id:"f1",n:"Konzeption 2027.docx",lib:"Team",w:"Mehmet Taş",t:"gestern 18:10",c:"Kapitel 4 überarbeitet",me:1},
+   {id:"f2",n:"Dienstplan KW 7.xlsx",lib:"Leitung",w:"Fr. Huber",t:"heute 06:55",c:"neu, wartet auf deine Freigabe",me:1},
+   {id:"f3",n:"Protokoll Teamsitzung",lib:"Notizen",w:"Sabine Berger",t:"gestern 16:02",c:"2 Aufgaben für dich ergänzt",me:1},
+   {id:"f4",n:"Elternbrief Laternenfest.pdf",lib:"Elternarbeit",w:"Anna Kraus",t:"Mo 11:20",c:"Version 3"},
+   {id:"f5",n:"Speiseplan Dezember.pdf",lib:"Team",w:"Lena Vogt",t:"Di 09:12",c:"aktualisiert"}],
+  polls:[
+   {id:"p1",t:"Helferliste Laternenfest",by:"Lena Vogt",end:"Fr",multi:1,o:["Aufbau 14–17 Uhr","Punschstand","Laternenumzug begleiten","Abbau"],v:[5,4,6,3],mine:null,me:1},
+   {id:"p2",t:"Elternbeirat: Termin im Februar",by:"Elternbeirat",end:"Mi",o:["Di 11.02.","Do 13.02.","Mo 17.02."],v:[4,7,3],mine:null,me:1},
+   {id:"p4",t:"Grillfest Igelgruppe",by:"Petra Huber",end:"Mo",o:["Sa 14 Uhr","So 11 Uhr"],v:[6,9],mine:null}],
+  libs:["Team","Leitung","Elternarbeit","Notizen"],
+  mails:[
+   {f:"Fachberatung (Hr. Roth)",fi:"HR",t:"gestern 17:30",s:"Unterlagen für unseren Termin",x:"Liebe Frau Kraus, bitte schicken Sie mir bis Mittwoch die aktuelle Konzeption und den Dienstplan. Viele Grüße, Jan Roth",todo:"Konzeption und Dienstplan an die Fachberatung schicken"},
+   {f:"Elternbeirat",fi:"EB",t:"06:30",s:"Umfrage: Termin im Februar",x:"Liebe Frau Kraus, bitte stimmen Sie über den Termin im Februar ab. Danke!",poll:"p2"},
+   {f:"Jugendamt",fi:"JA",t:"Mo 10:12",s:"Einladung: Leitungskonferenz",x:"Die nächste Leitungskonferenz findet am "+DN[d(4)]+" von 13 bis 15 Uhr statt.",ev:{title:"Leitungskonferenz",day:d(4),s:"13:00",e:"15:00"}},
+   {f:"KITA HUB Newsletter",fi:"KH",t:"Mo 08:00",s:"Neues aus dem KITA HUB",x:"In dieser Ausgabe: neue Kurse und Tipps für die Medienecke."}],
+  prof:{room:"https://meeting.kita.bayern/rooms/ann-k7p-2xq",hours:[["07:30","16:00"],["07:30","16:00"],["07:30","16:00"],["07:30","16:00"],["07:30","13:00"]],off:[0,0,0,0,0],away:{on:false,from:"",to:"",msg:"Ich bin bis einschließlich [Datum] nicht im Haus. In dringenden Fällen wenden Sie sich bitte an Sabine Berger.",mail:true,chat:true,cal:true,dep:"Sabine Berger"},brief:"login"}};
+ return{
+  me:{name:"Jonas Weber",first:"Jonas",ini:"JW",role:"IFP · Referat Medienbildung"},
+  ch:[
+   {id:"abteilung-1",name:"abteilung-1",msgs:[
+    {w:"Andrea Lang",i:"AL",t:"gestern 17:20",x:"Raum 2.14 ist für die Abteilungssitzung reserviert. @Jonas, bitte bestätigen.",todo:"Raum 2.14 für die Abteilungssitzung bestätigen"},
+    {w:"Thomas Schmid",i:"TS",t:"07:10",x:"Klausur Abteilung 1: "+DN[d(1)]+", 9 bis 13 Uhr. Bitte vormerken!",ev:{title:"Klausur Abteilung 1",day:d(1),s:"09:00",e:"13:00"}}]},
+   {id:"team-tage",name:"team-tage",msgs:[
+    {w:"Thomas Schmid",i:"TS",t:"gestern 15:44",x:"Moderationsplan Amberg ist aktualisiert, Block 5 ist jetzt kürzer."},
+    {w:"Maria Kurz",i:"MK",t:"07:02",x:"@Jonas, schickst du deine Folien bis Freitag an die Moderation?",todo:"Folien für den Team-Tag bis Freitag an die Moderation"},
+    {w:"Maria Kurz",i:"MK",t:"07:03",x:"@Jonas, und bitte noch abstimmen, welche Fortbildungsthemen wir 2028 anbieten.",poll:"q1"}]},
+   {id:"kita-hub-support",name:"kita-hub-support",msgs:[
+    {w:"Kita Am Bach",i:"KB",t:"gestern 13:15",x:"Wie können wir in Notizen ein Dokument nur lesbar teilen?"},
+    {w:"Robert Bauer",i:"RB",t:"06:58",x:"@Jonas, der Kursentwurf Modul 2 liegt in Seafile. Bitte Feedback bis Mittwoch.",todo:"Feedback zum Kursentwurf Modul 2"},
+    {w:"Robert Bauer",i:"RB",t:"07:15",x:"Für die Pilot-Kitas: kurze Umfrage zur Zufriedenheit mit dem Chat.",poll:"q4"}]}],
+  ev:[[0,"09:00","09:30","Abteilungsrunde"],[0,"11:00","12:00","Jour fixe KITA HUB",1],[0,"13:30","14:15","Abstimmung Medienecke",1],[0,"16:00","17:30","Schreibzeit"],[1,"14:00","15:00","Abstimmung Kursteam",1],[3,"08:00","17:00","Team-Tag Amberg"],[4,"10:00","11:00","Jour fixe Kurse",1]].map(([r,s,en,t,m])=>({id:nid(),day:d(r),s,e:en,t,meet:!!m})),
+  pj:[
+   {id:"tt",name:"Team-Tage 2027",ppl:["JW","TS","MK","AL"],ch:"team-tage",lib:"Team-Tage",stand:"Der Team-Tag in Amberg ist vorbereitet bis auf zwei Punkte: deine Folien für Block 2 und die Raumtechnik. Der Moderationsplan wurde gestern gekürzt.",
+    tasks:[["Folien Block 2","JW",0],["Raumtechnik Amberg klären","TS",0],["Moderationsplan","TS",1],["Material drucken","MK",1],["Anmeldung","AL",1],["Feedback-Umfrage","MK",1]]},
+   {id:"kurs",name:"Kurs KI-Kompetenz",ppl:["JW","RB"],ch:"kita-hub-support",lib:"Kurse",stand:"Modul 1 ist online. Modul 2 wartet auf dein Feedback, Modul 3 und das Quiz sind noch nicht begonnen.",
+    tasks:[["Modul 1 veröffentlichen","RB",1],["Modul 2 Entwurf","RB",1],["Feedback Modul 2","JW",0],["Modul 3 schreiben","JW",0],["Quizfragen","RB",0]]},
+   {id:"med",name:"Medienecke Relaunch",ppl:["AL","MK"],ch:"abteilung-1",lib:"Team-Tage",stand:"Die Anforderungen sind gesammelt, das Design ist noch offen.",
+    tasks:[["Anforderungen sammeln","AL",1],["Designentwurf","MK",0],["Testgruppe","AL",0],["Umsetzung","MK",0],["Launch","AL",0]]}],
+  files:[
+   {id:"f1",n:"Moderationsplan Amberg",lib:"Notizen",w:"Thomas Schmid",t:"gestern 15:40",c:"Block 5 gekürzt, betrifft deine Folien",me:1},
+   {id:"f2",n:"Kursskript Modul 2.docx",lib:"Kurse",w:"Robert Bauer",t:"heute 06:50",c:"3 Kommentare an dich",me:1},
+   {id:"f3",n:"Budget Team-Tage.xlsx",lib:"Team-Tage",w:"Andrea Lang",t:"gestern 11:05",c:"Catering angepasst",me:1},
+   {id:"f4",n:"Folien Block 2.pptx",lib:"Team-Tage",w:"Jonas Weber",t:"Mo 16:30",c:"Entwurf"},
+   {id:"f5",n:"Teilnehmendenliste Amberg.xlsx",lib:"Team-Tage",w:"Andrea Lang",t:"Di 10:00",c:"2 Anmeldungen ergänzt"}],
+  polls:[
+   {id:"q1",t:"Fortbildungsthemen 2028",by:"Maria Kurz",end:"heute 12:00",multi:1,o:["KI im Kita-Alltag","Datenschutz praktisch","Medienbildung U3","Elternarbeit digital"],v:[6,4,5,3],mine:null,me:1},
+   {id:"q2",t:"Sommerfest IFP: Datum",by:"Personalrat",end:"Fr",o:["Fr 3. Juli","Fr 10. Juli"],v:[12,9],mine:null,me:1},
+   {id:"q3",t:"Feedback Team-Tag",by:"Jonas Weber",end:"läuft",o:["Sehr hilfreich","Hilfreich","Teilweise","Wenig"],v:[11,8,3,1],mine:null,own:1},
+   {id:"q4",t:"Zufriedenheit Chat (Pilot-Kitas)",by:"Robert Bauer",end:"Fr",o:["Sehr zufrieden","Zufrieden","Unzufrieden"],v:[9,5,1],mine:null}],
+  libs:["Team-Tage","Kurse","Notizen"],
+  mails:[
+   {f:"Personalrat",fi:"PR",t:"gestern 16:05",s:"Umfrage: Datum Sommerfest",x:"Liebe Kolleginnen und Kollegen, bitte stimmt bis Freitag über das Datum ab.",poll:"q2"},
+   {f:"Catering Müller",fi:"CM",t:"07:12",s:"Rechnung Team-Tag Amberg",x:"Sehr geehrter Herr Weber, anbei die Rechnung für den Team-Tag. Zahlbar innerhalb von 14 Tagen.",todo:"Rechnung Catering Team-Tag zur Zahlung freigeben"},
+   {f:"Prof. Lindner (Hochschule)",fi:"PL",t:"Mo 09:40",s:"Einladung Fachtag Medienbildung",x:"Wir laden Sie herzlich zum Fachtag am "+DN[d(2)]+" von 9 bis 12 Uhr ein, gern auch online.",ev:{title:"Fachtag Medienbildung",day:d(2),s:"09:00",e:"12:00"}},
+   {f:"KITA HUB System",fi:"KH",t:"Mo 08:00",s:"Wartung am Wochenende",x:"Am Samstag ist der Chat von 8 bis 10 Uhr nicht erreichbar."}],
+  prof:{room:"https://meeting.kita.bayern/rooms/jon-4fd-9ka",hours:[["08:30","17:00"],["08:30","17:00"],["08:30","17:00"],["08:30","17:00"],["08:30","14:00"]],off:[0,0,0,0,0],away:{on:false,from:"",to:"",msg:"Ich bin bis einschließlich [Datum] nicht im Haus und lese keine E-Mails. In dringenden Fällen: Thomas Schmid.",mail:true,chat:true,cal:true,dep:"Thomas Schmid"},brief:"login"}};
+}
+const fresh=pv=>{const s=seed(pv);s.ch.forEach(c=>c.msgs.forEach(m=>m.id=nid()));s.mails.forEach(m=>m.id=nid());return Object.assign(s,{allowMail:true,done:[],added:[],seen:[],allowCh:Object.fromEntries(s.ch.map(c=>[c.id,true])),allowLib:Object.fromEntries(s.libs.map(l=>[l,true])),favs:pv==="kita"?[["Chat #team","chat"],["Projekt Laternenfest","projekte"]]:[["Chat #abteilung-1","chat"],["Projekt Team-Tage 2027","projekte"]],visits:{},log:[],briefed:"",cur:s.ch[0].id})};
+const KEY="kita-schreibtisch-mvp-v2";
+let ST;
+try{ST=JSON.parse(localStorage.getItem(KEY))}catch(_){}
+if(!ST||!ST.p){ST={pv:"kita",p:{kita:fresh("kita"),ifp:fresh("ifp")}}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(_){}};
+const S=()=>ST.p[ST.pv];
+
+/* ---------- abgeleitete Daten ---------- */
+const allMsgs=s=>s.ch.flatMap(c=>c.msgs.map(m=>({...m,ch:c.id})));
+const mails=s=>s.allowMail?s.mails:[];
+const items=s=>[...allMsgs(s).filter(m=>s.allowCh[m.ch]).map(m=>({...m,src:`#${m.ch} · ${m.w}`})),...mails(s).map(m=>({...m,src:`E-Mail · ${m.f}`}))];
+const todos=s=>items(s).filter(m=>m.todo);
+const detected=s=>items(s).filter(m=>m.ev&&!s.added.includes(m.id));
+const changes=s=>s.files.filter(f=>f.me&&s.allowLib[f.lib]&&!s.seen.includes(f.id));
+const toMe=(s,m)=>m.f!==undefined||new RegExp("@(alle|"+s.me.first+")","i").test(m.x);
+const via=(s,p)=>items(s).filter(m=>m.poll===p.id&&toMe(s,m)).map(m=>m.src);
+const sentPolls=s=>s.polls.filter(p=>p.own||via(s,p).length);
+const openPolls=s=>sentPolls(s).filter(p=>!p.own&&!p.mine);
+const hidden=s=>s.polls.length-sentPolls(s).length;
+const H=s=>s.prof.hours[TODAY],isOff=s=>!!s.prof.off[TODAY]||wd===0||wd===6;
+const inWork=s=>!isOff(s)&&nowMin>=toMin(H(s)[0])&&nowMin<toMin(H(s)[1]);
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const awayOn=(s,i)=>{const a=s.prof.away;if(!a.on||!a.from||!a.to)return false;const k=iso(dayDate(i));return k>=a.from&&k<=a.to};
+const deDate=x=>x?x.split("-").reverse().join(".").slice(0,6):"";
+const pct=p=>Math.round(p.tasks.filter(t=>t[2]).length/p.tasks.length*100);
+const unread=s=>s.ch.reduce((a,c)=>a+c.msgs.filter(m=>!m.mine&&!m.read).length,0);
+const evSort=(a,b)=>a.s.localeCompare(b.s);
+const nowMin=now.getHours()*60+now.getMinutes();
+const toMin=t=>+t.slice(0,2)*60+ +t.slice(3);
+
+/* ---------- Ansichten ---------- */
+const VIEWS=[["start","Briefing"],["desk","Schreibtisch"],["kalender","Kalender"],["chat","Chat"],["post","E-Mail"],["projekte","Projekte"],["daten","Daten"],["umfragen","Umfragen"],["profil","Profil"],["einstellungen","Freigaben"]];
+function navHTML(s){
+ const b={start:s.briefed===todayKey?"":"neu",chat:unread(s)||"",post:s.mails.filter(m=>!m.read).length||"",umfragen:openPolls(s).length||"",daten:changes(s).length||""};
+ return VIEWS.map(([id,l])=>`<a href="#${id}" ${route()===id?'aria-current="page"':""}><svg aria-hidden="true"><use href="#i-${id}"/></svg>${l}${b[id]?`<span class="badge">${b[id]}</span>`:""}</a>`).join("");
+}
+const route=()=>{const h=location.hash.slice(1);return VIEWS.some(v=>v[0]===h)?h:(S().briefed===todayKey?"desk":"start")};
+const join=(t,room)=>`<button type="button" class="btn sm" data-act="join" data-t="${e(t)}" data-room="${e(room||"")}">Beitreten</button>`;
+const hilite=x=>e(x).replace(/@(\w+)/g,'<span class="at">@$1</span>');
+
+function vStart(s){
+ const ev=s.ev.filter(x=>x.day===TODAY).sort(evSort);
+ const td=todos(s),dt=detected(s),ch=changes(s),pl=openPolls(s);
+ const g=now.getHours()<11?"Guten Morgen":now.getHours()<17?"Hallo":"Guten Abend";
+ const nRead=Object.values(s.allowCh).filter(Boolean).length,nLib=Object.values(s.allowLib).filter(Boolean).length;
+ return`<div class="bhero"><svg aria-hidden="true"><use href="#kk"/></svg><div><h1>${g}, ${e(s.me.first)}. Das steht heute an.</h1><p class="muted" style="margin-top:6px">${e(fmtDay(TODAY))} · ${isOff(s)?"heute arbeitsfrei":"Arbeitszeit "+H(s)[0]+"–"+H(s)[1]} · Ich habe ${nRead} Chat-Kanäle, ${s.allowMail?"deinen Posteingang, ":""}${nLib} Ablagen und deinen Teamup-Kalender gelesen.</p></div><button type="button" class="btn pri" data-act="go">Los geht's →</button></div>
+ ${s.prof.away.on?`<div class="card" style="margin-bottom:14px;background:var(--terraL);border-color:transparent">Abwesenheit aktiv vom ${deDate(s.prof.away.from)} bis ${deDate(s.prof.away.to)}. <a href="#profil">Im Profil ändern</a></div>`:""}
+ ${!inWork(s)?`<div class="card" style="margin-bottom:14px;background:var(--blueL);border-color:transparent">Du bist gerade außerhalb deiner Arbeitszeit. Kiki schickt dir jetzt keine Hinweise; das Briefing kannst du trotzdem lesen.</div>`:""}
+ <div class="bgrid">
+  <section class="card bcol"><h2>Heute <small>Teamup</small></h2>${ev.length?`<div class="ag">${ev.map(x=>`<b class="${toMin(x.e)<nowMin?"past":""}">${x.s}</b><div class="${toMin(x.e)<nowMin?"past":""}">${e(x.t)}${x.meet?`<div style="margin-top:4px">${join(x.t)}</div>`:""}</div>`).join("")}</div>`:`<p class="empty">Keine Termine heute.</p>`}</section>
+  <section class="card bcol"><h2>Für dich zu tun <small>Chat, E-Mail</small></h2>${td.length?`<ul class="list">${td.map(m=>`<li><label class="chk"><input type="checkbox" data-act="todo" data-id="${m.id}" ${s.done.includes(m.id)?"checked":""}><span>${e(m.todo)}<br><span class="sm muted">${e(m.src)}</span></span></label></li>`).join("")}</ul>`:`<p class="empty">Nichts für dich in den freigegebenen Quellen.</p>`}</section>
+  <section class="card bcol"><h2>Umfragen für dich <small>Termine</small></h2>${pl.length?`<ul class="list">${pl.map(p=>`<li><b>${e(p.t)}</b><br><span class="sm muted">${e(via(s,p)[0])} · endet ${e(p.end)}</span><div style="margin-top:6px"><a class="btn sm" href="#umfragen" data-act="focuspoll" data-id="${p.id}">Abstimmen</a></div></li>`).join("")}</ul>`:`<p class="empty">Du hast überall abgestimmt.</p>`}</section>
+  <section class="card bcol"><h2>Geändert <small>Seafile, Notizen</small></h2>${ch.length?`<ul class="list">${ch.map(f=>`<li><b>${e(f.n)}</b><br><span class="sm">${e(f.c)}</span><br><span class="sm muted">${e(f.w)} · ${e(f.t)}</span><div style="margin-top:6px"><button type="button" class="btn sm" data-act="seen" data-id="${f.id}">Gesehen</button></div></li>`).join("")}</ul>`:`<p class="empty">Keine neuen Änderungen für dich.</p>`}</section>
+ </div>
+ <div class="row2">
+  <section class="card"><h2 style="margin-bottom:10px">Erkannte Termine <small class="muted sm" style="font-weight:400">aus Chat und E-Mail</small></h2>${dt.length?dt.map(m=>`<div class="sug"><span><b>${e(m.ev.title)}</b> · ${DN[m.ev.day]} ${m.ev.s}–${m.ev.e}<br><span class="sm muted">aus ${e(m.src)}</span></span><button type="button" class="btn" data-act="addev" data-id="${m.id}">In Teamup eintragen</button></div>`).join(""):`<p class="empty">Keine neuen Terminvorschläge.</p>`}</section>
+  <section class="card"><h2 style="margin-bottom:10px">Projekte</h2>${s.pj.map(p=>`<div style="margin-bottom:10px"><div class="pt sm"><span>${e(p.name)}</span><b>${pct(p)} %</b></div><div class="meter"><i style="width:${pct(p)}%"></i></div></div>`).join("")}</section>
+ </div>
+ <div class="go"><span class="muted sm">Inhalte zusammengefasst mit Kiki. Nichts davon wurde gespeichert oder gesendet.</span><button type="button" class="btn pri" data-act="go">Los geht's →</button></div>`;
+}
+function vDesk(s){
+ const nx=s.ev.filter(x=>x.day===TODAY&&toMin(x.e)>=nowMin).sort(evSort)[0];
+ const top=Object.entries(s.visits).filter(([k])=>!s.favs.some(f=>f[1]===k)&&k!=="start"&&k!=="desk").sort((a,b)=>b[1]-a[1])[0];
+ const lab=Object.fromEntries(VIEWS);
+ const left=todos(s).filter(m=>!s.done.includes(m.id)).length;
+ return`<div class="vh"><div><h1>Schreibtisch</h1><p>${e(fmtDay(TODAY))}${s.briefed===todayKey?" · Briefing gelesen":""}</p></div><a class="btn" href="#start">Briefing öffnen</a></div>
+ <section class="card" style="margin-bottom:14px"><div class="pt" style="margin-bottom:10px"><h2>Favoriten</h2><span class="sm muted">Mit ☆ in Chat, Projekten und Daten anheften</span></div>
+  <div class="favs">${s.favs.map(([l,h],i)=>`<span class="fav"><a href="#${e(h)}">${e(l)}</a><button type="button" data-act="unfav" data-i="${i}" aria-label="${e(l)} lösen">✕</button></span>`).join("")||`<span class="empty">Noch keine Favoriten.</span>`}</div>
+  ${top&&top[1]>=3?`<div class="sug" style="margin-top:12px"><span class="sm">Kiki: Du hast <b>${e(lab[top[0]])}</b> ${top[1]}-mal geöffnet. Anheften?</span><button type="button" class="btn sm" data-act="fav" data-l="${e(lab[top[0]])}" data-h="${e(top[0])}">☆ Anheften</button></div>`:""}
+ </section>
+ ${nx&&nx.meet?`<section class="card sug" style="margin-bottom:14px;background:var(--sageL);border-color:transparent"><span><b>Nächstes Meeting:</b> ${e(nx.t)} um ${nx.s}</span>${join(nx.t)}</section>`:""}
+ <div class="tiles">
+  <a class="card tile" href="#kalender"><span class="pill p-b" style="align-self:flex-start">Teamup</span><span class="big">${nx?nx.s:"–"}</span><span>${nx?"Als Nächstes: "+e(nx.t)+(nx.meet?" (mit Meeting-Raum)":""):"Heute keine Termine mehr"}</span></a>
+  <a class="card tile" href="#chat"><span class="pill p-s" style="align-self:flex-start">Chat</span><span class="big">${unread(s)}</span><span>ungelesene Nachrichten in ${s.ch.length} Kanälen</span></a>
+  <a class="card tile" href="#start"><span class="pill p-m" style="align-self:flex-start">To-dos</span><span class="big">${left}</span><span>offen aus dem Chat</span></a>
+  <a class="card tile" href="#projekte"><span class="pill p-t" style="align-self:flex-start">Projekte</span>${s.pj.map(p=>`<div><div class="pt sm"><span>${e(p.name)}</span><b>${pct(p)} %</b></div><div class="meter"><i style="width:${pct(p)}%"></i></div></div>`).join("")}</a>
+  <a class="card tile" href="#daten"><span class="pill p-b" style="align-self:flex-start">Seafile</span><span class="big">${changes(s).length}</span><span>Änderungen, die dich betreffen</span></a>
+  <a class="card tile" href="#umfragen"><span class="pill p-s" style="align-self:flex-start">Termine</span><span class="big">${openPolls(s).length}</span><span>offene Umfragen für dich</span></a>
+ </div>`;
+}
+function vKal(s){
+ return`<div class="vh"><div><h1>Kalender</h1><p>Woche ab ${dayDate(0).toLocaleDateString("de-DE",{day:"numeric",month:"long"})} · Teamup</p></div><button type="button" class="btn" data-act="ask" data-q="Trag Abstimmung Elternbrief am Freitag um 10 Uhr online ein">+ Termin mit Kiki</button></div>
+ <div class="week">${DN.map((n,i)=>{const ev=s.ev.filter(x=>x.day===i).sort(evSort);return`<section class="day ${i===TODAY?"today":""}"><h3>${n}<span class="muted sm">${dayDate(i).getDate()}.${dayDate(i).getMonth()+1}.</span></h3><span class="sm muted">${s.prof.off[i]?"arbeitsfrei":s.prof.hours[i][0]+"–"+s.prof.hours[i][1]}</span>${awayOn(s,i)&&s.prof.away.cal?`<div class="ev" style="background:var(--terraL)"><b>ganztags</b><span>Abwesend${s.prof.away.dep?", Vertretung: "+e(s.prof.away.dep):""}</span></div>`:""}${ev.map(x=>`<div class="ev ${x.meet?"meet":""} ${x.kiki?"kiki":""}"><b>${x.s}–${x.e}</b><span>${e(x.t)}</span>${x.meet?join(x.t,x.room):""}${x.kiki?`<span class="sm muted">von Kiki eingetragen</span>`:""}</div>`).join("")||`<span class="empty">frei</span>`}</section>`}).join("")}</div>`;
+}
+function vChat(s){
+ const c=s.ch.find(x=>x.id===s.cur)||s.ch[0];
+ c.msgs.forEach(m=>m.read=true);
+ const isF=s.favs.some(f=>f[0]==="Chat #"+c.name);
+ return`<div class="chat"><nav class="chans" aria-label="Kanäle">${s.ch.map(x=>`<button type="button" data-act="chan" data-id="${x.id}" aria-pressed="${x.id===c.id}"><span class="${s.allowCh[x.id]?"":"off"}">#${e(x.name)}</span>${x.msgs.some(m=>!m.read&&!m.mine)?`<span class="badge">${x.msgs.filter(m=>!m.read&&!m.mine).length}</span>`:""}</button>`).join("")}</nav>
+ <section class="card" style="padding:0;display:flex;flex-direction:column">
+  <div class="pt" style="padding:12px 16px;border-bottom:1px solid var(--line)"><h2>#${e(c.name)}</h2><span><span class="sm muted">${s.allowCh[c.id]?"Kiki liest mit":"für Kiki gesperrt"}</span><button type="button" class="star" data-act="${isF?"unfavl":"fav"}" data-l="Chat #${e(c.name)}" data-h="chat" aria-label="Favorit">${isF?"★":"☆"}</button></span></div>
+  <div class="msgs">${c.msgs.map(m=>`<div class="msg ${m.mine?"me":""}">${ava(m.i)}<div><div class="h"><b>${e(m.w)}</b><span class="muted">${e(m.t)}</span></div><div class="bub">${hilite(m.x)}</div>
+   ${s.allowCh[c.id]&&m.todo?`<div class="kk"><span class="pill p-m">Kiki: To-do für dich</span><label class="chk" style="grid-template-columns:22px auto"><input type="checkbox" data-act="todo" data-id="${m.id}" ${s.done.includes(m.id)?"checked":""}><span>erledigt</span></label></div>`:""}
+   ${s.allowCh[c.id]&&m.ev?`<div class="kk"><span class="pill p-m">Kiki: Termin erkannt</span>${s.added.includes(m.id)?`<span class="sm muted">✓ in Teamup</span>`:`<button type="button" class="btn sm" data-act="addev" data-id="${m.id}">In Teamup eintragen</button>`}</div>`:""}
+   ${m.poll?`<div class="kk"><span class="pill p-b">Umfrage</span><a class="btn sm" href="#umfragen" data-act="focuspoll" data-id="${m.poll}">Öffnen</a></div>`:""}
+   ${m.kiki?`<div class="kk"><span class="sm muted">über Kiki gesendet</span></div>`:""}</div></div>`).join("")}</div>
+  <form class="compose" data-form="compose"><label for="cmsg" style="position:absolute;left:-9999px">Nachricht</label><input id="cmsg" autocomplete="off" placeholder="Nachricht an #${e(c.name)}"><button class="btn pri" type="submit">Senden</button></form>
+ </section></div>`;
+}
+function vProj(s){
+ return`<div class="vh"><div><h1>Projekte</h1><p>Stand aus Kanal, Notizen, Kalender und Seafile. Fortschritt = erledigte Aufgaben.</p></div></div>
+ <div class="pgrid">${s.pj.map(p=>{const isF=s.favs.some(f=>f[0]==="Projekt "+p.name);return`<section class="card proj"><div class="pt"><h2>${e(p.name)}</h2><button type="button" class="star" data-act="${isF?"unfavl":"fav"}" data-l="Projekt ${e(p.name)}" data-h="projekte" aria-label="Favorit">${isF?"★":"☆"}</button></div>
+  <div><div class="pt sm"><span class="ppl">${p.ppl.map(i=>ava(i)).join("")}</span><b>${pct(p)} %</b></div><div class="meter" style="margin-top:6px"><i style="width:${pct(p)}%"></i></div></div>
+  <div class="stand"><b>Stand laut Kiki:</b> ${e(p.stand)}</div>
+  <ul class="list">${p.tasks.map((t,j)=>`<li><label class="chk"><input type="checkbox" data-act="task" data-p="${p.id}" data-j="${j}" ${t[2]?"checked":""}><span>${e(t[0])} <span class="pill ${t[1]===s.me.ini?"p-s":"p-b"}">${e(t[1])}</span></span></label></li>`).join("")}</ul>
+  <div class="links"><a href="#chat" data-act="chan" data-id="${p.ch}">#${e(p.ch)}</a><a href="#daten">Seafile: ${e(p.lib)}</a><a href="#kalender">Termine</a></div>
+  <button type="button" class="btn" data-act="ask" data-q="Wie steht das Projekt ${e(p.name)}?">Kiki: Stand zusammenfassen</button></section>`}).join("")}</div>`;
+}
+function vDaten(s){
+ return`<div class="vh"><div><h1>Daten</h1><p>Seafile unter daten.kita.bayern und gemeinsame Notizen. Markiert: Änderungen, die dich betreffen.</p></div><button type="button" class="btn" data-act="ask" data-q="Was hat sich in meinen Dokumenten geändert?">Kiki: Änderungen zusammenfassen</button></div>
+ <div class="card tw" style="padding:6px 10px"><table class="stack"><thead><tr><th>Dokument</th><th>Ablage</th><th>Änderung</th><th>Von</th><th>Wann</th><th></th></tr></thead><tbody>
+ ${s.files.map(f=>{const isF=s.favs.some(x=>x[0]===f.n);const hot=f.me&&!s.seen.includes(f.id)&&s.allowLib[f.lib];return`<tr class="${hot?"forme":""}"><td><b>${e(f.n)}</b></td><td>${e(f.lib)}${s.allowLib[f.lib]?"":` <span class="pill p-t">für Kiki gesperrt</span>`}</td><td>${e(f.c)}${hot?` <span class="pill p-s">für dich</span>`:""}</td><td>${e(f.w)}</td><td class="nw">${e(f.t)}</td><td class="nw">${hot?`<button type="button" class="btn sm" data-act="seen" data-id="${f.id}">Gesehen</button>`:""}<button type="button" class="star" data-act="${isF?"unfavl":"fav"}" data-l="${e(f.n)}" data-h="daten" aria-label="Favorit">${isF?"★":"☆"}</button></td></tr>`}).join("")}
+ </tbody></table></div>`;
+}
+function vUmf(s){
+ return`<div class="vh"><div><h1>Umfragen</h1><p>Aus termine.kita.bayern. Hier erscheinen nur Umfragen, die dir geschickt wurden: per E-Mail, Direktnachricht oder Erwähnung im Chat.${hidden(s)?` ${hidden(s)} weitere Umfrage${hidden(s)>1?"n":""} in deinen Kanälen ohne Bezug zu dir ausgeblendet.`:""}</p></div></div>
+ <div class="pgrid">${sentPolls(s).map(p=>{const tot=p.v.reduce((a,b)=>a+b,0);const voted=!!p.mine||p.own;return`<section class="card" id="poll-${p.id}"><div class="pt"><h2>${e(p.t)}</h2>${p.own?`<span class="pill p-m">deine Umfrage</span>`:voted?`<span class="pill p-s">abgestimmt</span>`:`<span class="pill p-t">offen für dich</span>`}</div><p class="sm muted">${p.own?"von dir":e(via(s,p).join(", "))} · endet ${e(p.end)} · ${tot} Stimmen</p>
+  <form data-form="vote" data-id="${p.id}">${p.o.map((o,j)=>`<div class="opt">${voted?`<span>${e(o)}${p.mine&&p.mine.includes(j)?" ✓":""}</span>`:`<label><input type="${p.multi?"checkbox":"radio"}" name="o-${p.id}" value="${j}">${e(o)}</label>`}<span class="n">${voted?Math.round(p.v[j]/tot*100)+" %":""}</span>${voted?`<div class="bar"><i style="width:${p.v[j]/tot*100}%"></i></div>`:""}</div>`).join("")}
+  ${voted?(p.own?`<div style="margin-top:12px"><button type="button" class="btn" data-act="ask" data-q="Fasse die Umfrage ${e(p.t)} zusammen">Kiki: Auswerten</button></div>`:""):`<div style="margin-top:12px"><button class="btn pri" type="submit">Abstimmen</button></div>`}</form></section>`}).join("")}</div>`;
+}
+function vFrei(s){
+ return`<div class="vh"><div><h1>Freigaben</h1><p>Du bestimmst, was Kiki lesen darf. Kiki handelt nie ohne deinen Klick.</p></div></div>
+ <div class="row2" style="margin-top:0">
+  <div style="display:grid;gap:14px">
+   <section class="card"><h2 style="margin-bottom:8px">Chat-Kanäle, die Kiki liest</h2>${s.ch.map(c=>`<label class="tog"><span>#${e(c.name)}</span><input type="checkbox" class="sw" data-act="allowch" data-id="${c.id}" ${s.allowCh[c.id]?"checked":""}></label>`).join("")}</section>
+   <section class="card"><h2 style="margin-bottom:8px">E-Mail</h2><label class="tog"><span>Posteingang (ohne Unterordner)</span><input type="checkbox" class="sw" data-act="allowmail" ${s.allowMail?"checked":""}></label></section>
+   <section class="card"><h2 style="margin-bottom:8px">Ablagen, die Kiki liest</h2>${s.libs.map(l=>`<label class="tog"><span>${e(l)}</span><input type="checkbox" class="sw" data-act="allowlib" data-id="${e(l)}" ${s.allowLib[l]?"checked":""}></label>`).join("")}</section>
+  </div>
+  <div style="display:grid;gap:14px;align-content:start">
+   <section class="card"><h2 style="margin-bottom:8px">Aktionsverlauf</h2>${s.log.length?`<ul class="list">${s.log.slice().reverse().map(l=>`<li class="pt"><span><span class="sm muted">${e(l.at)}</span><br>${e(l.text)}</span>${l.undo&&!l.undone?`<button type="button" class="btn sm" data-act="undo" data-id="${l.id}">Rückgängig</button>`:l.undone?`<span class="sm muted">zurückgenommen</span>`:""}</li>`).join("")}</ul>`:`<p class="empty">Kiki hat heute noch nichts für dich ausgeführt.</p>`}</section>
+   <section class="card"><h2 style="margin-bottom:6px">So arbeitet Kiki</h2><ul class="sm" style="margin:0;padding-left:18px"><li>Modell: Open-Weight bei der GWDG, ohne Speicherung des Chatverlaufs</li><li>Lesen nur in freigegebenen Kanälen und Ablagen</li><li>Senden und Eintragen nur nach deinem Klick</li><li>Keine Kinderdaten an das Modell</li></ul></section>
+   <section class="card"><h2 style="margin-bottom:6px">Demo</h2><p class="sm muted" style="margin-bottom:10px">Setzt alle Beispieldaten beider Ansichten zurück.</p><button type="button" class="btn" data-act="reset">Demo zurücksetzen</button></section>
+  </div>
+ </div>`;
+}
+function vPost(s){
+ s.mails.forEach(m=>m.read=true);
+ return`<div class="vh"><div><h1>E-Mail</h1><p>Dein Postfach über IMAP. Thunderbird bleibt parallel nutzbar, beide zeigen denselben Posteingang.</p></div>${s.prof.away.on&&s.prof.away.mail?`<span class="pill p-t">Autoantwort aktiv</span>`:""}</div>
+ ${s.allowMail?"":`<div class="card" style="margin-bottom:14px;background:var(--terraL);border-color:transparent">Kiki liest deinen Posteingang nicht. <a href="#einstellungen">Freigaben</a></div>`}
+ <div class="card" style="padding:4px 16px">${s.mails.map((m,i)=>`<details class="mail" ${i===0?"open":""}><summary>${ava(m.fi)}<span class="ms"><b>${e(m.f)}</b><span>${e(m.s)}</span></span><span class="mk">${s.allowMail&&m.todo?`<span class="pill p-m">To-do</span>`:""}${s.allowMail&&m.ev?`<span class="pill p-m">Termin</span>`:""}${m.poll?`<span class="pill p-b">Umfrage</span>`:""}<span class="sm muted">${e(m.t)}</span></span></summary>
+  <div class="mb"><p>${e(m.x)}</p>
+  ${s.allowMail&&m.todo?`<div class="kk"><span class="pill p-m">Kiki: ${e(m.todo)}</span><label class="chk" style="grid-template-columns:22px auto"><input type="checkbox" data-act="todo" data-id="${m.id}" ${s.done.includes(m.id)?"checked":""}><span>erledigt</span></label></div>`:""}
+  ${s.allowMail&&m.ev?`<div class="kk"><span class="pill p-m">Kiki: ${e(m.ev.title)}, ${DS[m.ev.day]} ${m.ev.s}</span>${s.added.includes(m.id)?`<span class="sm muted">✓ in Teamup</span>`:`<button type="button" class="btn sm" data-act="addev" data-id="${m.id}">In Teamup eintragen</button>`}</div>`:""}
+  ${m.poll?`<div class="kk"><a class="btn sm" href="#umfragen" data-act="focuspoll" data-id="${m.poll}">Zur Umfrage</a></div>`:""}
+  <div class="kk"><button type="button" class="btn sm" data-act="ask" data-q="Antworte auf: ${e(m.s)}">Antwort mit Kiki entwerfen</button></div></div></details>`).join("")}</div>`;
+}
+function vProfil(s){
+ const p=s.prof,a=p.away;
+ const people=[...new Set([...allMsgs(s).filter(m=>!m.mine).map(m=>m.w)])];
+ return`<div class="vh"><div><h1>Profil</h1><p>${e(s.me.name)} · ${e(s.me.role)}. Kiki richtet sich nach diesen Angaben.</p></div></div>
+ <form data-form="profil" class="row2" style="margin-top:0">
+  <div style="display:grid;gap:14px;align-content:start">
+   <section class="card fld"><h2>Mein Meetingraum</h2><label for="p-room">Standardraum in BigBlueButton</label><input class="inp" id="p-room" value="${e(p.room)}"><span class="sm muted">Kiki verlinkt ihn in jedem Online-Termin, den du anlegst. „Beitreten“ öffnet ihn direkt.</span><div class="acts"><button type="button" class="btn sm" data-act="copyroom">Link kopieren</button><button type="button" class="btn sm" data-act="join" data-t="Mein Raum" data-room="${e(p.room)}">Raum öffnen</button></div></section>
+   <section class="card fld"><h2>Arbeitszeiten</h2><span class="sm muted">Außerhalb davon schickt Kiki keine Hinweise und warnt, wenn du Termine dorthin legst.</span>
+    ${DN.map((n,i)=>`<div class="hrow"><span>${n}</span><input type="time" id="h-s-${i}" value="${p.hours[i][0]}" aria-label="${n} Beginn"><span>–</span><input type="time" id="h-e-${i}" value="${p.hours[i][1]}" aria-label="${n} Ende"><label class="sm"><input type="checkbox" id="h-o-${i}" ${p.off[i]?"checked":""}> frei</label></div>`).join("")}</section>
+   <section class="card fld"><h2>Briefing</h2><label for="p-brief">Wann soll Kiki dein Briefing bereitstellen?</label><select class="inp" id="p-brief"><option value="login" ${p.brief==="login"?"selected":""}>Beim ersten Login des Tages</option><option value="chat" ${p.brief==="chat"?"selected":""}>Zusätzlich als Chat-Nachricht zum Arbeitsbeginn</option><option value="mail" ${p.brief==="mail"?"selected":""}>Zusätzlich als E-Mail zum Arbeitsbeginn</option></select></section>
+  </div>
+  <div style="display:grid;gap:14px;align-content:start">
+   <section class="card fld"><div class="pt"><h2>Abwesenheit</h2><label class="pt sm" style="gap:8px">aktiv <input type="checkbox" class="sw" id="a-on" ${a.on?"checked":""}></label></div>
+    <div class="hrow" style="grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr)"><label for="a-from">vom</label><input type="date" class="inp" id="a-from" value="${e(a.from)}"><label for="a-to">bis</label><input type="date" class="inp" id="a-to" value="${e(a.to)}"></div>
+    <label for="a-msg">Nachricht</label><textarea class="inp" id="a-msg" rows="4">${e(a.msg)}</textarea>
+    <label for="a-dep">Vertretung</label><select class="inp" id="a-dep"><option value="">keine</option>${people.map(n=>`<option ${n===a.dep?"selected":""}>${e(n)}</option>`).join("")}</select>
+    <span><b>Gilt für</b></span>
+    <label class="chk"><input type="checkbox" id="a-mail" ${a.mail?"checked":""}><span>E-Mail-Autoantwort <span class="sm muted">(auf dem Mailserver, wirkt auch, wenn Thunderbird zu ist)</span></span></label>
+    <label class="chk"><input type="checkbox" id="a-chat" ${a.chat?"checked":""}><span>Chat-Status „abwesend“ mit Nachricht</span></label>
+    <label class="chk"><input type="checkbox" id="a-cal" ${a.cal?"checked":""}><span>Eintrag im Team-Kalender (Teamup)</span></label>
+    <span class="sm muted">Kiki sammelt, was in der Zeit für dich ankommt, und zeigt es dir im ersten Briefing danach.</span></section>
+   <div class="acts" style="justify-content:flex-end"><button class="btn pri" type="submit">Profil speichern</button></div>
+  </div>
+ </form>`;
+}
+const R={start:vStart,post:vPost,profil:vProfil,desk:vDesk,kalender:vKal,chat:vChat,projekte:vProj,daten:vDaten,umfragen:vUmf,einstellungen:vFrei};
+
+function render(){
+ const s=S(),r=route();
+ $("view").innerHTML=R[r](s);
+ $("nav").innerHTML=navHTML(s);
+ $("crumb").textContent=Object.fromEntries(VIEWS)[r];
+ $("who").innerHTML=`${e(s.me.name)}<small>${s.prof.away.on?"abwesend bis "+deDate(s.prof.away.to):inWork(s)?"im Dienst":"außerhalb der Arbeitszeit"}</small>`;$("me").textContent=s.me.ini;
+ document.querySelectorAll('[data-act="pv"]').forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===ST.pv));
+ $("ksug").innerHTML=sugg().map(q=>`<button type="button" data-act="ask" data-q="${e(q)}">${e(q)}</button>`).join("");
+ if(focusPoll){const el=$("poll-"+focusPoll);if(el){el.scrollIntoView({block:"center"});el.style.outline="2px solid var(--sage)"}focusPoll=null}
+ save();
+}
+let focusPoll=null;
+const sugg=()=>ST.pv==="kita"?["Schick an team: Morgen bitte Laternen mitbringen!","Wie steht das Laternenfest?","Trag Elternabend am Donnerstag um 19 Uhr ein","Antworte auf: Unterlagen für unseren Termin","Ich bin vom 22.12. bis 6.1. im Urlaub"]:["Schick an Abteilung 1: Die Sitzung morgen beginnt erst um 10 Uhr.","Wie steht das Projekt Team-Tage 2027?","Was hat sich in meinen Dokumenten geändert?","Trag Abstimmung Kursteam am Freitag um 10 Uhr online ein","Ich bin vom 22.12. bis 6.1. im Urlaub"];
+
+/* ---------- Aktionen ---------- */
+let toastT;
+function toast(msg,undoId){
+ const t=$("toast");t.innerHTML=`<span>${e(msg)}</span>${undoId?`<button type="button" data-act="undo" data-id="${undoId}">Rückgängig</button>`:""}`;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,6000);
+}
+function log(text,undo){const s=S(),l={id:nid(),at:hhmm(new Date()),text,undo:undo||null};s.log.push(l);return l.id}
+function addEvent(ev,src){const s=S(),x={id:nid(),day:ev.day,s:ev.s,e:ev.e,t:ev.title,meet:!!ev.meet,room:ev.meet?s.prof.room:"",kiki:true};s.ev.push(x);return x}
+function postMsg(chId,text,viaKiki){const s=S(),c=s.ch.find(x=>x.id===chId);const m={id:nid(),w:s.me.name,i:s.me.ini,t:hhmm(new Date()),x:text,mine:true,read:true,kiki:!!viaKiki};c.msgs.push(m);return m}
+function undo(id){
+ const s=S(),l=s.log.find(x=>x.id===id);if(!l||l.undone||!l.undo)return;
+ const u=l.undo;
+ if(u.type==="msg")s.ch.forEach(c=>c.msgs=c.msgs.filter(m=>m.id!==u.id));
+ if(u.type==="ev"){s.ev=s.ev.filter(x=>x.id!==u.id);if(u.src)s.added=s.added.filter(x=>x!==u.src)}
+ if(u.type==="vote"){const p=s.polls.find(x=>x.id===u.id);p.mine.forEach(j=>p.v[j]--);p.mine=null}
+ l.undone=true;toast("Zurückgenommen.");render();
+}
+document.addEventListener("click",ev=>{
+ const b=ev.target.closest("[data-act]");if(!b)return;
+ const a=b.dataset.act,s=S();
+ if(a==="pv"){ST.pv=b.dataset.v;kreset();location.hash="";render();return}
+ if(a==="menu"){$("side").classList.toggle("open");return}
+ if(a==="kiki"){$("app").classList.toggle("kc");if(!$("app").classList.contains("kc"))$("kq").focus();return}
+ if(a==="go"){s.briefed=todayKey;location.hash="desk";toast("Guten Start in den Tag!");return}
+ if(a==="join"){ev.preventDefault();toast(b.dataset.room?`Demo: öffnet ${b.dataset.room}`:`Demo: Hier öffnet sich der BigBlueButton-Raum „${b.dataset.t}“.`);return}
+ if(a==="copyroom"){navigator.clipboard?.writeText(s.prof.room).then(()=>toast("Link kopiert."),()=>toast(s.prof.room));return}
+ if(a==="seen"){s.seen.push(b.dataset.id);render();return}
+ if(a==="addev"){const m=[...allMsgs(s),...s.mails].find(x=>x.id===b.dataset.id);const x=addEvent(m.ev);s.added.push(m.id);const lid=log(`Termin eingetragen: ${m.ev.title}, ${DS[m.ev.day]} ${m.ev.s}`,{type:"ev",id:x.id,src:m.id});toast(`In Teamup eingetragen: ${m.ev.title}`,lid);render();return}
+ if(a==="chan"){s.cur=b.dataset.id;if(route()!=="chat")location.hash="chat";else render();return}
+ if(a==="focuspoll"){focusPoll=b.dataset.id;if(route()==="umfragen"){ev.preventDefault();render()}return}
+ if(a==="fav"){s.favs.push([b.dataset.l,b.dataset.h]);toast(`Angeheftet: ${b.dataset.l}`);render();return}
+ if(a==="unfav"){s.favs.splice(+b.dataset.i,1);render();return}
+ if(a==="unfavl"){s.favs=s.favs.filter(f=>f[0]!==b.dataset.l);render();return}
+ if(a==="undo"){undo(b.dataset.id);$("toast").hidden=true;return}
+ if(a==="reset"){ST={pv:ST.pv,p:{kita:fresh("kita"),ifp:fresh("ifp")}};kreset();toast("Demo zurückgesetzt.");location.hash="";render();return}
+ if(a==="ask"){ev.preventDefault();$("app").classList.remove("kc");ask(b.dataset.q);return}
+ if(a==="kok"){const p=pending[b.dataset.id];if(p){delete pending[b.dataset.id];b.closest(".acts").innerHTML="";p()}return}
+ if(a==="kno"){delete pending[b.dataset.id];b.closest(".acts").innerHTML=`<span class="sm muted">Verworfen.</span>`;return}
+});
+document.addEventListener("change",ev=>{
+ const b=ev.target.closest("[data-act]");if(!b)return;const a=b.dataset.act,s=S();
+ if(a==="todo"){s.done=b.checked?[...s.done,b.dataset.id]:s.done.filter(x=>x!==b.dataset.id);save();return}
+ if(a==="task"){const p=s.pj.find(x=>x.id===b.dataset.p);p.tasks[+b.dataset.j][2]=b.checked?1:0;render();return}
+ if(a==="allowch"){s.allowCh[b.dataset.id]=b.checked;render();return}
+ if(a==="allowlib"){s.allowLib[b.dataset.id]=b.checked;render();return}
+ if(a==="allowmail"){s.allowMail=b.checked;render();return}
+});
+document.addEventListener("submit",ev=>{
+ const f=ev.target;ev.preventDefault();const s=S();
+ if(f.dataset.form==="compose"){const v=$("cmsg").value.trim();if(!v)return;postMsg(s.cur,v,false);render();$("cmsg").focus();return}
+ if(f.dataset.form==="vote"){const p=s.polls.find(x=>x.id===f.dataset.id);const sel=[...f.querySelectorAll("input:checked")].map(i=>+i.value);if(!sel.length){toast("Bitte mindestens eine Option wählen.");return}sel.forEach(j=>p.v[j]++);p.mine=sel;const lid=log(`Abgestimmt: ${p.t}`,{type:"vote",id:p.id});toast(`Abgestimmt: ${p.t}`,lid);render();return}
+ if(f.dataset.form==="profil"){const p=s.prof,g=id=>$(id);p.room=g("p-room").value.trim();p.brief=g("p-brief").value;
+  for(let i=0;i<5;i++){p.hours[i]=[g("h-s-"+i).value||"08:00",g("h-e-"+i).value||"16:00"];p.off[i]=g("h-o-"+i).checked?1:0}
+  const was=p.away.on;Object.assign(p.away,{on:g("a-on").checked,from:g("a-from").value,to:g("a-to").value,msg:g("a-msg").value,dep:g("a-dep").value,mail:g("a-mail").checked,chat:g("a-chat").checked,cal:g("a-cal").checked});
+  if(p.away.on&&(!p.away.from||!p.away.to)){toast("Bitte Beginn und Ende der Abwesenheit angeben.");return}
+  if(p.away.on){const w=[p.away.mail&&"E-Mail-Autoantwort",p.away.chat&&"Chat-Status",p.away.cal&&"Teamup-Eintrag"].filter(Boolean).join(", ");log(`Abwesenheit ${deDate(p.away.from)}–${deDate(p.away.to)} eingerichtet: ${w||"nur im Schreibtisch"}`);toast("Abwesenheit eingerichtet: "+(w||"nur im Schreibtisch"))}
+  else{if(was)log("Abwesenheit beendet");toast("Profil gespeichert.")}
+  render();return}
+ if(f.id==="kform"){const v=$("kq").value.trim();if(v){$("kq").value="";ask(v)}}
+});
+document.addEventListener("keydown",ev=>{if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==="k"){ev.preventDefault();$("app").classList.remove("kc");$("kq").focus()}if(ev.key==="Escape"&&innerWidth<=1180)$("app").classList.add("kc")});
+window.addEventListener("hashchange",()=>{$("side").classList.remove("open");const s=S(),r=route();s.visits[r]=(s.visits[r]||0)+1;render();$("view").scrollTop=0});
+
+/* ---------- Kiki ---------- */
+const pending={};
+function kreset(){$("klog").innerHTML="";kbot(`<span>Hallo ${e(S().me.first)}! Ich kann Nachrichten senden, Termine eintragen, E-Mails beantworten, Abwesenheiten einrichten, Projektstände und Änderungen zusammenfassen und offene Umfragen zeigen. Was darf ich tun?</span>`)}
+function kuser(t){$("klog").insertAdjacentHTML("beforeend",`<div class="ku">${e(t)}</div>`)}
+function kbot(html,ok){
+ let acts="";
+ if(ok){const id=nid();pending[id]=ok.fn;acts=`<div class="acts"><button type="button" class="btn pri sm" data-act="kok" data-id="${id}">${e(ok.label)}</button><button type="button" class="btn sm" data-act="kno" data-id="${id}">Abbrechen</button></div>`}
+ $("klog").insertAdjacentHTML("beforeend",`<div class="kb">${html}${acts}</div>`);$("klog").scrollTop=1e6;
+}
+const step=(tag,t)=>`<li><span class="pill ${tag==="Chat AI"?"p-m":"p-b"}">${e(tag)}</span><span>${t}</span></li>`;
+const norm=x=>x.toLowerCase().replace(/^#/,"").replace(/[„“"]/g,"").trim().replace(/\s+/g,"-");
+const DAYW={mo:0,montag:0,di:1,dienstag:1,mi:2,mittwoch:2,do:3,donnerstag:3,fr:4,freitag:4};
+function ask(q){
+ kuser(q);const s=S(),L=q.toLowerCase();
+ let m=q.match(/^\s*schick\w*\s+(?:(?:das|folgendes|die folgende nachricht)\s+)?(?:an|in)\s+(?:die\s+|den\s+)?(?:chatgruppe\s+|gruppe\s+|kanal\s+)?(.+?)\s*:\s*(.+)$/i);
+ if(m){
+  const want=norm(m[1]),c=s.ch.find(x=>x.id===want)||s.ch.find(x=>x.id.includes(want)||want.includes(x.id));
+  if(!c){kbot(`<span>Ich finde keinen Kanal „${e(m[1])}“. Deine Kanäle: ${s.ch.map(x=>"#"+e(x.name)).join(", ")}.</span>`);return}
+  const text=m[2].trim();
+  kbot(`<ul class="steps">${step("Chat",`Kanal <b>#${e(c.name)}</b> gefunden`)}${step("Chat","Wortlaut unverändert übernehmen")}</ul><div class="quote">${e(text)}</div>`,{label:"Jetzt senden",fn:()=>{const msg=postMsg(c.id,text,true);const lid=log(`Nachricht an #${c.name}: ${text.slice(0,50)}`,{type:"msg",id:msg.id});kbot(`<span>✓ Gesendet an #${e(c.name)}. <a href="#chat" data-act="chan" data-id="${c.id}">Im Chat ansehen</a></span>`);toast(`Gesendet an #${c.name}`,lid);render()}});
+  return}
+ m=q.match(/^\s*trag\w*\s+(?:den\s+termin\s+|die\s+|das\s+|den\s+|einen\s+termin\s+)?(.+?)\s+(?:am|heute|morgen|um)\b/i);
+ if(m||/\btrag\b.*\bein\b/i.test(q)){
+  let day=TODAY;const dm=L.match(/\b(montag|dienstag|mittwoch|donnerstag|freitag|mo|di|mi|do|fr)\b/);if(dm)day=DAYW[dm[1]];else if(/\bmorgen\b/.test(L))day=Math.min(TODAY+1,4);
+  const tm=L.match(/(\d{1,2})(?:[:.](\d{2}))?\s*uhr/)||L.match(/um\s+(\d{1,2})(?:[:.](\d{2}))?/);
+  const h=tm?+tm[1]:10,mi=tm&&tm[2]?tm[2]:"00",st=pad(h)+":"+mi,en=pad(Math.min(h+1,23))+":"+mi;
+  const title=m?m[1].replace(/^(den|die|das)\s+/i,""):"Neuer Termin",meet=/online|hybrid|meeting|video/.test(L);
+  const hs=s.prof.hours[day],out=s.prof.off[day]||toMin(st)<toMin(hs[0])||toMin(en)>toMin(hs[1]);
+  kbot(`<ul class="steps">${step("Teamup",`Termin <b>${e(title)}</b> am ${DN[day]}, ${st}–${en} anlegen`)}${meet?step("Meeting",`Dein Standardraum wird verlinkt: ${e(s.prof.room)}`):""}${out?step("Profil",`Achtung: liegt außerhalb deiner Arbeitszeit (${s.prof.off[day]?"arbeitsfrei":hs[0]+"–"+hs[1]})`):""}</ul>`,{label:"Eintragen",fn:()=>{const x=addEvent({title,day,s:st,e:en,meet});const lid=log(`Termin eingetragen: ${title}, ${DS[day]} ${st}`,{type:"ev",id:x.id});kbot(`<span>✓ Eingetragen. <a href="#kalender">Im Kalender ansehen</a></span>`);toast(`In Teamup eingetragen: ${title}`,lid);render()}});
+  return}
+ if(/wie steht|stand|fortschritt/.test(L)){
+  const p=s.pj.find(x=>L.includes(x.name.toLowerCase()))||s.pj.find(x=>x.name.toLowerCase().split(/\s+/).some(w=>w.length>4&&L.includes(w)));
+  if(!p){kbot(`<span>Welches Projekt? ${s.pj.map(x=>`<button type="button" class="btn sm" data-act="ask" data-q="Wie steht ${e(x.name)}?">${e(x.name)}</button>`).join(" ")}</span>`);return}
+  const open=p.tasks.filter(t=>!t[2]);
+  kbot(`<ul class="steps">${step("Chat",`#${e(p.ch)} der letzten 14 Tage gelesen`)}${step("Notizen","Projektnotizen ausgewertet")}${step("Chat AI","Stand zusammengefasst")}</ul><div><b>${e(p.name)}: ${pct(p)} %</b><div class="meter" style="margin:6px 0"><i style="width:${pct(p)}%"></i></div>${e(p.stand)}</div><div><b>Offen:</b><ul style="margin:4px 0 0;padding-left:18px">${open.map(t=>`<li>${e(t[0])} (${e(t[1])})</li>`).join("")||"<li>nichts</li>"}</ul></div><div class="sm muted">Beteiligt: ${p.ppl.map(e).join(", ")}</div>`,{label:"Als Notiz speichern",fn:()=>{log(`Projektstand ${p.name} als Notiz gespeichert`);kbot(`<span>✓ Notiz „Stand ${e(p.name)}“ angelegt (Demo).</span>`);render()}});
+  return}
+ if(/geändert|änderung/.test(L)){
+  const ch=changes(s);
+  kbot(ch.length?`<ul class="steps">${step("Seafile","Änderungsverläufe der freigegebenen Ablagen gelesen")}${step("Chat AI","Nach Relevanz für dich sortiert")}</ul><ul style="margin:0;padding-left:18px">${ch.map(f=>`<li><b>${e(f.n)}</b>: ${e(f.c)} (${e(f.w)})</li>`).join("")}</ul>`:`<span>Keine neuen Änderungen in deinen freigegebenen Ablagen.</span>`,ch.length?{label:"Alle als gesehen markieren",fn:()=>{ch.forEach(f=>s.seen.push(f.id));kbot("<span>✓ Erledigt.</span>");render()}}:null);
+  return}
+ if(/umfrage|abstimm/.test(L)&&!/fasse|auswert/.test(L)){
+  const pl=openPolls(s);kbot(pl.length?`<span>Hier fehlt deine Stimme:</span><ul style="margin:0;padding-left:18px">${pl.map(p=>`<li><a href="#umfragen" data-act="focuspoll" data-id="${p.id}">${e(p.t)}</a>, endet ${e(p.end)}</li>`).join("")}</ul>`:`<span>Du hast überall abgestimmt.</span>`);return}
+ if(/fasse|auswert/.test(L)){
+  const p=s.polls.find(x=>x.own)||s.polls[0],tot=p.v.reduce((a,b)=>a+b,0),best=p.v.indexOf(Math.max(...p.v));
+  kbot(`<ul class="steps">${step("Termine",`${tot} Antworten abgerufen`)}${step("Chat AI","Ergebnis zusammengefasst, ohne Namen")}</ul><span><b>${e(p.t)}:</b> Am häufigsten gewählt wurde „${e(p.o[best])}“ (${Math.round(p.v[best]/tot*100)} %). ${p.o.map((o,j)=>`${e(o)}: ${p.v[j]}`).join(" · ")}</span>`,{label:"In Seafile ablegen",fn:()=>{log(`Auswertung ${p.t} in Seafile abgelegt`);kbot("<span>✓ Abgelegt (Demo).</span>");render()}});return}
+ if(/^antworte?\b|antwort auf/.test(L)){
+  const m2=s.mails.find(x=>L.includes(x.s.toLowerCase()))||s.mails[0];
+  const nm=m2.f.match(/(Hr|Fr|Prof)\.\s*([^)]+)/),anrede=nm?(nm[1]==="Fr"?"Sehr geehrte Frau ":nm[1]==="Hr"?"Sehr geehrter Herr ":"Sehr geehrte/r Prof. ")+nm[2].split(" ").pop():"Guten Tag";
+  const body=`${anrede},\n\nvielen Dank für Ihre Nachricht. ${m2.todo?"Ich kümmere mich darum und melde mich bis "+DN[Math.min(TODAY+2,4)]+".":m2.ev?"Den Termin habe ich mir eingetragen, ich bin dabei.":"Ich habe sie erhalten."}\n\nViele Grüße\n${s.me.name}`;
+  kbot(`<ul class="steps">${step("E-Mail",`Nachricht „${e(m2.s)}“ von ${e(m2.f)} gelesen`)}${step("Chat AI","Antwort im Ton der Nachricht entworfen")}</ul><div class="quote" style="white-space:pre-line">${e(body)}</div><span class="sm muted">Wird über deinen Mailserver gesendet und liegt danach auch in Thunderbird unter „Gesendet“.</span>`,{label:"Antwort senden",fn:()=>{log(`Antwort an ${m2.f}: ${m2.s}`);kbot("<span>✓ Gesendet (Demo).</span>");toast(`Antwort an ${m2.f} gesendet`);render()}});
+  return}
+ if(/abwesen|urlaub|krank|nicht da/.test(L)){
+  const a=s.prof.away,dm=[...q.matchAll(/(\d{1,2})\.(\d{1,2})\.(\d{4})?/g)];
+  if(dm.length>=2){const y=now.getFullYear(),mk=(x,ref)=>{let yy=x[3]?+x[3]:y;let d=new Date(yy,+x[2]-1,+x[1]);if(!x[3]&&ref&&d<ref)d=new Date(yy+1,+x[2]-1,+x[1]);return d};const f1=mk(dm[0]),t1=mk(dm[1],f1);
+   kbot(`<ul class="steps">${step("E-Mail","Autoantwort auf dem Mailserver einrichten")}${step("Chat",`Status „abwesend bis ${t1.toLocaleDateString("de-DE")}“`)}${step("Teamup","Abwesenheit im Team-Kalender eintragen")}</ul><div class="quote">${e(a.msg.replace("[Datum]",t1.toLocaleDateString("de-DE")))}</div><span class="sm muted">Vertretung: ${e(a.dep||"keine")}. Text und Vertretung änderst du im Profil.</span>`,{label:"Abwesenheit aktivieren",fn:()=>{Object.assign(a,{on:true,from:iso(f1),to:iso(t1),msg:a.msg.replace("[Datum]",t1.toLocaleDateString("de-DE"))});log(`Abwesenheit ${deDate(a.from)}–${deDate(a.to)} eingerichtet`);kbot(`<span>✓ Aktiv. <a href="#profil">Im Profil ansehen</a></span>`);toast("Abwesenheit eingerichtet");render()}});
+  }else kbot(`<span>${a.on?`Deine Abwesenheit ist aktiv vom ${deDate(a.from)} bis ${deDate(a.to)}.`:"Keine Abwesenheit aktiv."} Sag mir „Ich bin vom 22.12. bis 6.1. im Urlaub“ oder richte sie im <a href="#profil">Profil</a> ein.</span>`);
+  return}
+ if(/briefing|morgen/.test(L)){kbot(`<span>Hier ist dein Briefing: <a href="#start">Briefing öffnen</a></span>`);return}
+ kbot(`<span>Das kann ich im MVP noch nicht. Probier zum Beispiel:</span><div class="acts">${sugg().map(x=>`<button type="button" class="btn sm" data-act="ask" data-q="${e(x)}">${e(x)}</button>`).join("")}</div>`);
+}
+
+if(innerWidth<=1180)$("app").classList.add("kc");
+kreset();render();
+}
+</script>
+</body>
+</html>

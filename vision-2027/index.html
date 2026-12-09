@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KITA HUB Schreibtisch 2027</title>
+<meta name="claude:search" content="Vision und Umsetzungsplan für einen KI-gestützten digitalen Schreibtisch, der alle Dienste hinter einem Login bündelt, für Kita-Teams und Mitarbeitende eines Instituts. Ein klickbares Mockup mit zwei Ansichten zeigt Morgen-Briefing mit To-dos aus dem Chat, Kalender, Favoriten, Projektstand und Änderungen in geteilten Dokumenten; die Assistenz führt Aufträge wie Nachrichten senden oder Termine eintragen nach Bestätigung aus. Dazu Architektur, Leitplanken, Quartals-Roadmap und offene Fragen. Ähnlich einem Produkt-Konzeptpapier mit Prototyp.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* VOICE everyday-work: ein Konzeptpapier für IFP, Träger und Kita-Teams, warm aber präzise
+   IDEA ein echter Schreibtisch: Ablagen, Zettel, eine Helferin, die morgens sortiert und Wege abnimmt
+   PICTURE das klickbare Mockup mit zwei Ansichten (Kita / IFP), Kiki-Briefing links, Kacheln rechts
+   COLOUR Team-Tag-System: Sand-Grund, Salbei führt, Staubblau stützt, Terrakotta als Akzent, Senf markiert
+   TYPE Fraunces für Titel, DM Sans für Text (wie die Team-Tag-Materialien)
+   LAYOUT oben Titel + Kernaussage, darunter Mockup volle Breite; Telefon: Titel, Mockup gestapelt */
+:root{color-scheme:light dark;
+--bg:light-dark(#F4EEE6,#1d211f);--paper:light-dark(#fff,#262b28);--ink:light-dark(#3A3A3A,#ece6dc);--soft:light-dark(#5f5f5f,#b9b3a9);
+--line:light-dark(#d9d2c6,#3a413c);--sage:light-dark(#5f8a6c,#9DB8A5);--sageL:light-dark(#E8F1EC,#2c3a31);
+--blue:light-dark(#4f6f93,#8FA9C4);--blueL:light-dark(#E7EEF6,#263140);--terra:light-dark(#b0664a,#d9a089);--terraL:light-dark(#F3E4DF,#3d2c25);
+--mustard:light-dark(#D4B46A,#d4b46a);--mustL:light-dark(#F2E8CF,#3a3423);--desk:light-dark(#E9DFD2,#2f2a24);--onsage:light-dark(#fff,#13201a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px)}
+h2{font-size:clamp(26px,3vw,34px);margin-bottom:14px}
+h3{font-size:19px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.small{font-size:13.5px;color:var(--soft)}
+.sr{position:absolute;left:-9999px}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);background:var(--paper);border-bottom:1px solid var(--line)}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:99px;font-size:14px;font-weight:500}
+nav.scroll a:hover{background:var(--sageL)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end;padding-bottom:22px}
+.lead{font-size:18px;max-width:62ch}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fact{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.fact b{display:block;font-family:Fraunces,serif;font-size:28px;line-height:1.1;color:var(--sage)}
+.fact span{font-size:13.5px;color:var(--soft)}
+/* Mockup */
+.desk{background:var(--desk);border-radius:22px;padding:clamp(8px,1.6vw,18px)}
+.win{background:var(--bg);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--paper);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.dots{display:flex;gap:6px}.dots i{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.url{flex:1;min-width:150px;font-size:13.5px;color:var(--soft);background:var(--bg);border-radius:8px;padding:5px 10px}
+.seg2{display:flex;background:var(--bg);border-radius:10px;padding:3px;gap:3px}
+.seg2 button{border:0;background:transparent;min-height:36px;padding:0 12px;border-radius:8px;font-size:14px}
+.seg2 button[aria-pressed=true]{background:var(--sage);color:var(--onsage);font-weight:700}
+.who{display:flex;align-items:center;gap:8px;font-size:14px}
+.ava{width:28px;height:28px;border-radius:50%;background:var(--terraL);color:var(--terra);display:inline-grid;place-items:center;font-weight:700;font-size:12px;flex:none}
+.inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:14px;padding:14px}
+.kiki{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.kh{display:flex;gap:10px;align-items:center}
+.kh svg{width:44px;height:44px;flex:none}
+.kh b{font-family:Fraunces,serif;font-size:19px;display:block;line-height:1.1}
+.brief{margin:14px 14px 0;background:var(--paper);border:1.5px solid var(--sage);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.bh{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.bh svg{width:40px;height:40px;flex:none}
+.bh h3{font-size:clamp(20px,2.4vw,26px);margin:0;flex:1 1 16em}
+.bcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.bcol{background:var(--bg);border-radius:12px;padding:11px 12px}
+.bcol h4{margin:0 0 8px;font-size:14.5px;display:flex;justify-content:space-between;gap:6px}
+.bcol h4 small{font-weight:400;color:var(--soft);font-size:12.5px;white-space:nowrap}
+.agenda{list-style:none;margin:0;padding:0;font-size:14px}
+.agenda li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:6px;padding:3px 0}
+.agenda b{font-variant-numeric:tabular-nums}
+.agenda li.new{color:var(--sage);font-weight:700}
+.poll{display:flex;flex-direction:column;gap:4px;padding:5px 0;border-top:1px dashed var(--line);font-size:14px}
+.poll:first-of-type{border:0;padding-top:0}
+.poll .btn{align-self:flex-start;min-height:34px}
+.chg{font-size:14px;padding:4px 0;border-top:1px dashed var(--line)}.chg:first-of-type{border:0;padding-top:0}
+.bfoot{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bfoot .sug{flex:1 1 18em;border:0;padding:0;background:var(--bg);border-radius:12px;padding:8px 10px}
+.brief.done{flex-direction:row;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px}
+.brief.done>*:not(.mini){display:none}
+.mini{display:none;flex:1;font-size:14.5px}
+.brief.done .mini{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+@media(max-width:1000px){.bcols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.bcols{grid-template-columns:minmax(0,1fr)}.brief{margin:8px 8px 0;padding:12px}}
+.todo{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.todo label{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start;font-size:14px;cursor:pointer}
+.todo input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--sage)}
+.todo input:checked+span{text-decoration:line-through;color:var(--soft)}
+.src{font-size:12.5px;color:var(--soft);white-space:nowrap}
+.sug{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;border-top:1px dashed var(--line);padding-top:10px}
+.sug span{flex:1 1 14em}
+.btn{min-height:40px;padding:0 12px;border-radius:10px;border:1.5px solid var(--sage);background:transparent;font-weight:700;font-size:14px}
+.btn.solid{background:var(--sage);color:var(--onsage);border-color:var(--sage)}
+.btn:disabled{opacity:.7;cursor:default}
+.ask{display:flex;gap:6px}
+.ask input{flex:1;font:16px "DM Sans",sans-serif;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:36px;padding:6px 11px;border-radius:99px;border:1px solid var(--line);background:var(--bg);font-size:13.5px;text-align:left}
+.chip[aria-pressed=true]{background:var(--sageL);border-color:var(--sage);font-weight:700}
+.plan{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.plan:empty{display:none}
+.plan li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px;align-items:start;padding:8px 10px;border-radius:10px;background:var(--bg);font-size:14px;animation:in .35s ease both}
+.plan li:nth-child(2){animation-delay:.08s}.plan li:nth-child(3){animation-delay:.16s}.plan li:nth-child(4){animation-delay:.24s}.plan li:nth-child(5){animation-delay:.32s}
+@keyframes in{from{opacity:0;transform:translateY(5px)}}
+@media(prefers-reduced-motion:reduce){.plan li{animation:none}.tile{transition:none}}
+.tag{font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.t-hub{background:var(--blueL);color:var(--blue)}.t-ki{background:var(--mustL);color:light-dark(#7a5e1c,#e6c987)}
+.confirm{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px}
+.confirm:empty{display:none}
+.confirm .r{flex-basis:100%;color:var(--soft)}
+.quote{flex-basis:100%;background:var(--bg);border-left:3px solid var(--sage);padding:8px 10px;border-radius:0 8px 8px 0;overflow-wrap:anywhere}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-content:start}
+.tile{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:11px 12px;transition:border-color .25s,background .25s,transform .25s}
+.tile.on{border-color:var(--sage);background:var(--sageL);transform:translateY(-2px)}
+.tile h4{margin:0 0 6px;font-size:14.5px;display:flex;justify-content:space-between;gap:6px}
+.tile h4 small{font-weight:400;color:var(--soft);font-size:12.5px;white-space:nowrap}
+.tile ul{margin:0;padding:0;list-style:none;font-size:13.5px;color:var(--soft)}
+.tile li{padding:3px 0;border-top:1px dashed var(--line)}.tile li:first-child{border:0}
+.tile li.new{color:var(--ink);font-weight:700}
+.tile.w3{grid-column:span 3}
+.favs{display:flex;flex-wrap:wrap;gap:6px}
+.favs span{background:var(--mustL);border-radius:8px;padding:5px 10px;font-size:13.5px}
+.favs span.pin::before{content:"★ ";color:light-dark(#9a7a2a,var(--mustard))}
+.pj{display:grid;gap:3px;padding:4px 0}
+.pj .t{display:flex;justify-content:space-between;gap:6px;color:var(--ink);font-size:13.5px}
+.meter{height:7px;border-radius:9px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;background:var(--sage)}
+.ppl{display:flex}.ppl .ava{width:22px;height:22px;font-size:10px;margin-right:-5px;border:2px solid var(--paper)}
+.tile.on .ppl .ava{border-color:var(--sageL)}
+.note{margin:10px 4px 0}
+@media(max-width:900px){.head{grid-template-columns:minmax(0,1fr)}.inner{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile.w3,.tile.w2m{grid-column:span 2}.facts{grid-template-columns:minmax(0,1fr)}.fact{display:flex;gap:10px;align-items:baseline}.inner{padding:8px}}
+/* Abschnitte */
+.alt{background:var(--paper)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,40px)}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}
+.card p{font-size:15px;margin:0}
+.card .via{font-size:13px;color:var(--soft);margin-top:8px}
+.grp{display:flex;align-items:baseline;gap:10px;margin:26px 0 12px;flex-wrap:wrap}
+.grp h3{margin:0;font-size:22px}
+@media(max-width:1000px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid3,.grid2,.grid4{grid-template-columns:minmax(0,1fr)}}
+.arch{display:flex;flex-direction:column;gap:8px}
+.layer{display:grid;grid-template-columns:10em minmax(0,1fr);gap:12px;align-items:center;padding:12px 14px;border-radius:14px}
+.layer>b{font-family:Fraunces,serif;font-size:17px;line-height:1.15}
+.boxes{display:flex;flex-wrap:wrap;gap:6px}
+.boxes span{background:var(--paper);border-radius:8px;padding:5px 10px;font-size:14px;border:1px solid var(--line)}
+.l1{background:var(--terraL)}.l2{background:var(--sageL)}.l3{background:var(--mustL)}.l4{background:var(--blueL)}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.split .layer{grid-template-columns:minmax(0,1fr)}
+.arrow{text-align:center;color:var(--soft);font-size:13px;line-height:1}
+@media(max-width:600px){.layer{grid-template-columns:minmax(0,1fr)}.split{grid-template-columns:minmax(0,1fr)}}
+.road{border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:14px;overflow-x:auto}
+.rg{min-width:680px;display:grid;grid-template-columns:10em repeat(12,minmax(0,1fr));row-gap:8px;column-gap:2px;align-items:center}
+.rg .q{grid-column:span 3;font-weight:700;font-size:14px;border-bottom:2px solid var(--ink);padding-bottom:4px}
+.rg .lab{font-size:14px;font-weight:500;padding-right:8px}
+.rg .seg{height:30px;border-radius:8px;font-size:12.5px;display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden;color:#1f2a24;font-weight:500}
+.rg .hatch{background:repeating-linear-gradient(135deg,transparent 0 5px,var(--line) 5px 7px)!important;color:var(--soft)}
+.phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.ph{border-top:4px solid var(--sage);padding-top:10px}
+.ph:nth-child(2){border-color:var(--blue)}.ph:nth-child(3){border-color:var(--mustard)}.ph:nth-child(4){border-color:var(--terra)}
+.ph ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+.ph .gate{font-size:13.5px;background:var(--paper);border-radius:8px;padding:6px 9px;margin-top:8px}
+@media(max-width:900px){.phases{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.phases{grid-template-columns:minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13.5px;color:var(--soft);font-weight:700}
+.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 18px}
+.lv div{border-radius:12px;padding:12px}
+.lv b{display:block;font-family:Fraunces,serif;font-size:18px}
+.lv p{font-size:14.5px;margin:4px 0 0}
+.rules li{margin-bottom:8px}
+.red{border-left:4px solid var(--terra);padding:12px 14px;background:var(--terraL);border-radius:0 12px 12px 0}
+@media(max-width:600px){.lv{grid-template-columns:minmax(0,1fr)}table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:12.5px;color:var(--soft);font-weight:700}}
+footer{font-size:13.5px;color:var(--soft)}
+</style>
+</head>
+<body>
+<nav class="scroll" aria-label="Abschnitte">
+  <a href="mvp/index.html"><b>MVP öffnen →</b></a><a href="#mockup">Mockup</a><a href="#funktionen">Funktionen</a><a href="#architektur">Architektur</a><a href="#leitplanken">Leitplanken</a><a href="#roadmap">Roadmap 2027</a><a href="#team">Team &amp; Kosten</a><a href="#fragen">Offene Fragen</a>
+</nav>
+
+<header class="band" style="padding-bottom:0">
+  <div class="wrap head">
+    <div>
+      <h1>Der KITA HUB Schreibtisch: ein Login, alle Dienste, eine KI-Kollegin</h1>
+      <p class="lead" style="margin-top:14px">Der Arbeitstag beginnt mit einem <b>Morgen-Briefing</b>: Die Assistenz „Kiki“ hat Chat, E-Mail, Teamup-Kalender, Umfragen, Seafile und Notizen schon durchgesehen. Sie zeigt die Termine des Tages, die To-dos, die dich betreffen, Umfragen, die dir geschickt wurden und bei denen deine Stimme fehlt, und was sich in geteilten Dokumenten geändert hat. Danach geht es am Schreibtisch weiter, mit Meeting-Links, Favoriten und dem Stand deiner Projekte. Aufträge wie „Schick das an Abteilung 1“ führt sie nach einem Klick zur Bestätigung aus. Der Schreibtisch ist für Kita-Teams <b>und</b> für die Mitarbeitenden am IFP gedacht. Die KI läuft bei der GWDG.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>1</b><span>Login über das bestehende SSO</span></div>
+      <div class="fact"><b>2</b><span>Zielgruppen: Kita-Teams und IFP</span></div>
+      <div class="fact"><b>10</b><span>Dienste im SSO, ein Briefing</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="mockup" style="padding-top:22px">
+  <div class="wrap">
+    <div class="desk">
+      <div class="win">
+        <div class="bar">
+          <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="url">schreibtisch.kita.bayern</div>
+          <div class="seg2" role="group" aria-label="Ansicht wählen"><button type="button" id="pv-kita" aria-pressed="true">Kita-Leitung</button><button type="button" id="pv-ifp" aria-pressed="false">IFP</button></div>
+          <div class="who"><span id="hello"></span><span class="ava" id="me" aria-hidden="true"></span></div>
+        </div>
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="kk" viewBox="0 0 44 44"><rect x="4" y="6" width="36" height="32" rx="12" fill="var(--sage)"/><rect x="4" y="22" width="36" height="16" rx="10" fill="#000" opacity=".1"/><circle cx="16" cy="20" r="4" fill="#fff"/><circle cx="28" cy="20" r="4" fill="#fff"/><circle cx="17" cy="21" r="2" fill="#3A3A3A"/><circle cx="29" cy="21" r="2" fill="#3A3A3A"/><path d="M17 29q5 4 10 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><rect x="19" y="1" width="6" height="7" rx="3" fill="var(--mustard)"/><circle cx="9" cy="27" r="2.5" fill="var(--terra)" opacity=".6"/><circle cx="35" cy="27" r="2.5" fill="var(--terra)" opacity=".6"/></symbol></svg>
+        <div class="brief" id="brief" aria-live="polite"></div>
+        <div class="inner">
+          <div class="kiki">
+            <div class="kh">
+              <svg aria-hidden="true"><use href="#kk"/></svg>
+              <div><b>Kiki</b><span class="small">Deine KI-Assistenz · läuft bei der GWDG</span></div>
+            </div>
+            <form class="ask" id="askf">
+              <label for="q" class="sr">Auftrag an Kiki</label>
+              <input id="q" autocomplete="off" placeholder="Schick an Abteilung 1: …">
+              <button class="btn solid" type="submit">Los</button>
+            </form>
+            <div class="chips" id="chips" role="group" aria-label="Beispielaufträge"></div>
+            <ol class="plan" id="plan" aria-live="polite"></ol>
+            <div class="confirm" id="conf"></div>
+          </div>
+          <div class="tiles" id="tiles"></div>
+        </div>
+      </div>
+    </div>
+    <p class="note" style="font-size:15px"><a href="mvp/index.html" style="color:var(--sage);font-weight:700">Zum ausführlichen MVP-Prototyp →</a> mit Briefing, Kalender, Chat, E-Mail, Projekten, Daten, Umfragen, Profil, Freigaben und Kiki-Befehlen.</p>
+    <p class="small note">Klickbarer Entwurf mit Beispieldaten; nichts wird wirklich gesendet. Wechsle oben zwischen Kita-Leitung und IFP. Hake To-dos ab, stimme ab, trag den erkannten Termin ein und klick „Los geht&#39;s“: Das Briefing klappt zu einer Statuszeile zusammen. Probier auch „Schick an Abteilung 1: Wir starten 10 Minuten später“.</p>
+  </div>
+</section>
+
+<section class="band alt" id="funktionen">
+  <div class="wrap">
+    <h2>Ein persönlicher Assistent für alle, dazu Fachfunktionen je Zielgruppe</h2>
+    <p>Der Kern ist für alle gleich: Kiki sortiert, erinnert und handelt im Auftrag. Darauf setzen Fachfunktionen für Kitas und für die Arbeit am IFP auf. Jede Funktion nutzt Dienste, die schon im SSO stecken.</p>
+    <div class="grp"><h3>Für alle</h3><span class="small">persönlicher Assistent, 12 Funktionen</span></div>
+    <div class="grid4" id="f-all"></div>
+    <div class="grid2" style="gap:clamp(16px,3vw,32px)">
+      <div><div class="grp"><h3>Für Kita-Teams</h3></div><div class="grid2" id="f-kita" style="gap:12px"></div></div>
+      <div><div class="grp"><h3>Für das IFP</h3></div><div class="grid2" id="f-ifp" style="gap:12px"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="architektur">
+  <div class="wrap grid2">
+    <div>
+      <h2>Vier Schichten: Schreibtisch oben, Dienste und GWDG-KI unten</h2>
+      <p>Der Schreibtisch ist eine schlanke Web-App, die sich über das SSO anmeldet und die Rechte der Person übernimmt. Kiki liest und handelt nur dort, wo die Person selbst lesen und handeln darf.</p>
+      <p>Für jeden Dienst entsteht ein kleiner <b>Konnektor</b> (als MCP-Server) mit drei Arten von Werkzeugen: lesen (neue Nachrichten, Termine, Änderungen), entwerfen und ausführen. Die GWDG Chat AI kann Werkzeuge und MCP ansprechen und ist über eine OpenAI-kompatible API erreichbar.</p>
+      <p>Das <b>Morgen-Briefing</b> ist ein Lauf über alle Lese-Werkzeuge: Termine aus Teamup, neue Nachrichten, offene Umfragen aus Termine, Änderungen aus Seafile und Notizen. Ein Modellaufruf fasst das für die Person zusammen; Rohdaten werden danach verworfen.</p>
+      <p>Das <b>Projektcockpit</b> braucht keine neue Projektsoftware. Ein Projekt ist ein Bündel aus Chat-Kanal, gemeinsamen Notizen, Terminen und Dokumenten. Kiki liest daraus Stand, offene Punkte und Beteiligte.</p>
+      <p>Fachwissen kommt über <b>Arcana (RAG)</b>: eine kuratierte Sammlung mit Quellenangabe in jeder Antwort.</p>
+    </div>
+    <div class="arch" aria-label="Schichtenmodell">
+      <div class="layer l1"><b>Menschen</b><div class="boxes"><span>Kita-Fachkraft</span><span>Kita-Leitung</span><span>IFP-Mitarbeitende</span><span>Admins</span></div></div>
+      <div class="arrow">↓ SSO-Login</div>
+      <div class="layer l2"><b>Schreibtisch</b><div class="boxes"><span>Briefing</span><span>Favoriten</span><span>Kalender</span><span>Projektcockpit</span><span>Änderungs-Radar</span><span>Kiki-Chat</span><span>Aktionsverlauf</span></div></div>
+      <div class="arrow">↓ nur mit Rechten der Person</div>
+      <div class="layer l3"><b>Orchestrierung</b><div class="boxes"><span>Konnektoren (MCP)</span><span>Lesen · Entwerfen · Ausführen</span><span>Bestätigen-Dialog</span><span>Datenfilter Kinderdaten</span><span>Vorlagen</span></div></div>
+      <div class="arrow">↓ API-Aufrufe</div>
+      <div class="split">
+        <div class="layer l4"><b>Dienste im SSO</b><div class="boxes"><span>Chat</span><span>Meeting (BBB)</span><span>Termine</span><span>Notizen</span><span>Kurzlink + QR</span><span>Medienecke</span><span>Kurse</span><span>Lesezeichen</span><span>Kalender (Teamup)</span><span>Daten (Seafile)</span><span>E-Mail (IMAP)</span></div></div>
+        <div class="layer l3"><b>GWDG KI-Dienste</b><div class="boxes"><span>Chat AI (API)</span><span>Arcana / RAG</span><span>Voice AI</span><span>Image AI</span></div></div>
+      </div>
+      <p class="small" style="margin:4px 0 0">Alle Dienste hängen am SSO: Chat, Meeting, Termine, Notizen, Kurzlink, Medienecke, Kurse, Lesezeichen, Teamup (Kalender, Login über teamup.com mit KITA HUB Zugang) und Seafile unter daten.kita.bayern. E-Mail bindet der Schreibtisch direkt am Mailserver an (IMAP/SMTP, Autoantwort per Sieve); Thunderbird bleibt parallel nutzbar.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="leitplanken">
+  <div class="wrap">
+    <h2>Leitplanken: Kiki liest mit, entwirft frei und handelt nur auf Klick</h2>
+    <div class="lv">
+      <div class="l4"><b>Lesen</b><p>Neue Nachrichten, Kalender, Notizen, Änderungen. Nur in Kanälen und Ordnern, die du für Kiki freigibst. Zusammenfassungen werden nicht gespeichert.</p></div>
+      <div class="l2"><b>Entwerfen</b><p>Agenden, Briefe, Protokolle, Terminvorschläge. Darf Kiki ohne Rückfrage, alles bleibt Entwurf und ist als KI-Inhalt gekennzeichnet.</p></div>
+      <div class="l1"><b>Ausführen</b><p>Senden, eintragen, einladen, teilen. Immer mit wörtlicher Vorschau und einem Klick auf „Senden“. Im Aktionsverlauf sichtbar und, wo möglich, rückgängig zu machen.</p></div>
+    </div>
+    <div class="grid2">
+      <ol class="rules">
+        <li><b>Nur Open-Weight-Modelle bei der GWDG</b> für alles mit Personenbezug. Kommerzielle externe Modelle bleiben 2027 aus.</li>
+        <li><b>Kein heimliches Gedächtnis.</b> Die GWDG speichert laut eigener Angabe keinen Chatverlauf. Der Schreibtisch speichert nur Favoriten, Freigaben und den Aktionsverlauf. Die Person sieht alles und kann es löschen.</li>
+        <li><b>Keine Kontrolle über andere.</b> Projektcockpit und Änderungs-Radar zeigen Inhalte und Stand, keine Aktivitätsstatistik über Personen. Das ist mit Personalrat und Mitarbeitervertretungen vorab festzulegen.</li>
+        <li><b>KI-Kompetenz zuerst.</b> Die EU-KI-Verordnung verlangt seit Februar 2025 KI-Kompetenz der Nutzenden. Ein kurzer Kurs auf kurse.kita.bayern ist Voraussetzung für die Freischaltung.</li>
+        <li><b>Barrierefrei und mehrsprachig</b> nach BITV, Leichte Sprache als Standardoption.</li>
+      </ol>
+      <div>
+        <div class="red">
+          <h3>Rote Linie: keine Kinderdaten in die KI</h3>
+          <p style="margin:0">Beobachtungen, Entwicklungsberichte, Gesundheitsdaten, Fotos und Namen von Kindern gehen 2027 nicht an ein Modell. Weil Kita-Chats solche Daten enthalten können, liest Kiki in der Kita-Ansicht Chats erst, wenn der Filter in der Orchestrierung erprobt ist. Bis dahin beginnt die Chat-Auswertung am IFP.</p>
+        </div>
+        <h3 style="margin-top:22px">Was vorab geklärt sein muss</h3>
+        <ul class="rules">
+          <li>Auftragsverarbeitungsvertrag mit der GWDG</li>
+          <li>Datenschutz-Folgenabschätzung, besonders für Chat-Lesen und Voice AI</li>
+          <li>Dienstvereinbarung bzw. Abstimmung mit Personalrat und Trägern</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="roadmap">
+  <div class="wrap">
+    <h2>Roadmap 2027: erst das IFP, dann die Kitas</h2>
+    <p>Das IFP testet zuerst. Dort gibt es keine Kinderdaten, die Dienste sind bekannt und die Wege kurz. Die Kitas starten mit einer erprobten Version im Juli und nach der Schließzeit im September. Jede Phase endet mit einem Entscheidungspunkt.</p>
+    <div class="road" style="margin-top:16px"><div class="rg" id="rg"></div></div>
+    <div class="phases" id="phases"></div>
+  </div>
+</section>
+
+<section class="band alt" id="team">
+  <div class="wrap grid2">
+    <div>
+      <h2>Kleines Kernteam, das IFP als erste Nutzergruppe</h2>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>Rolle</th><th>Umfang (Vorschlag)</th><th>Aufgabe</th></tr></thead>
+        <tbody id="roles"></tbody>
+      </table></div>
+    </div>
+    <div>
+      <h2>Kosten: drei Posten, ein Rechenweg</h2>
+      <p><b>Personal</b> ist der größte Posten. Die Rollen links ergeben grob 3 Vollzeitstellen für 12 Monate.</p>
+      <p><b>KI-Nutzung</b> rechnet die GWDG je nach Modell als Prepaid-Guthaben oder Pay-as-you-go ab. Das tägliche Briefing ist der größte Verbraucher: eine Zusammenfassung pro Person und Tag. Der IFP-Pilot liefert die echte Zahl je Person und Woche, daraus folgt die Hochrechnung für den Rollout.</p>
+      <p><b>Betrieb</b> des Schreibtisch-Servers und der Konnektoren ist klein, wenn er auf der vorhandenen KITA HUB Infrastruktur läuft. Alternativ bietet die GWDG Managed Hosting an.</p>
+      <p class="small">Konkrete Beträge sind hier bewusst offen: Preise und Konditionen müssen mit der GWDG verhandelt werden.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="fragen">
+  <div class="wrap">
+    <h2>Offene Fragen für das erste Planungstreffen</h2>
+    <div class="grid3" id="qs" style="margin-top:12px"></div>
+  </div>
+</section>
+
+<footer class="band alt"><div class="wrap">Visionspapier, Stand Dezember 2026. Angaben zu den GWDG KI-Diensten nach gwdg.de und der Dokumentation der GWDG; Funktionsumfang und Konditionen vor Projektstart prüfen. Namen, Projekte und Zahlen im Mockup sind Beispiele.</div></footer>
+
+<script>
+{
+const SV={chat:"Chat",meeting:"Meeting",termine:"Termine",notizen:"Notizen",link:"Kurzlink",medien:"Medienecke",kurse:"Kurse",lesez:"Lesezeichen",kalender:"Teamup",dateien:"Seafile",chatai:"Chat AI",arcana:"Arcana",voice:"Voice AI",image:"Image AI"};
+const KI=["chatai","arcana","voice","image"];
+const $=id=>document.getElementById(id);
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const P={
+ kita:{name:"Anna",ini:"AK",groups:["team","leitung","igelgruppe","elternbeirat"],
+  brief:{at:"07:52",n:"11 neue Nachrichten",
+   today:[["09:30","Morgenkreis Igelgruppe"],["14:00","Elterngespräch"],["15:00","Teamsitzung (hybrid)"]],
+   todos:[["Dienstplan KW 7 bis Mittwoch freigeben","#leitung"],["Rückmeldung an den Träger zum Fortbildungstag","Direkt"],["Punsch fürs Laternenfest bestellen","#team"]],
+   polls:[["Helferliste Laternenfest","Du hast dich noch nicht eingetragen · bis Fr"],["Elternbeirat: Termin im Februar","14 Antworten, du entscheidest"]],
+   chg:[["Konzeption 2027.docx","Seafile · M. Taş hat Kapitel 4 überarbeitet"],["Protokoll Teamsitzung","Notizen · S. Berger hat 2 Aufgaben für dich ergänzt"]],
+   det:["Im Chat erkannt: Elternbeirat schlägt Do 13.02., 19:00 vor.","Do 13.02. 19:00 Elternbeirat"],
+   mt:["Teamsitzung (hybrid)","heute 15:00"]},
+  tiles:[
+   {id:"fav",w:3,t:"Favoriten",n:"lernt mit",fav:[["Dienstplan-Ordner",1],["#team",1],["Vorlagen Elternbriefe",0],["Medienecke: U3",0],["Kurzlink-Verwaltung",0]],svc:["lesez","medien","link"]},
+   {id:"kal",t:"Kalender",n:"Teamup",it:["Fr 14:00 Aufbau Laternenfest","Mo 08:00 Fortbildungstag","Di 10:00 Fachberatung"],svc:["kalender","meeting"]},
+   {id:"chat",t:"Chat",n:"11 neu",it:["#team: 6","#leitung: 3","Direkt: 2"],svc:["chat"]},
+   {id:"proj",t:"Projekte",n:"2 aktiv",pj:[["Laternenfest",80,["AK","SB","MT"]],["Einarbeitung Petra",30,["AK","PH"]]],svc:["projekt","notizen"]},
+   {id:"daten",t:"Daten",n:"Seafile",it:["Konzeption 2027.docx: geändert","Dienstplan KW 7.xlsx: neu"],svc:["dateien"]},
+   {id:"umf",t:"Umfragen",n:"Termine",it:["Helferliste: 18 von 24","Elternbeirat Februar: 14"],svc:["termine"]},
+   {id:"kurse",t:"Kurse",n:"1 aktiv",it:["KI-Kompetenz Basis: 60 %","Sprachbildung im Alltag"],svc:["kurse"]}],
+  sc:[
+   {c:"Schick an Team: Morgen bitte Laternen mitbringen!",send:1},
+   {c:"Teamsitzung heute vorbereiten",k:["sitzung","agenda","vorbereit"],s:[["notizen","Agenda anlegen, offene Punkte aus dem letzten Protokoll übernehmen"],["chatai","Themenwünsche aus #team zusammenfassen und zuordnen"],["meeting","Hybrid-Raum öffnen, Link in den Teamup-Termin"],["chat","Nachricht in #team mit Agenda-Link entwerfen"]],r:"Entwurf: Agenda mit 6 Punkten. Nachricht an #team bereit zum Senden.",b:"Entwürfe anlegen"},
+   {c:"Elternbrief Laternenfest, auch auf Türkisch und Ukrainisch",k:["eltern","brief","übersetz"],s:[["notizen","Briefentwurf aus Vorjahresvorlage"],["chatai","Leichte Sprache + Türkisch, Ukrainisch"],["dateien","PDF-Fassungen im Seafile-Ordner Elternbriefe ablegen"],["link","Kurzlink + QR für den Aushang"]],r:"Entwurf: 4 Fassungen, als KI-Übersetzung gekennzeichnet. Bitte gegenlesen lassen.",b:"Entwürfe anlegen"},
+   {c:"Wie steht das Laternenfest?",k:["steht","stand","projekt","laterne"],s:[["chat","Kanal #laternenfest der letzten 14 Tage lesen"],["notizen","Planungsnotiz auswerten: 8 von 10 Punkten erledigt"],["termine","Helferliste: 18 von 24 Plätzen belegt"],["chatai","Stand in 4 Sätzen + offene Punkte mit Zuständigen"]],r:"80 % erledigt. Offen: Route mit der Polizei klären (SB), Punsch bestellen (AK), 6 Helferplätze.",b:"Als Notiz speichern",pr:1},
+   {c:"Einarbeitung Petra ab 1. März planen",k:["einarbeit","petra","neu"],s:[["notizen","Willkommensdokument aus Teamvorlage"],["kurse","3 passende Kurse vorschlagen"],["dateien","Seafile-Ordner Einarbeitung für Petra freigeben"],["kalender","Patengespräche in Woche 1, 2 und 6 in Teamup vorschlagen"]],r:"Entwurf: Einarbeitungspfad über 6 Wochen.",b:"Entwürfe anlegen"}]},
+ ifp:{name:"Jonas",ini:"JW",groups:["abteilung 1","team-tage","kita hub","referat medien"],
+  brief:{at:"07:41",n:"14 neue Nachrichten",
+   today:[["11:00","Jour fixe KITA HUB"],["13:30","Abstimmung Medienecke"],["16:00","Schreibzeit (geblockt)"]],
+   todos:[["Folien für den Team-Tag bis Freitag an die Moderation","#team-tage"],["Feedback zum Kursentwurf KI-Kompetenz, Modul 2","Direkt"],["Raum für die Abteilungssitzung bestätigen","#abteilung-1"]],
+   polls:[["Klausurtermin Abteilung 1","Du fehlst noch · 9 von 12 haben abgestimmt"],["Fortbildungsthemen 2028","Endet heute 12:00"]],
+   chg:[["Moderationsplan Amberg","Notizen · T. S. hat Block 5 gekürzt, betrifft deine Folien"],["Kursskript Modul 2.docx","Seafile · R. B. hat 3 Kommentare an dich"],["Budget Team-Tage.xlsx","Seafile · A. L. hat Catering angepasst"]],
+   det:["Im Chat erkannt: Klausur Abteilung 1 am Di 17.03., 9 bis 13 Uhr.","Di 17.03. 09:00 Klausur Abt. 1"],
+   mt:["Jour fixe KITA HUB","heute 11:00"]},
+  tiles:[
+   {id:"fav",w:3,t:"Favoriten",n:"lernt mit",fav:[["#abteilung-1",1],["Projektnotizen Team-Tage",1],["Seafile: Team-Tage",0],["Kurs-Redaktion",0],["Kurzlink-Verwaltung",0]],svc:["lesez","link"]},
+   {id:"kal",t:"Kalender",n:"Teamup",it:["Fr 10:00 Abstimmung Kursteam","Mo 09:00 Abteilungsrunde","Mi Team-Tag Amberg"],svc:["kalender","meeting"]},
+   {id:"chat",t:"Chat",n:"14 neu",it:["#abteilung-1: 6","#team-tage: 5","Direkt: 3"],svc:["chat"]},
+   {id:"proj",t:"Projekte",n:"3 aktiv",pj:[["Team-Tage 2027",65,["JW","TS","MK","AL"]],["Kurs KI-Kompetenz",40,["JW","RB"]],["Medienecke Relaunch",20,["AL","MK"]]],svc:["projekt","notizen"]},
+   {id:"daten",t:"Daten",n:"Seafile",it:["Kursskript Modul 2.docx","Budget Team-Tage.xlsx","Fotos Team-Tag (freigegeben)"],svc:["dateien"]},
+   {id:"umf",t:"Umfragen",n:"Termine",it:["Feedback Team-Tag: 23 Antworten","Klausurtermin: 9 von 12"],svc:["termine"]},
+   {id:"kurse",t:"Kurse",n:"Redaktion",it:["Modul 2 in Prüfung","Modul 3 Entwurf"],svc:["kurse"]}],
+  sc:[
+   {c:"Schick an Abteilung 1: Die Sitzung morgen beginnt erst um 10 Uhr.",send:1},
+   {c:"Wie steht das Projekt Team-Tage 2027?",k:["steht","stand","projekt","team-tage"],s:[["chat","Kanal #team-tage der letzten 14 Tage lesen"],["notizen","Projektnotizen und Moderationsplan auswerten"],["kalender","Meilensteine aus Teamup: Team-Tag Amberg, Auswertung"],["chatai","Stand, Risiken und offene Punkte mit Zuständigen"]],r:"65 % erledigt. Offen: Folien Block 2 (JW, Fr), Raumtechnik Amberg (TS). Beteiligt: JW, TS, MK, AL.",b:"Als Notiz speichern",pr:1},
+   {c:"Was hat sich seit Montag in meinen Dokumenten geändert?",k:["geändert","änderung","dokument"],s:[["dateien","Änderungsverlauf der freigegebenen Seafile-Bibliotheken lesen"],["notizen","Änderungen in gemeinsamen Notizen lesen"],["chatai","Je Dokument: was, von wem, betrifft es dich?"]],r:"5 Änderungen in 3 Dokumenten. Für dich wichtig: Block 5 im Moderationsplan wurde gekürzt, deine Folien betrifft das.",b:"Zur Übersicht"},
+   {c:"Trag die Klausur am 17.03. ein und lade Abteilung 1 ein",k:["trag","eintrag","klausur","einlad"],s:[["kalender","Termin Di 17.03., 9 bis 13 Uhr in Teamup anlegen"],["meeting","Hybrid-Raum erzeugen und Link in den Termin"],["chat","Einladung an #abteilung-1 (12 Personen) entwerfen"]],r:"Termin und Einladung bereit. Wird erst mit Klick eingetragen und gesendet.",b:"Eintragen und senden"},
+   {c:"Fasse das Feedback vom Team-Tag zusammen",k:["feedback","umfrage","auswert"],s:[["termine","23 Antworten der Umfrage abrufen"],["chatai","Themen bündeln, Zitate anonym, Verbesserungen ableiten"],["dateien","Auswertung in Seafile: Team-Tage/Auswertung ablegen"]],r:"Entwurf: 4 Themen, 6 Verbesserungen. Keine Namen von Teilnehmenden.",b:"Entwurf anlegen"}]}
+};
+let pv="kita",cur=null;
+function tileHTML(t){
+ let body="";
+ if(t.fav)body=`<div class="favs">${t.fav.map(([n,p])=>`<span class="${p?"pin":""}">${n}</span>`).join("")}</div>`;
+ else if(t.pj)body=t.pj.map(([n,p,w])=>`<div class="pj"><div class="t"><span>${n}</span><span>${p} %</span></div><div class="meter"><i style="width:${p}%"></i></div><div class="ppl">${w.map(a=>`<span class="ava">${a}</span>`).join("")}</div></div>`).join("");
+ else body=`<ul>${t.it.map(i=>`<li>${i}</li>`).join("")}</ul>`;
+ return `<div class="tile${t.w?" w3":""}${t.id==="proj"?" w2m":""}" data-id="${t.id}"><h4>${t.t}<small>${t.n}</small></h4>${body}</div>`;
+}
+function render(){
+ const p=P[pv],b=p.brief;
+ $("pv-kita").setAttribute("aria-pressed",pv==="kita");$("pv-ifp").setAttribute("aria-pressed",pv==="ifp");
+ $("hello").textContent=p.name;$("me").textContent=p.ini;
+ $("brief").className="brief";
+ $("brief").innerHTML=`<div class="bh"><svg aria-hidden="true"><use href="#kk"/></svg><h3>Guten Morgen, ${p.name}. Das steht heute an.</h3><span class="small">Kiki, ${b.at} · ${b.n}, ${b.polls.length} Umfragen, ${b.chg.length} Änderungen</span></div>
+ <div class="bcols">
+  <div class="bcol"><h4>Heute<small>Teamup</small></h4><ul class="agenda" id="ag">${b.today.map(([t,x])=>`<li><b>${t}</b><span>${x}</span></li>`).join("")}</ul></div>
+  <div class="bcol"><h4>Für dich zu tun<small>aus dem Chat</small></h4><ul class="todo">${b.todos.map(([t,s],i)=>`<li><label><input type="checkbox" id="td-${pv}-${i}"><span>${t} <span class="src">${s}</span></span></label></li>`).join("")}</ul></div>
+  <div class="bcol"><h4>Umfragen für dich<small>Termine</small></h4>${b.polls.map(([t,s],i)=>`<div class="poll"><b>${t}</b><span class="small">${s}</span><button type="button" class="btn" data-poll="${i}">Abstimmen</button></div>`).join("")}</div>
+  <div class="bcol"><h4>Geändert seit gestern<small>Seafile, Notizen</small></h4>${b.chg.map(([t,s])=>`<div class="chg"><b>${t}</b><br><span class="small">${s}</span></div>`).join("")}</div>
+ </div>
+ <div class="bfoot">
+  <div class="sug"><span>${b.det[0]}</span><button type="button" class="btn" id="addcal">In Teamup eintragen</button></div>
+  <div class="sug"><span><b>${b.mt[0]}</b> · ${b.mt[1]}</span><button type="button" class="btn" id="join">Beitreten</button></div>
+  <button type="button" class="btn solid" id="start">Los geht's</button>
+ </div>
+ <div class="mini"><svg aria-hidden="true" style="width:28px;height:28px"><use href="#kk"/></svg><span id="ministat"></span><button type="button" class="btn" id="reopen">Briefing öffnen</button></div>`;
+ $("tiles").innerHTML=p.tiles.map(tileHTML).join("");
+ $("chips").innerHTML=p.sc.map((x,i)=>`<button type="button" class="chip" data-i="${i}" aria-pressed="false">${x.c}</button>`).join("");
+ $("plan").innerHTML="";$("conf").innerHTML="";
+ $("addcal").onclick=e=>{document.querySelector('[data-id="kal"] ul').insertAdjacentHTML("beforeend",`<li class="new">${esc(b.det[1])}</li>`);e.target.textContent="✓ Eingetragen";e.target.disabled=true;light(["kalender"])};
+ $("join").onclick=e=>{e.target.textContent="Raum öffnet sich (Demo)";e.target.disabled=true};
+ document.querySelectorAll("[data-poll]").forEach(x=>x.onclick=()=>{x.textContent="✓ Abgestimmt (Demo)";x.disabled=true;light(["termine"])});
+ $("start").onclick=()=>{const open=[...document.querySelectorAll(".todo input")].filter(i=>!i.checked).length,pl=[...document.querySelectorAll("[data-poll]")].filter(i=>!i.disabled).length;
+  $("ministat").textContent=`Briefing von ${b.at} gelesen · ${open} To-dos offen · ${pl} Umfragen offen · nächster Termin ${b.mt[1]}`;$("brief").classList.add("done")};
+ $("reopen").onclick=()=>$("brief").classList.remove("done");
+}
+function light(svcs){
+ const u=new Set(svcs);
+ document.querySelectorAll(".tile").forEach(t=>{const d=P[pv].tiles.find(x=>x.id===t.dataset.id);t.classList.toggle("on",d.svc.some(s=>u.has(s)))});
+}
+function sendPlan(raw){
+ const m=raw.match(/^\s*schick\w*\s+(?:(?:das|folgendes|die folgende nachricht)\s+)?(?:an|in)\s+(?:die\s+)?(?:chatgruppe\s+|gruppe\s+|kanal\s+)?["„#]?([^:"“]+?)["“]?\s*:\s*(.+)$/i);
+ if(!m)return null;
+ const g=m[1].trim(),msg=m[2].trim();
+ const known=P[pv].groups.find(x=>x===g.toLowerCase());
+ return {s:[["chat",known?`Gruppe „${esc(g)}“ gefunden`:`Gruppe „${esc(g)}“ gesucht: nächster Treffer wird vorgeschlagen`],["chat","Wortlaut unverändert übernehmen, nichts umformulieren"]],
+  q:msg,r:`Vorschau an „${esc(g)}“:`,b:"Jetzt senden",done:`✓ (Demo) An „${esc(g)}“ gesendet. Im Aktionsverlauf: 5 Minuten zurückholbar.`};
+}
+function show(x,i){
+ cur=x;
+ document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.i==i)));
+ $("plan").innerHTML=x.s.map(([sv,t])=>`<li><span class="tag ${KI.includes(sv)?"t-ki":"t-hub"}">${SV[sv]}</span><span>${t}</span></li>`).join("");
+ $("conf").innerHTML=`<span class="r">${x.r}</span>${x.q?`<div class="quote">${esc(x.q)}</div>`:""}<button type="button" class="btn solid" id="ok">${x.b}</button><button type="button" class="btn" id="no">Verwerfen</button>`;
+ const svc=x.s.map(s=>s[0]);if(x.pr)svc.push("projekt");light(svc);
+ $("ok").onclick=()=>{$("conf").innerHTML=`<span>${x.done||"✓ Erledigt (Demo). Entwürfe liegen in den markierten Kacheln, nichts wurde gesendet."}</span>`};
+ $("no").onclick=()=>{$("plan").innerHTML="";$("conf").innerHTML="";light([]);document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed","false"))};
+}
+function run(v,i){
+ const sp=sendPlan(v);if(sp)return show(sp,i);
+ const L=v.toLowerCase(),sc=P[pv].sc;let best=-1,score=0;
+ sc.forEach((x,j)=>{if(!x.k)return;const n=x.k.filter(k=>L.includes(k)).length;if(n>score){score=n;best=j}});
+ if(best<0){$("plan").innerHTML="";light([]);$("conf").innerHTML=`<span class="r">Im Entwurf kennt Kiki nur die Beispiele. Probier „Schick an …: …“ oder einen Vorschlag oben.</span>`;return}
+ show(sc[best],best);
+}
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const x=P[pv].sc[+b.dataset.i];x.send?show(sendPlan(x.c),b.dataset.i):show(x,b.dataset.i)});
+$("askf").addEventListener("submit",e=>{e.preventDefault();const v=$("q").value;if(v.trim())run(v,-1)});
+$("pv-kita").onclick=()=>{pv="kita";render()};$("pv-ifp").onclick=()=>{pv="ifp";render()};
+render();
+
+const card=f=>`<div class="card"><h3>${f[0]}</h3><p>${f[1]}</p><div class="via">${f[2]}</div></div>`;
+$("f-all").innerHTML=[
+ ["Morgen-Briefing","Der Startschuss in den Tag: Termine aus Teamup, To-dos aus Chat und E-Mail, Umfragen, die dir geschickt wurden, Änderungen in Seafile und Notizen. Beim ersten Login des Tages, auf Wunsch auch als Direktnachricht im Chat.","Teamup, Chat, Termine, Seafile, Notizen + Chat AI"],
+ ["Kalender-Mitdenker","Erkennt Termine in Nachrichten und schlägt den Eintrag vor. Erinnert an anstehende Termine und was dafür vorzubereiten ist.","Chat, Teamup + Chat AI"],
+ ["Meeting-Knopf","Das nächste Meeting erscheint mit Beitrittslink, zehn Minuten vorher hervorgehoben.","Teamup, Meeting"],
+ ["Aufträge in einem Satz","„Schick an Abteilung 1: …“, „Trag das ein“, „Lade alle ein“. Kiki zeigt die wörtliche Vorschau, du klickst „Senden“.","Chat, Teamup, Meeting"],
+ ["Favoriten-Kachel","Oft Genutztes landet von selbst in der Kachel. Was du anpinnst, bleibt dort.","Lesezeichen + Nutzungszähler, lokal"],
+ ["Projektcockpit","Fortschritt, Beteiligte und aktueller Stand je Projekt, gelesen aus Kanal, Notizen und Terminen.","Chat, Notizen, Teamup, Termine + Chat AI"],
+ ["Änderungs-Radar","Was sich seit deinem letzten Besuch in geteilten Dokumenten geändert hat, je Dokument in einem Satz.","Seafile, Notizen + Chat AI"],
+ ["Posteingang","Kiki liest den Posteingang mit (nicht Thunderbird selbst, sondern denselben Mailserver): To-dos, Termine und Umfragen aus E-Mails landen im Briefing, Antworten entwirft Kiki.","E-Mail (IMAP/SMTP) + Chat AI"],
+ ["Profil","Eigener Standard-Meetingraum, der in jeden Online-Termin wandert, Arbeitszeiten und die Wahl, wann das Briefing kommt.","Meeting, Teamup"],
+ ["Abwesenheit an einer Stelle","Einmal eintragen: E-Mail-Autoantwort, Chat-Status, Eintrag im Team-Kalender und Vertretung. Danach sammelt das erste Briefing, was liegen geblieben ist.","E-Mail (Sieve), Chat, Teamup"],
+ ["Feierabend-Schutz","Außerhalb der Arbeitszeit schickt Kiki keine Hinweise und warnt, wenn ein Termin dort landen würde.","Profil, Teamup"],
+ ["Protokoll-Helfer","Aus Meeting-Aufzeichnungen werden Beschlüsse und Aufgaben, das Audio wird danach gelöscht. Nur mit Einwilligung aller.","Meeting, Notizen + Voice AI"]
+].map(card).join("");
+$("f-kita").innerHTML=[
+ ["Elternpost in vielen Sprachen","Briefe und Aushänge in Leichter Sprache und den Familiensprachen.","Notizen, Kurzlink + Chat AI"],
+ ["Fachwissen-Kompass","Fragen zu Bildungsplan und Pädagogik, aus geprüften Quellen mit Seitenangabe.","Arcana, Medienecke"],
+ ["Einarbeitungspfad","Willkommensdokument, Kurse, Lesezeichen und Patengespräche für neue Kolleginnen und Kollegen.","Notizen, Kurse, Seafile, Teamup"],
+ ["Bildkarten-Werkstatt","Piktogramme für Tagesablauf und Regeln, ohne Fotos von Kindern.","Image AI, Medienecke"]
+].map(card).join("");
+$("f-ifp").innerHTML=[
+ ["Feedback-Auswertung","Umfragen nach Team-Tagen und Kursen bündeln: Themen, anonyme Zitate, Verbesserungen.","Termine + Chat AI"],
+ ["Kurs-Redaktion","Kursmodule gegen Fachquellen prüfen, Leichte-Sprache-Fassung und Quizfragen vorschlagen.","Kurse, Arcana + Chat AI"],
+ ["Material-Werkstatt","Handouts, Moderationspläne und Medienecke-Beschreibungen aus vorhandenen Notizen entwerfen.","Notizen, Medienecke + Chat AI"],
+ ["Rückfragen-Postfach","Häufige Fragen aus Kitas im Support-Kanal erkennen und Antwortentwürfe aus der Wissenssammlung vorschlagen.","Chat, Arcana"]
+].map(card).join("");
+
+const M=["Jan","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"];
+const W=[
+ ["Bedarf & Recht",[[1,3,"Interviews IFP + Kitas, DSFA, AV, Personalrat","var(--terraL)"]]],
+ ["Schreibtisch",[[2,3,"Klick-Dummy","var(--blueL)"],[4,6,"MVP: Kacheln, SSO, Favoriten, Profil","var(--blue)"],[7,12,"Projektcockpit, Barrierefreiheit","var(--blueL)"]]],
+ ["Kiki",[[3,3,"GWDG","var(--mustL)"],[4,6,"Briefing, Aufträge, Teamup","var(--mustard)"],[7,9,"Projekte, Änderungen, Arcana","var(--mustard)"],[10,12,"Voice, Image","var(--mustL)"]]],
+ ["Konnektoren",[[4,6,"Chat, Teamup, Termine, Meeting","var(--sageL)"],[7,9,"E-Mail, Seafile, Notizen, Kurse","var(--sage)"]]],
+ ["Pilot & Rollout",[[5,6,"IFP intern","var(--terraL)"],[7,7,"5 Kitas","var(--terra)"],[8,8,"Schließzeit","var(--line)",1],[9,10,"25 Kitas, IFP alle","var(--terra)"],[11,12,"Rollout opt-in","var(--terra)"]]],
+ ["Qualifizierung",[[5,7,"Kurs KI-Kompetenz","var(--sageL)"],[9,12,"Team-Tage mit Schreibtisch","var(--sage)"]]]
+];
+let g=`<div></div>`+["Q1","Q2","Q3","Q4"].map(q=>`<div class="q">${q}</div>`).join("");
+g+=`<div></div>`+M.map(m=>`<div class="small" style="text-align:center">${m}</div>`).join("");
+W.forEach(([l,segs],r)=>{const row=r+3;g+=`<div class="lab" style="grid-row:${row};grid-column:1">${l}</div>`;segs.forEach(([a,b,t,c,h])=>{g+=`<div class="seg${h?" hatch":""}" title="${esc(t)}" style="grid-row:${row};grid-column:${a+1}/${b+2};background:${c}">${t}</div>`})});
+$("rg").innerHTML=g;
+
+$("phases").innerHTML=[
+ ["Q1 · Fundament",["Interviews am IFP und in Kitas, Team-Tag-Feedback auswerten","DSFA, AV-Vertrag GWDG, Gespräch mit dem Personalrat","Klick-Dummy des Morgen-Briefings mit 2 Teams testen","Technische Prüfung: SSO, APIs von Chat, Teamup, Termine, Seafile"],"Tor Ende März: Vertrag steht, Personalrat ist einverstanden, Dummy überzeugt"],
+ ["Q2 · IFP testet",["MVP: Kacheln, SSO, Favoriten, Profil","Kiki v1: Morgen-Briefing mit Teamup, Chat und Umfragen, Aufträge in einem Satz, Meeting-Knopf, Profil mit Raum und Arbeitszeiten","IFP-Pilot ab Mai mit 15 bis 20 Mitarbeitenden","Kurs KI-Kompetenz startet"],"Tor Ende Juni: IFP-Pilot nutzt das Briefing täglich und findet die To-dos treffend"],
+ ["Q3 · Kitas kommen dazu",["5 Pilot-Kitas im Juli, nach der Schließzeit 25","Briefing um E-Mail und Seafile erweitern, Abwesenheit, Projektcockpit, Fachwissen-Kompass","Kinderdaten-Filter erproben, dann Chat-Briefing für Kitas","Messung: Zeitersparnis, Nutzung, Zufriedenheit"],"Tor Ende September: Filter hält, Pilot-Teams empfehlen weiter"],
+ ["Q4 · Rollout",["Alle IFP-Mitarbeitenden ab Oktober","Freischaltung für Kitas, opt-in","Protokoll-Helfer, Bildkarten-Werkstatt","Evaluation und Plan 2028"],"Ziel Dezember: Schreibtisch ist Startseite nach dem Login"]
+].map(p=>`<div class="ph"><h3>${p[0]}</h3><ul>${p[1].map(i=>`<li>${i}</li>`).join("")}</ul><div class="gate">${p[2]}</div></div>`).join("");
+
+$("roles").innerHTML=[
+ ["Produktverantwortung","1,0 Stelle","Roadmap, Pilotgruppen, Entscheidungen an den Toren"],
+ ["Entwicklung","1,5 Stellen","Schreibtisch, Konnektoren, Anbindung GWDG"],
+ ["Didaktik & Kurse","0,5 Stelle","Vorlagen, Prompts, Kurs KI-Kompetenz, Team-Tage"],
+ ["Datenschutz & Personalrat","nach Bedarf","DSFA, AV-Vertrag, Dienstvereinbarung, Filterregeln"],
+ ["Pilotgruppen","IFP 15–20, Kitas 5 → 25","Testen, Rückmeldung, Vorlagen mitentwickeln"],
+ ["GWDG","Beratung","Modellwahl, Kontingente, ggf. Hosting"]
+].map(r=>`<tr><td data-l="Rolle"><b>${r[0]}</b></td><td data-l="Umfang" style="white-space:nowrap">${r[1]}</td><td data-l="Aufgabe">${r[2]}</td></tr>`).join("");
+
+$("qs").innerHTML=[
+ ["Zugang zur GWDG","Die GWDG vergibt Zugänge über Institutionen. Läuft der KITA HUB über das IFP, eine Hochschule oder KI:Connect?"],
+ ["Welches SSO genau?","Kann der Schreibtisch im Namen der Person auf die Dienste zugreifen, oder braucht jeder Dienst einen eigenen Weg?"],
+ ["Teamup und Seafile","Der Login in Teamup läuft schon über den KITA HUB Zugang. Offen: Darf der Schreibtisch über die Teamup-API im Namen der Person lesen und schreiben, oder braucht er einen Kalender-Schlüssel mit passenden Rechten? Liefert Seafile den Änderungsverlauf per API?"],
+ ["Chat lesen","Darf ein Konnektor Nachrichten im Namen der Person lesen? Welche Kanäle sind standardmäßig freigegeben?"],
+ ["E-Mail-Server","Welcher Mailserver steht hinter den Postfächern? Geht IMAP mit SSO (OAuth2) oder nur mit App-Passwort? Lässt der Server Autoantworten per Sieve zu?"],
+ ["Welche Modelle?","Welches Open-Weight-Modell fasst deutsche Chats am treffendsten zusammen und schreibt gute Leichte Sprache? Ein Vergleich im Q1 klärt das."],
+ ["Personalrat","Wie sieht eine Dienstvereinbarung aus, die Lesen durch Kiki erlaubt und Leistungskontrolle ausschließt?"],
+ ["Kosten bei Skalierung","Wie viele Anfragen erzeugt das Briefing je Person und Tag? Der IFP-Pilot liefert die Zahl für das Budget 2028."],
+ ["Was bleibt draußen?","Pädagogische Dokumentation über Kinder: bewusst nicht 2027. Wer entscheidet, ob und wann das neu bewertet wird?"]
+].map(q=>`<div class="card"><h3>${q[0]}</h3><p>${q[1]}</p></div>`).join("");
+}
+</script>
+</body>
+</html>

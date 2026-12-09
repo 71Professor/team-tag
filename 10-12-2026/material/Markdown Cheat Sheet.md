@@ -1,0 +1,22 @@
+Markdown Cheat Sheet
+
+Alles klar\! Ich stelle eine umfassende und übersichtliche Markdown-Anleitung zusammen, die für neue Nutzende geeignet ist. Sie wird möglichst plattformunabhängig sein, also auf höchste Kompatibilität achten, locker formuliert sein und die wichtigsten Markdown-Elemente in Tabellenform darstellen.  
+ Ich melde mich, sobald die Anleitung fertig ist.
+
+| Funktion                           | Markdown-Syntax                                          | Vorschau/Erklärung                                                                                                                               |
+| ---------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Überschriften**                  | `# Überschrift 1` `## Überschrift 2` `### Überschrift 3` | Erzeugt Überschriften in verschiedenen Größen. Je mehr `#`, desto kleiner die Überschrift (bis Ebene 6, mit Leerzeichen nach dem `#`).           |
+| **Fetter Text**                    | `**Fetter Text**`                                        | **Fetter Text** (wird fett dargestellt).                                                                                                         |
+| **Kursiver Text**                  | `*Kursiver Text*`                                        | *Kursiver Text* (wird kursiv dargestellt).                                                                                                       |
+| **Durchgestrichener Text**         | `~~Durchgestrichen~~`                                    | Durchgestrichener Text (Text wird durchgestrichen).                                                                                              |
+| **Ungeordnete Liste**              | `- Erster Punkt` `- Zweiter Punkt`                       | Erstellt eine Liste mit Aufzählungspunkten (du kannst `-`, `*` oder `+` als Aufzählungszeichen nutzen).                                          |
+| **Geordnete Liste (Nummeriert)**   | `1. Erster Punkt` `2. Zweiter Punkt`                     | Erstellt eine nummerierte Liste (Markdown korrigiert die Nummerierung bei Bedarf automatisch).                                                   |
+| **Verschachtelte Liste**           | `- Punkt 1` `- Unterpunkt 1`                             | Erstellt eine Liste mit Unterpunkten durch Einrücken (z.B. 4 Leerzeichen).                                                                       |
+| **Link**                           | `[Linktext](https://example.com)`                        | Fügt einen anklickbaren Link ein (öffnet beim Klick die angegebene URL).                                                                         |
+| **Bild einfügen**                  | `![Alt-Text](https://example.com/bild.jpg)`              | Bindet ein Bild ein (der *Alt-Text* wird angezeigt, falls das Bild nicht geladen werden kann).                                                   |
+| **Zitat (Blockquote)**             | `> Das ist ein Zitat` `> Zweite Zitat-Zeile`             | Markiert einen Textblock als Zitat (meist eingerückt mit seitlichem Balken).                                                                     |
+| **Inline-Code**                    | \`Beispiel\`                                             | `Beispiel` (wird als Inline-Code im Text angezeigt).                                                                                             |
+| **Code-Block**                     | \`\`\` Code-Zeile 1 Code-Zeile 2 \`\`\`                  | Zeigt einen mehrzeiligen Codeblock an (formatierter Text, z.B. für Programmcode).                                                                |
+| **Tabelle**                        | \`                                                       | Kopf1                                                                                                                                            |
+| **Horizontale Linie (Trennlinie)** | `---` `***` `___`                                        | Fügt eine horizontale Trennlinie ein (zur optischen Aufteilung von Abschnitten).                                                                 |
+| **Checkliste (Aufgabenliste)**     | `- [ ] Nicht erledigt` `- [x] Erledigt`                  | Erstellt eine Liste mit Kästchen zum Abhaken (To-Do-Liste). *Hinweis:* Diese Funktion (Task-Lists) wird nicht von allen Plattformen unterstützt. |
